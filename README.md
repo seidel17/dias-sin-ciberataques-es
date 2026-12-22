@@ -1,0 +1,29 @@
+# Días sin ciberataques en España
+
+Web estática con un contador y un registro de incidentes confirmados.
+
+## Cómo se añade un incidente
+
+1. Cada 3 horas, GitHub Actions lee las noticias y abre una propuesta en la pestaña **Issues**.
+2. Comprueba que la entidad afectada lo ha confirmado y corrige los campos si hace falta.
+3. Pon la etiqueta **mayor** (reinicia el contador) o **menor** (no lo reinicia). Para descartarla, ciérrala.
+
+Para añadir uno a mano: **Issues → New issue → Añadir un incidente** y ponle la etiqueta.
+Para corregir o retirar uno ya publicado, edita `incidents.json`.
+
+## Publicación en Cloudflare
+
+**Workers & Pages → Create → importar este repositorio**. Sin comando de compilación;
+comando de despliegue: `npx wrangler deploy`. Cada cambio en `main` se publica solo.
+
+## Probar en el ordenador
+
+    python3 -m http.server 8000
+    pip install feedparser && python3 update.py --dry-run
+
+## Ver visitas e intentos sospechosos
+
+Todo se ve en la cuenta de Cloudflare; la web no tiene panel ni acceso privado.
+
+- **Visitas:** Web Analytics.
+- **Cosas raras:** Workers & Pages → `dias-sin-ciberataques-es` → Observability. Filtra por `sospechoso = true` y agrupa por `tipo`, `pais` o `ruta`.

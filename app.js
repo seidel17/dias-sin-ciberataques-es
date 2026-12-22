@@ -1,0 +1,152 @@
+"use strict";
+const $ = id => document.getElementById(id);
+const DAY = 86400000;
+const STALE_HOURS = 24;
+let incidents = [];
+let filter = "major";
+let state = null;
+
+// Días de calendario en hora peninsular, igual para todos los visitantes.
+const dayNumber = iso => Date.parse(iso + "T00:00:00Z") / DAY;
+const today = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+const longDate = iso => new Date(iso + "T12:00:00Z").toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const plural = n => `${n} ${n === 1 ? "día" : "días"}`;
+
+function compute() {
+  const major = incidents.filter(i => i.severity === "major").sort((a, b) => b.date.localeCompare(a.date));
+  if (!major.length) return null;
+  const now = dayNumber(today());
+  const days = Math.max(0, now - dayNumber(major[0].date));
+  let record = days;
+  for (let i = 1; i < major.length; i++) {
+    record = Math.max(record, dayNumber(major[i - 1].date) - dayNumber(major[i].date));
+  }
+  return {
+    days, record, last: major[0], first: major[major.length - 1],
+    recent: major.filter(i => now - dayNumber(i.date) < 30).length,
+    level: days === 0 ? "alert" : days < 7 ? "recent" : "calm",
+  };
+}
+
+function render() {
+  state = compute();
+  if (!state) { $("last").textContent = "Todavía no hay incidentes en el registro."; return; }
+  document.body.className = state.level;
+  $("badge").textContent = { alert: "Contador a cero", recent: "Ataque reciente", calm: "Sin ataques mayores recientes" }[state.level];
+  $("days").textContent = state.days;
+  $("last").textContent = `Último: ${state.last.target}, ${longDate(state.last.date)}`;
+  $("recent").textContent = state.recent;
+  $("record").textContent = plural(state.record);
+  $("since").textContent = `desde el ${longDate(state.first.date)}`;
+}
+
+function renderList() {
+  const items = incidents.filter(i => i.severity === filter).sort((a, b) => b.date.localeCompare(a.date));
+  // textContent en lugar de innerHTML: un titular externo nunca puede ejecutar código.
+  $("list").replaceChildren(...items.map(i => {
+    const card = document.createElement("article");
+    card.className = "item";
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    for (const text of [longDate(i.date), i.source]) {
+      const span = document.createElement("span");
+      span.textContent = text;
+      meta.append(span);
+    }
+    const link = document.createElement("a");
+    link.textContent = i.title;
+    if (/^https?:\/\//i.test(i.url)) { link.href = i.url; link.target = "_blank"; link.rel = "noopener noreferrer"; }
+    card.append(meta, link);
+    return card;
+  }));
+  if (!items.length) $("list").textContent = "No hay incidentes en esta categoría.";
+}
+
+function renderStatus(status) {
+  const checked = new Date(status.last_checked);
+  $("sync").textContent = checked.toLocaleString("es-ES", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" });
+  if (Date.now() - checked > STALE_HOURS * 3600000) $("badge").textContent = "Datos sin actualizar";
+}
+
+const shareText = () =>
+  (state.days === 0
+    ? `El contador vuelve a 0: ${state.last.title}.`
+    : `España lleva ${plural(state.days)} sin un ciberataque mayor confirmado. El último: ${state.last.target}.`) +
+  ` En los últimos 30 días: ${state.recent}.`;
+
+function wrap(ctx, text, max) {
+  const lines = [""];
+  for (const word of text.split(" ")) {
+    const next = (lines[lines.length - 1] + " " + word).trim();
+    if (ctx.measureText(next).width > max && lines[lines.length - 1]) lines.push(word);
+    else lines[lines.length - 1] = next;
+  }
+  return lines;
+}
+
+function drawImage(height) {
+  const c = document.createElement("canvas");
+  c.width = 1080; c.height = height;
+  const ctx = c.getContext("2d");
+  const accent = { alert: "#ff4d6a", recent: "#ffb020", calm: "#00ff88" }[state.level];
+  const font = (weight, size) => { ctx.font = `${weight} ${size}px ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace`; };
+  const mid = height / 2;
+  const bg = ctx.createRadialGradient(540, 0, 0, 540, 0, height);
+  bg.addColorStop(0, "#15202c"); bg.addColorStop(1, "#070b0f");
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, 1080, height);
+  ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+
+  const text = (value, size, weight, color, y) => {
+    ctx.fillStyle = color; font(weight, size);
+    wrap(ctx, value, 920).forEach((line, i) => ctx.fillText(line, 540, y + i * size * 1.3));
+  };
+  text("España lleva", 52, 500, "#e2e8f0", mid - 330);
+  font(800, 400); ctx.fillStyle = accent; ctx.shadowColor = accent; ctx.shadowBlur = 50;
+  ctx.fillText(state.days, 540, mid + 40);
+  ctx.shadowBlur = 0;
+  text(`${state.days === 1 ? "día" : "días"} sin un ciberataque mayor confirmado`, 52, 700, "#e2e8f0", mid + 140);
+  text(`Último: ${state.last.target}, ${longDate(state.last.date)}`, 34, 400, "#a9b6c9", mid + 300);
+  text(location.host, 32, 600, accent, mid + 460);
+  return new Promise(done => c.toBlob(done, "image/png"));
+}
+
+async function saveImage(height, name) {
+  const url = URL.createObjectURL(await drawImage(height));
+  const a = document.createElement("a");
+  a.href = url; a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  $("shareMsg").textContent = "Imagen descargada.";
+}
+
+async function share() {
+  const url = location.origin + "/";
+  if (navigator.share) {
+    try { await navigator.share({ text: shareText(), url }); return; }
+    catch (e) { if (e.name === "AbortError") return; }
+  }
+  try {
+    await navigator.clipboard.writeText(`${shareText()} ${url}`);
+    $("shareMsg").textContent = "Texto y enlace copiados. Pégalos en tu red social.";
+  } catch { $("shareMsg").textContent = `${shareText()} ${url}`; }
+}
+
+document.querySelectorAll(".tab").forEach(tab => tab.addEventListener("click", () => {
+  document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-pressed", String(t === tab)));
+  filter = tab.dataset.filter;
+  renderList();
+}));
+$("shareBtn").addEventListener("click", () => state && share());
+$("postBtn").addEventListener("click", () => state && saveImage(1080, "dias-sin-ciberataques-post.png"));
+$("storyBtn").addEventListener("click", () => state && saveImage(1920, "dias-sin-ciberataques-story.png"));
+
+const getJson = async path => { const r = await fetch(path, { cache: "no-cache" }); if (!r.ok) throw new Error(r.status); return r.json(); };
+
+(async () => {
+  try {
+    incidents = (await getJson("/incidents.json")).incidents;
+    render(); renderList();
+  } catch { $("badge").textContent = "Sin conexión"; $("last").textContent = "No se ha podido cargar el registro. Recarga la página."; return; }
+  let status = null;
+  try { status = await getJson("/status.json"); renderStatus(status); } catch { $("sync").textContent = "No disponible"; }
+  setInterval(() => { render(); if (status) renderStatus(status); }, 60000);
+})();

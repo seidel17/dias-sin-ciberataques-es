@@ -1,16 +1,184 @@
 {
-  "last_updated": "2026-12-22T07:58:00Z",
-  "last_major_incident": "2026-12-10T10:30:00Z",
-  "record_days": 45,
   "incidents": [
     {
-      "id": "init-001",
-      "date": "2026-12-10T10:30:00Z",
-      "title": "Ciberataque con impacto en servicios municipales (ejemplo inicial)",
-      "target": "Administración Pública",
+      "id": "de48a2b5043a",
+      "date": "2026-12-21",
+      "target": "DGT",
+      "title": "Un ciberataque limita la app miDGT y la sede electrónica de Tráfico",
       "severity": "major",
-      "source": "Registro inicial",
-      "url": "https://www.incibe.es/"
+      "source": "MuyComputerPRO",
+      "url": "https://www.muycomputerpro.com/2026/12/21/dgt-limita-parte-servicios-tras-ciberataque"
+    },
+    {
+      "id": "b098569f2308",
+      "date": "2026-12-19",
+      "target": "Red.es",
+      "title": "Red.es confirma un acceso no autorizado a varios de sus sistemas",
+      "severity": "major",
+      "source": "Red.es",
+      "url": "https://www.red.es/es/actualidad/noticias/comunicado_institucional"
+    },
+    {
+      "id": "af4cc4e68bcb",
+      "date": "2026-12-19",
+      "target": "GLS",
+      "title": "GLS España informa de un ciberataque que expone datos de destinatarios",
+      "severity": "major",
+      "source": "El País",
+      "url": "https://elpais.com/economia/2026-12-19/gls-sufre-un-ciberataque-que-expone-datos-de-destinatarios-de-paquetes-en-plena-campana-de-navidad.html"
+    },
+    {
+      "id": "b3b758ee413e",
+      "date": "2026-12-17",
+      "target": "Grifols",
+      "title": "Grifols comunica un incidente de ciberseguridad",
+      "severity": "major",
+      "source": "Grifols",
+      "url": "https://www.grifols.com/es/view-news/-/news/cybersecurity-incident"
+    },
+    {
+      "id": "331ad6eb0da4",
+      "date": "2026-12-15",
+      "target": "Nuek",
+      "title": "Un ciberataque interrumpe la plataforma de pagos Nuek (Indra)",
+      "severity": "major",
+      "source": "Cinco Días",
+      "url": "https://cincodias.elpais.com/companias/2026-12-15/nuek-indra-sufre-un-ciberataque-en-su-plataforma-de-pagos-que-afecta-a-varios-de-sus-clientes.html"
+    },
+    {
+      "id": "2bc821368c46",
+      "date": "2026-12-14",
+      "target": "Aena",
+      "title": "Aena confirma la filtración de información de repositorios internos, sin efecto en los vuelos",
+      "severity": "major",
+      "source": "Aena",
+      "url": "https://www.aena.es/es/prensa/comunicado-de-prensa-de-aena-del-16-12-2026.html"
+    },
+    {
+      "id": "23375189793c",
+      "date": "2026-12-11",
+      "target": "Renfe",
+      "title": "Renfe confirma una fuga de datos de clientes registrados",
+      "severity": "major",
+      "source": "OKdiario",
+      "url": "https://okdiario.com/tecnologia/que-estan-multiplicando-ciberataques-espana-este-final-ano-21446924"
+    },
+    {
+      "id": "90ded7d6f1f2",
+      "date": "2026-12-11",
+      "target": "SEUR",
+      "title": "SEUR informa de un incidente en un proveedor de SEUR Pro",
+      "severity": "minor",
+      "source": "SEUR",
+      "url": "https://www.seur.com/es/informacion-servicios/"
+    },
+    {
+      "id": "4c79dc25d3a6",
+      "date": "2026-12-07",
+      "target": "Milanuncios",
+      "title": "Milanuncios avisa de un acceso no autorizado a datos de contacto",
+      "severity": "minor",
+      "source": "Cybersecurity News",
+      "url": "https://cybersecuritynews.es/oleada-ciberataques-espana-2026/"
+    },
+    {
+      "id": "427eaecc7db5",
+      "date": "2026-12-04",
+      "target": "HM Hospitales",
+      "title": "HM Hospitales avisa de la publicación de datos clínicos de pacientes",
+      "severity": "major",
+      "source": "HM Hospitales",
+      "url": "https://www.hmhospitales.com/comunicado-aviso-seguridad"
+    },
+    {
+      "id": "8c277366ccbc",
+      "date": "2026-12-04",
+      "target": "Agencia Tributaria",
+      "title": "La Agencia Tributaria reconoce consultas masivas no autorizadas de identidades",
+      "severity": "major",
+      "source": "Agencia Tributaria",
+      "url": "https://sede.agenciatributaria.gob.es/Sede/todas-noticias/2026/diciembre/17/consulta-no-autorizada-nombres-apellidos-electronica.html"
+    },
+    {
+      "id": "556ea2dbb4c4",
+      "date": "2026-12-02",
+      "target": "JYSK",
+      "title": "JYSK notifica una brecha con datos de clientes profesionales",
+      "severity": "minor",
+      "source": "RedesZone",
+      "url": "https://www.redeszone.net/noticias/seguridad/incidente-seguridad-jysk-clientes-empresas/"
+    },
+    {
+      "id": "d7dad4cd7f80",
+      "date": "2026-11-30",
+      "target": "Redsys",
+      "title": "Redsys reconoce un ciberataque que pudo exponer unas 500.000 tarjetas",
+      "severity": "major",
+      "source": "Banco de España",
+      "url": "https://www.bde.es/f/webbe/GAP/Secciones/SalaPrensa/NotasInformativas/26/presbe2026-120.pdf"
+    },
+    {
+      "id": "c27a45d3e7d5",
+      "date": "2026-11-24",
+      "target": "Sanitas",
+      "title": "Sanitas confirma un acceso no autorizado a perfiles de MiSanitas",
+      "severity": "major",
+      "source": "Channel Partner",
+      "url": "https://www.channelpartner.es/seguridad/principales-ciberataques-en-espana-en-2026/"
+    },
+    {
+      "id": "6b7efc0601ff",
+      "date": "2026-11-13",
+      "target": "LaLiga",
+      "title": "LaLiga confirma el robo de datos personales de aficionados",
+      "severity": "major",
+      "source": "LaLiga",
+      "url": "https://www.laliga.com/noticias/laliga-ha-sido-victima-de-un-ciberataque-que-ha-afectado-a-datos-personales-de-aficionados"
+    },
+    {
+      "id": "f726a5cc1f58",
+      "date": "2026-11-09",
+      "target": "GAME",
+      "title": "Una brecha en GAME expone datos de contacto y compras de clientes",
+      "severity": "minor",
+      "source": "FACUA",
+      "url": "https://facua.org/noticias/una-brecha-de-seguridad-en-game-expone-los-datos-personales-de-sus-clientes/"
+    },
+    {
+      "id": "d9756d9d4b44",
+      "date": "2026-11-04",
+      "target": "Salvamento Marítimo",
+      "title": "Un incidente cifra varios sistemas de Salvamento Marítimo; las emergencias siguen operativas",
+      "severity": "major",
+      "source": "Salvamento Marítimo",
+      "url": "https://www.salvamentomaritimo.es/aviso-sobre-incidente-de-ciberseguridad-y-posible-afectacion-de-datos-personales"
+    },
+    {
+      "id": "78f65f77a2d6",
+      "date": "2026-11-02",
+      "target": "Ayuntamiento de La Laguna",
+      "title": "Un ciberataque interrumpe los servicios digitales del Ayuntamiento de La Laguna",
+      "severity": "major",
+      "source": "Ayuntamiento de La Laguna",
+      "url": "https://www.lalaguna.es/actualidad/noticias/Comunicado-00004/"
+    },
+    {
+      "id": "ab64dd9eeb6c",
+      "date": "2026-10-05",
+      "target": "Servicio Extremeño de Salud",
+      "title": "Un ciberataque al Servicio Extremeño de Salud afecta a datos de 18.416 pacientes",
+      "severity": "major",
+      "source": "Junta de Extremadura",
+      "url": "https://www.juntaex.es/en/w/ciberataque-ses?inheritRedirect=true"
+    },
+    {
+      "id": "55c600a9a71f",
+      "date": "2026-09-25",
+      "target": "Renfe",
+      "title": "Renfe confirma un incidente vinculado a sistemas externos de Adif",
+      "severity": "major",
+      "source": "Renfe",
+      "url": "https://grupo.renfe.com/es/es/sala-de-prensa/noticias/2026/09/renfe-investiga-un-incidente-de-ciberseguridad-vinculado-a-sistemas-externos-de-adif"
     }
   ]
 }

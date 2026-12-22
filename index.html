@@ -1,259 +1,60 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Días sin Ciberataques en España</title>
-  <style>
-    :root {
-      --bg: #070b0f;
-      --card: #0e141b;
-      --border: #1e293b;
-      --text: #e2e8f0;
-      --muted: #8b9bb4;
-      --accent: #00ff88;
-      --accent-glow: rgba(0, 255, 136, 0.25);
-    }
-    body.alert {
-      --accent: #ff3b5c;
-      --accent-glow: rgba(255, 59, 92, 0.3);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: radial-gradient(circle at top, #111923 0%, var(--bg) 60%);
-      color: var(--text);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      min-height: 100vh;
-      padding: 2rem 1rem 4rem;
-    }
-    .container { max-width: 860px; margin: 0 auto; }
-    header { text-align: center; margin-bottom: 2rem; }
-    .badge {
-      display: inline-block;
-      padding: 0.35rem 0.9rem;
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      border-radius: 999px;
-      font-size: 0.8rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      box-shadow: 0 0 18px var(--accent-glow);
-      margin-bottom: 1.25rem;
-    }
-    h1 { font-size: 1.25rem; color: var(--muted); font-weight: 500; }
-    .counter {
-      font-size: clamp(5rem, 18vw, 10rem);
-      font-weight: 800;
-      line-height: 1;
-      color: var(--accent);
-      text-shadow: 0 0 36px var(--accent-glow);
-      margin: 0.6rem 0;
-    }
-    .subtimer { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 0.75rem;
-      margin-bottom: 2rem;
-    }
-    .stat {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem;
-      text-align: center;
-    }
-    .stat .label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; }
-    .stat .val { font-size: 1.35rem; font-weight: 700; margin-top: 0.25rem; color: var(--text); }
-    .tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
-    .tab {
-      background: var(--card);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 0.55rem 1rem;
-      border-radius: 8px;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 0.85rem;
-    }
-    .tab.active {
-      border-color: var(--accent);
-      color: var(--accent);
-      box-shadow: 0 0 12px var(--accent-glow);
-    }
-    .list { display: grid; gap: 0.75rem; margin-bottom: 2.5rem; }
-    .item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: 8px;
-      padding: 1rem;
-    }
-    .item.minor { border-left-color: #64748b; }
-    .item-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 0.4rem;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-    .item a { color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.98rem; }
-    .item a:hover { color: var(--accent); text-decoration: underline; }
-    .rules {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.25rem;
-      font-size: 0.88rem;
-      line-height: 1.6;
-      color: var(--muted);
-    }
-    .rules h2 { color: var(--text); font-size: 1rem; margin-bottom: 0.5rem; }
-    .rules ul { padding-left: 1.2rem; }
-    footer {
-      text-align: center;
-      margin-top: 2rem;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Días sin ciberataques en España</title>
+  <meta name="description" content="¿Cuántos días lleva España sin un ciberataque mayor confirmado? Contador y registro de incidentes con sus fuentes.">
+  <meta name="theme-color" content="#070b0f">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Días sin ciberataques en España">
+  <meta property="og:description" content="El contador de ciberataques mayores confirmados en España, con sus fuentes.">
+  <meta property="og:image" content="/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
 </head>
 <body>
   <div class="container">
     <header>
-      <div id="statusBadge" class="badge">ESTADO: MONITORIZANDO</div>
-      <h1>Días sin un ciberataque mayor confirmado en España (<span id="yearNow"></span>)</h1>
-      <div id="daysCounter" class="counter">--</div>
-      <div id="subTimer" class="subtimer">Cargando telemetría...</div>
+      <div id="badge" class="badge">Cargando</div>
+      <h1>Días sin un ciberataque mayor confirmado en España</h1>
+      <div id="days" class="counter">–</div>
+      <p id="last" class="last">Cargando el registro…</p>
+      <div class="share">
+        <button id="shareBtn" class="btn primary" type="button">Compartir</button>
+        <button id="postBtn" class="btn" type="button">Imagen para post</button>
+        <button id="storyBtn" class="btn" type="button">Imagen para story</button>
+      </div>
+      <p id="shareMsg" class="share-msg" role="status"></p>
     </header>
 
-    <section class="stats">
-      <div class="stat">
-        <div class="label">Récord histórico</div>
-        <div id="recordDays" class="val">-- días</div>
-      </div>
-      <div class="stat">
-        <div class="label">Incidentes mayores</div>
-        <div id="majorCount" class="val">0</div>
-      </div>
-      <div class="stat">
-        <div class="label">Última sincronización</div>
-        <div id="lastSync" class="val" style="font-size: 0.95rem;">--</div>
-      </div>
+    <section class="stats" aria-label="Resumen">
+      <div class="stat"><div class="label">Mayores en 30 días</div><div id="recent" class="val">–</div></div>
+      <div class="stat"><div class="label">Racha más larga</div><div id="record" class="val">–</div><div id="since" class="note"></div></div>
+      <div class="stat"><div class="label">Última comprobación</div><div id="sync" class="val">–</div></div>
     </section>
 
     <div class="tabs">
-      <button class="tab active" data-filter="major">Incidentes Mayores (Resetean)</button>
-      <button class="tab" data-filter="minor">Menores / Ruido</button>
+      <button class="tab" type="button" data-filter="major" aria-pressed="true">Mayores</button>
+      <button class="tab" type="button" data-filter="minor" aria-pressed="false">Menores</button>
     </div>
-
-    <div id="incidentList" class="list"></div>
+    <div id="list" class="list"></div>
 
     <section class="rules">
-      <h2>Reglas del contador</h2>
+      <h2>Cómo contamos</h2>
       <ul>
-        <li><strong>Resetea a 0:</strong> incidentes confirmados con impacto en servicios públicos, operadores críticos, hospitales o grandes empresas en España.</li>
-        <li><strong>No resetea:</strong> escaneos, rumores sin confirmar, boletines de vulnerabilidades (CVE) o incidentes menores sin caída crítica.</li>
+        <li><strong>Vuelve a 0:</strong> un ciberataque confirmado que afecta a un servicio público, un operador crítico, un hospital o una gran empresa en España.</li>
+        <li><strong>No reinicia:</strong> rumores, amenazas sin confirmar, avisos de vulnerabilidades e incidentes de menor alcance.</li>
+        <li><strong>La fecha</strong> es la del ataque o, si no se conoce, la de su detección o anuncio.</li>
+        <li>Un programa busca noticias cada 3 horas y una persona confirma cada incidente. El registro empieza en septiembre de 2026 y puede no ser exhaustivo.</li>
       </ul>
     </section>
-
-    <footer>
-      Monitor automático público · <span id="footerYear"></span> · Actualización cada 3h vía GitHub Actions
-    </footer>
+    <footer>Proyecto independiente, sin relación con ningún organismo oficial. Esta web no usa cookies. Medimos las visitas de forma agregada y registramos las peticiones a páginas inexistentes, sin guardar la IP.</footer>
   </div>
-
-  <script>
-    const currentYear = new Date().getFullYear();
-    document.getElementById("yearNow").textContent = currentYear;
-    document.getElementById("footerYear").textContent = currentYear;
-
-    let appData = { incidents: [], last_major_incident: null, record_days: 0 };
-    let activeFilter = "major";
-
-    document.querySelectorAll(".tab").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeFilter = btn.dataset.filter;
-        renderList();
-      });
-    });
-
-    function updateCounter() {
-      if (!appData.last_major_incident) return;
-      const last = new Date(appData.last_major_incident).getTime();
-      const diffMs = Math.max(0, Date.now() - last);
-
-      const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
-      const mins = Math.floor((diffMs / (1000 * 60)) % 60);
-      const secs = Math.floor((diffMs / 1000) % 60);
-
-      document.getElementById("daysCounter").textContent = days;
-      document.getElementById("subTimer").textContent =
-        `${String(hours).padStart(2, "0")}h ${String(mins).padStart(2, "0")}m ${String(secs).padStart(2, "0")}s desde el último incidente mayor`;
-
-      const badge = document.getElementById("statusBadge");
-      if (days === 0) {
-        document.body.classList.add("alert");
-        badge.textContent = "ESTADO: ALERTA (RESETEADO)";
-      } else {
-        document.body.classList.remove("alert");
-        badge.textContent = "ESTADO: EN CALMA";
-      }
-
-      const record = Math.max(days, appData.record_days || 0);
-      document.getElementById("recordDays").textContent = `${record} días`;
-    }
-
-    function renderList() {
-      const container = document.getElementById("incidentList");
-      const items = (appData.incidents || []).filter(i => i.severity === activeFilter);
-      if (!items.length) {
-        container.innerHTML = `<div class="item ${activeFilter}">No hay registros en esta categoría.</div>`;
-        return;
-      }
-      container.innerHTML = items.map(item => {
-        const d = new Date(item.date).toLocaleString("es-ES", {
-          day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"
-        });
-        return `
-          <article class="item ${item.severity}">
-            <div class="item-meta">
-              <span>${d}</span>
-              <span>${item.source || "Fuente"}</span>
-            </div>
-            <a href="${item.url || "#"}" target="_blank" rel="noopener noreferrer">${item.title}</a>
-          </article>
-        `;
-      }).join("");
-    }
-
-    async function init() {
-      try {
-        const res = await fetch(`./incidents.json?t=${Date.now()}`);
-        appData = await res.json();
-
-        const majorCount = (appData.incidents || []).filter(i => i.severity === "major").length;
-        document.getElementById("majorCount").textContent = majorCount;
-
-        if (appData.last_updated) {
-          document.getElementById("lastSync").textContent = new Date(appData.last_updated).toLocaleString("es-ES", {
-            day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"
-          });
-        }
-
-        updateCounter();
-        renderList();
-        setInterval(updateCounter, 1000);
-      } catch (err) {
-        document.getElementById("subTimer").textContent = "No se pudo cargar incidents.json";
-      }
-    }
-
-    init();
-  </script>
 </body>
 </html>

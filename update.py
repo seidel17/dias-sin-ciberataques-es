@@ -1,145 +1,286 @@
-import json
+"""Robot de «Días sin ciberataques en España».
+
+  python update.py            Lee las noticias y abre una propuesta (issue) por cada posible incidente.
+  python update.py --dry-run  Igual, pero solo muestra las propuestas en pantalla.
+  python update.py approve    Publica la propuesta a la que se ha puesto la etiqueta «mayor» o «menor».
+
+El robot nunca publica un incidente por su cuenta: siempre lo confirma una persona.
+"""
 import hashlib
+import json
+import os
 import re
-from datetime import datetime, timezone
+import sys
+import urllib.request
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-import feedparser
+from urllib.parse import urlsplit
 
 DATA_FILE = Path("incidents.json")
+STATUS_FILE = Path("status.json")
+MAX_AGE_DAYS = 5      # noticias más antiguas no se proponen
+GROUP_DAYS = 14       # misma entidad en este plazo = mismo incidente
+MAX_PER_RUN = 8
 
 RSS_FEEDS = [
-    ("INCIBE-CERT Avisos", "https://www.incibe.es/incibe-cert/alerta-temprana/avisos/feed"),
-    ("Un Lado del Mal", "https://www.elladodelmal.com/feeds/posts/default?alt=rss"),
-    ("Hispasec / Una al Día", "https://unaaldia.hispasec.com/feed"),
-]
-
-ATTACK_KEYWORDS = [
-    "ciberataque", "ransomware", "hackeo", "hackean", "brecha de datos",
-    "filtración", "fuga de datos", "secuestro de datos", "caída de servicio",
-    "ataque informático", "extorsión", "ciberdelincuentes", "ddos"
-]
-
-CRITICAL_TARGETS = [
-    "españa", "gobierno", "ministerio", "ayuntamiento", "comunidad autónoma",
-    "generalitat", "junta de", "xunta", "sepe", "dgt", "hacienda", "seguridad social",
-    "hospital", "sanidad", "salud", "universidad", "renfe", "aena", "metro",
-    "iberdrola", "endesa", "naturgy", "telefónica", "movistar", "vodafone",
-    "orange", "masorange", "santander", "bbva", "caixabank", "sabadell",
-    "correos", "policía", "guardia civil", "ejército", "banco"
-]
-
-NOISE_KEYWORDS = [
-    "guía", "cómo proteger", "consejos", "actualización", "parche",
-    "vulnerabilidad", "cve-", "boletín", "webinar", "evento"
+    ("elDiario.es", "https://www.eldiario.es/rss/tecnologia/"),
+    ("Escudo Digital", "https://www.escudodigital.com/rss"),
+    ("Cybersecurity News", "https://cybersecuritynews.es/feed/"),
+    ("MuyComputerPRO", "https://www.muycomputerpro.com/feed"),
+    ("Una al Día", "https://unaaldia.hispasec.com/feed"),
 ]
 
 
-def load_data():
-    if DATA_FILE.exists():
-        return json.loads(DATA_FILE.read_text(encoding="utf-8"))
-    now = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+def words(*items):
+    """Busca palabras completas: «metro» no coincide con «parámetro»."""
+    return re.compile(r"(?<!\w)(?:" + "|".join(items) + r")(?!\w)", re.I)
+
+
+ATTACK = words(
+    r"ciberataques?", r"ransomware", r"hacke\w+", r"ciberincidentes?", r"ddos",
+    r"brechas? de (?:datos|seguridad)", r"(?:filtraci[oó]n|fuga|robo) (?:masiva )?de datos",
+    r"ataques? inform[aá]ticos?", r"incidentes? de (?:ciber)?seguridad", r"accesos? (?:masivos? )?no autorizados?",
+    r"roban (?:los )?(?:datos|documentos)",
+)
+# Consejos, informes, cursos y resúmenes: no son un incidente concreto.
+NOISE = words(
+    r"gu[ií]a", r"consejos", r"c[oó]mo", r"qu[eé] es", r"claves", r"medidas (?:frente|contra)", r"webinar",
+    r"charla", r"jornadas?", r"curso", r"congreso", r"informe", r"estudio", r"encuesta", r"%",
+    r"(?:ola|oleada) de ciberataques", r"los ciberataques", r"detenid[oa]s?", r"detienen", r"detiene",
+    r"parches?", r"vulnerabilidad(?:es)?", r"cve-\d+-\d+", r"simulacro",
+)
+SPAIN = words(
+    r"españa", r"español(?:a|es|as)?", r"ministerio", r"ayuntamiento", r"diputaci[oó]n", r"generalitat", r"xunta",
+    r"junta de \w+", r"gobierno vasco", r"comunidad de madrid", r"dgt", r"sepe", r"aepd", r"incibe", r"ccn(?:-cert)?",
+    r"agencia tributaria", r"seguridad social", r"guardia civil", r"polic[ií]a nacional", r"renfe", r"adif", r"aena",
+    r"iberdrola", r"endesa", r"naturgy", r"repsol", r"telef[oó]nica", r"movistar", r"masorange", r"santander", r"bbva",
+    r"caixabank", r"sabadell", r"bankinter", r"redsys", r"indra", r"mercadona", r"el corte ingl[eé]s", r"inditex",
+    r"mapfre", r"sanitas", r"quir[oó]nsalud", r"correos", r"seur", r"laliga", r"red\.es",
+    r"madrid", r"barcelona", r"valencia", r"sevilla", r"zaragoza", r"m[aá]laga", r"bilbao", r"catalu[nñ]a",
+    r"andaluc[ií]a", r"galicia", r"canarias", r"baleares", r"extremadura", r"murcia", r"asturias", r"navarra",
+)
+ABROAD = words(
+    r"londres", r"reino unido", r"brit[aá]nic\w+", r"ee\.? ?uu\.?", r"estados unidos", r"estadounidenses?",
+    r"francia", r"frances(?:a|es|as)?", r"francés", r"alemania", r"alem[aá]n\w*", r"italia\w*", r"portugal",
+    r"brasil\w*", r"m[eé]xico", r"mexican\w+", r"argentin\w+", r"chile\w*", r"colombia\w*", r"per[uú]", r"china",
+    r"jap[oó]n\w*", r"rusia", r"ucrania", r"suiz[ao]s?", r"pa[ií]ses bajos", r"b[eé]lgica", r"india",
+)
+COMMON_NAMES = {
+    "españa", "ia", "navidad", "black", "friday", "internet", "gobierno", "ciberataque", "ransomware",
+    "hospital", "ayuntamiento", "ministerio", "universidad", "madrid", "barcelona", "policía", "nacional",
+}
+
+
+def is_candidate(title, summary=""):
+    """¿Merece que lo revise una persona? Ante la duda, sí: aquí no se publica nada."""
+    if not ATTACK.search(title) or NOISE.search(title) or "%" in title:
+        return False
+    if ABROAD.search(title) and not SPAIN.search(title):
+        return False
+    return True
+
+
+def names(title):
+    """Nombres propios del titular, para no proponer dos veces el mismo incidente."""
+    found = re.findall(r"\b[A-ZÁÉÍÓÚÑ][\w.&-]*\w", title)
+    first = title.split()[0] if title.split() else ""
     return {
-        "last_updated": now,
-        "last_major_incident": now,
-        "record_days": 0,
-        "incidents": []
+        n.lower() for n in found
+        if n.lower() not in COMMON_NAMES and (n != first or n.isupper() or not n.lower() in STARTERS)
     }
 
 
-def save_data(data):
-    data["last_updated"] = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
-    DATA_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+STARTERS = {
+    "el", "la", "los", "las", "un", "una", "tras", "roban", "nuevo", "nueva", "otro", "otra", "hackean",
+    "hackeo", "filtración", "fuga", "brecha", "robo", "ataque", "incidente", "alerta", "confirman", "sufre",
+}
 
 
-def parse_entry_date(entry):
-    if getattr(entry, "published_parsed", None):
-        return datetime(*entry.published_parsed[:6], tzinfo=timezone.utc)
-    if getattr(entry, "updated_parsed", None):
-        return datetime(*entry.updated_parsed[:6], tzinfo=timezone.utc)
-    return datetime.now(timezone.utc)
+def safe_url(url):
+    parts = urlsplit((url or "").strip())
+    return parts.geturl() if parts.scheme in ("http", "https") and parts.netloc else ""
 
 
-def classify_entry(title, summary):
-    text = f"{title} {summary}".lower()
+def one_line(text, limit=220):
+    text = re.sub(r"<[^>]*>", " ", text or "").replace("@", "")
+    return re.sub(r"\s+", " ", text).strip()[:limit]
 
-    if any(n in text for n in NOISE_KEYWORDS) and not any(
-        k in text for k in ["sufre", "confirma", "afecta a", "robado", "filtrado"]
+
+def load_incidents():
+    return json.loads(DATA_FILE.read_text(encoding="utf-8"))["incidents"]
+
+
+def write_json(path, data):
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def already_registered(title, published, incidents):
+    for i in incidents:
+        gap = abs((published - date.fromisoformat(i["date"])).days)
+        if gap <= GROUP_DAYS and words(re.escape(i["target"])).search(title):
+            return True
+    return False
+
+
+# ---------- GitHub ----------
+
+def github(method, path, payload=None):
+    req = urllib.request.Request(
+        f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}{path}",
+        method=method,
+        data=json.dumps(payload).encode() if payload is not None else None,
+        headers={
+            "Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}",
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=30) as res:
+        return json.loads(res.read() or b"null")
+
+
+def ensure_labels():
+    existing = {l["name"] for l in github("GET", "/labels?per_page=100")}
+    for name, color, text in (
+        ("candidato", "fbca04", "Posible incidente pendiente de revisar"),
+        ("mayor", "d73a4a", "Confirmado: el contador vuelve a 0"),
+        ("menor", "8b9bb4", "Confirmado, pero no reinicia el contador"),
     ):
-        return None
-
-    if not any(k in text for k in ATTACK_KEYWORDS):
-        return None
-
-    return "major" if any(t in text for t in CRITICAL_TARGETS) else "minor"
+        if name not in existing:
+            github("POST", "/labels", {"name": name, "color": color, "description": text})
 
 
-def make_id(url, title):
-    raw = (url or title).encode("utf-8")
-    return hashlib.sha1(raw).hexdigest()[:12]
+def issue_body(c):
+    return (
+        f"### Titular\n\n{c['title']}\n\n### Entidad afectada\n\n{c['target']}\n\n"
+        f"### Fecha del incidente\n\n{c['date']}\n\n### Medio\n\n{c['source']}\n\n### Enlace\n\n{c['url']}\n\n"
+        "---\n"
+        "Antes de decidir, comprueba que la entidad afectada lo ha confirmado. Si hace falta, edita los campos de arriba "
+        "(sobre todo la entidad y la fecha).\n\n"
+        "- Etiqueta **mayor**: se publica y reinicia el contador.\n"
+        "- Etiqueta **menor**: se publica sin reiniciar el contador.\n"
+        "- **Cerrar** sin etiqueta: se descarta.\n"
+    )
 
 
-def main():
-    data = load_data()
-    existing_ids = {item["id"] for item in data["incidents"]}
-    new_items = []
+# ---------- Modos ----------
 
-    for source_name, feed_url in RSS_FEEDS:
+def collect(incidents):
+    import feedparser
+    import socket
+
+    socket.setdefaulttimeout(25)
+    now = datetime.now(timezone.utc)
+    found, ok = [], 0
+    for source, url in RSS_FEEDS:
         try:
-            feed = feedparser.parse(feed_url)
-        except Exception as e:
-            print(f"Error leyendo {source_name}: {e}")
+            feed = feedparser.parse(url, agent="Mozilla/5.0 (compatible; dias-sin-ciberataques-es)")
+        except Exception as e:  # una fuente caída no debe parar las demás
+            print(f"FALLO  {source}: {e}")
             continue
-
-        for entry in feed.entries[:25]:
-            title = (getattr(entry, "title", "") or "").strip()
-            summary = re.sub(r"<[^>]+>", " ", (getattr(entry, "summary", "") or "")).strip()
-            link = (getattr(entry, "link", "") or "").strip()
-
-            severity = classify_entry(title, summary)
-            if not severity:
+        if not feed.entries:
+            print(f"FALLO  {source}: sin noticias (estado {feed.get('status')})")
+            continue
+        ok += 1
+        print(f"OK     {source}: {len(feed.entries)} noticias")
+        for entry in feed.entries[:40]:
+            title = one_line(entry.get("title"))
+            link = safe_url(entry.get("link"))
+            stamp = entry.get("published_parsed") or entry.get("updated_parsed")
+            when = datetime(*stamp[:6], tzinfo=timezone.utc) if stamp else now
+            if not title or not link or now - when > timedelta(days=MAX_AGE_DAYS):
                 continue
-
-            item_id = make_id(link, title)
-            if item_id in existing_ids:
+            if not is_candidate(title) or already_registered(title, when.date(), incidents):
                 continue
+            guess = ", ".join(sorted(n for n in re.findall(r"\b[A-ZÁÉÍÓÚÑ][\w.&-]*\w", title) if n.lower() in names(title)))
+            found.append({"title": title, "target": guess or "COMPLETAR", "date": when.date().isoformat(),
+                          "source": source, "url": link})
+    return found, ok
 
-            dt = parse_entry_date(entry)
-            new_items.append({
-                "id": item_id,
-                "date": dt.isoformat().replace("+00:00", "Z"),
-                "title": title,
-                "target": "Infraestructura / Entidad en ES" if severity == "major" else "Incidente general / Ruido",
-                "severity": severity,
-                "source": source_name,
-                "url": link
-            })
-            existing_ids.add(item_id)
 
-    if not new_items:
-        print("Sin novedades.")
-        return
+def scan(dry_run=False):
+    candidates, ok = collect(load_incidents())
+    if ok == 0:
+        sys.exit("Ninguna fuente responde: no se actualiza la hora de comprobación.")
 
-    all_incidents = new_items + data["incidents"]
-    all_incidents.sort(key=lambda x: x["date"], reverse=True)
-    data["incidents"] = all_incidents[:100]
+    seen_urls, seen_names = set(), set()
+    if not dry_run:
+        ensure_labels()
+        since = datetime.now(timezone.utc) - timedelta(days=GROUP_DAYS)
+        for issue in github("GET", "/issues?labels=candidato&state=all&per_page=100"):
+            seen_urls.update(re.findall(r"https?://\S+", issue["body"] or ""))
+            if datetime.fromisoformat(issue["created_at"].replace("Z", "+00:00")) > since:
+                seen_names |= names(issue["title"])
 
-    major_dates = [i["date"] for i in data["incidents"] if i["severity"] == "major"]
-    if major_dates:
-        latest_major = max(major_dates)
-        old_major = data.get("last_major_incident")
-        if old_major and latest_major > old_major:
-            d_old = datetime.fromisoformat(old_major.replace("Z", "+00:00"))
-            d_new = datetime.fromisoformat(latest_major.replace("Z", "+00:00"))
-            streak = max(0, (d_new - d_old).days)
-            if streak > data.get("record_days", 0):
-                data["record_days"] = streak
-            data["last_major_incident"] = latest_major
-        elif not old_major:
-            data["last_major_incident"] = latest_major
+    opened = 0
+    for c in candidates:
+        if opened >= MAX_PER_RUN:
+            break
+        if c["url"] in seen_urls or names(c["title"]) & seen_names:
+            continue
+        seen_urls.add(c["url"])
+        seen_names |= names(c["title"])
+        opened += 1
+        print(f"PROPUESTA  {c['title']}  [{c['source']}]")
+        if not dry_run:
+            github("POST", "/issues", {"title": c["title"], "body": issue_body(c), "labels": ["candidato"]})
 
-    save_data(data)
-    print(f"Añadidos {len(new_items)} incidentes nuevos.")
+    if not dry_run:
+        write_json(STATUS_FILE, {
+            "last_checked": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "feeds_ok": ok, "feeds_total": len(RSS_FEEDS),
+        })
+    print(f"{opened} propuestas nuevas; {ok}/{len(RSS_FEEDS)} fuentes activas.")
+
+
+def parse_issue(body):
+    fields = {}
+    for name, value in re.findall(r"^### (.+?)\s*\n+(.*?)(?=^### |^---|\Z)", (body or "").replace("\r", ""), re.S | re.M):
+        fields[name.strip().lower()] = one_line(value)
+    item = {
+        "date": fields.get("fecha del incidente", ""), "target": fields.get("entidad afectada", ""),
+        "title": fields.get("titular", ""), "source": fields.get("medio", ""), "url": safe_url(fields.get("enlace", "")),
+    }
+    try:
+        when = date.fromisoformat(item["date"])
+    except ValueError:
+        raise ValueError("La fecha debe tener el formato AAAA-MM-DD.")
+    if when > date.today() + timedelta(days=1):
+        raise ValueError("La fecha está en el futuro.")
+    if not item["title"] or not item["source"] or not item["url"]:
+        raise ValueError("Faltan el titular, el medio o un enlace válido.")
+    if item["target"] in ("", "COMPLETAR"):
+        raise ValueError("Falta la entidad afectada.")
+    return item
+
+
+def approve():
+    event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
+    issue = event["issue"]
+    severity = {"mayor": "major", "menor": "minor"}[event["label"]["name"]]
+    trusted = issue["user"]["login"] == "github-actions[bot]" or issue["author_association"] in ("OWNER", "MEMBER", "COLLABORATOR")
+    if not trusted:
+        sys.exit("Propuesta de una persona externa: crea la tuya con los datos comprobados.")
+    try:
+        item = parse_issue(issue["body"])
+    except ValueError as e:
+        github("POST", f"/issues/{issue['number']}/comments",
+               {"body": f"No se ha publicado. {e} Edita la propuesta, quita la etiqueta y vuelve a ponerla."})
+        sys.exit(str(e))
+    item["id"] = hashlib.sha1(item["url"].encode()).hexdigest()[:12]
+    item["severity"] = severity
+    rest = [i for i in load_incidents() if i["id"] != item["id"]]
+    write_json(DATA_FILE, {"incidents": sorted(rest + [item], key=lambda i: i["date"], reverse=True)})
+    print(f"Publicado como {severity}: {item['title']}")
+
+
+def close_approved():
+    event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
+    number = event["issue"]["number"]
+    github("POST", f"/issues/{number}/comments", {"body": "Publicado. La web se actualizará en unos minutos."})
+    github("PATCH", f"/issues/{number}", {"state": "closed"})
 
 
 if __name__ == "__main__":
-    main()
+    mode = sys.argv[1] if len(sys.argv) > 1 else "scan"
+    {"scan": scan, "--dry-run": lambda: scan(dry_run=True), "approve": approve, "close": close_approved}[mode]()

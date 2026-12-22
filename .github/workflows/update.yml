@@ -1,39 +1,37 @@
-name: Actualizar Ciberataques ES
+name: Buscar posibles ciberataques
 
 on:
   schedule:
-    - cron: "0 */3 * * *"
+    - cron: "17 */3 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+  issues: write
+
+concurrency:
+  group: datos
+  cancel-in-progress: false
 
 jobs:
-  update-incidents:
+  buscar:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Descargar repositorio
-        uses: actions/checkout@v4
-
-      - name: Configurar Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-
-      - name: Instalar dependencias
-        run: pip install feedparser
-
-      - name: Ejecutar scraper
+      - run: pip install feedparser==6.0.11
+      - name: Leer noticias y abrir propuestas
         run: python update.py
-
-      - name: Guardar cambios si hay incidentes nuevos
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Guardar la hora de comprobación
         run: |
-          if [ -n "$(git status --porcelain incidents.json)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add incidents.json
-            git commit -m "chore: actualizar incidents.json"
-            git push
-          else
-            echo "Sin cambios en incidents.json"
-          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add status.json
+          git diff --cached --quiet || git commit -m "chore: comprobación de fuentes"
+          git pull --rebase
+          git push

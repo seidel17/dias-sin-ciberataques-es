@@ -1,0 +1,12 @@
+.git
+.github
+.wrangler
+.assetsignore
+.gitignore
+node_modules
+update.py
+README.md
+wrangler.jsonc
+__pycache__
+worker.js
+Claude outputs

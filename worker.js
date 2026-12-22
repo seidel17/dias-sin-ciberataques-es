@@ -1,0 +1,47 @@
+// Solo se ejecuta cuando alguien pide algo que NO existe en la web: es donde aparecen
+// los robots que buscan contraseñas, paneles o copias de seguridad.
+// Las anotaciones se ven en Cloudflare (Observability). No se guarda la IP.
+const RULES = [
+  ["busca secretos", /\.(?:env|git|svn|aws|ssh|htpasswd|htaccess|npmrc|DS_Store)|credentials|secrets?\b|id_rsa|config\.(?:json|php|ya?ml)|wrangler/i],
+  ["busca copias de seguridad", /backup|dump|\.(?:sql|bak|old|zip|tar|gz|rar|7z)(?:$|\?)/i],
+  ["ataque a WordPress", /wp-|wordpress|xmlrpc/i],
+  ["busca panel de administración", /admin|login|phpmyadmin|dashboard|cpanel|manager|console/i],
+  ["intento de inyección", /<|union[\s+/*]+(?:all[\s+/*]+)?select|\.\.\/|\/etc\/passwd|javascript:|\$\{|\bor\b\s+1=1|sleep\(|cmd=|eval\(/i],
+  ["busca programas vulnerables", /\.(?:php\d?|aspx?|jsp|cgi)(?:$|[/?])|cgi-bin|actuator|vendor\/|graphql|\/api(?:\/|$)/i],
+];
+const HARMLESS = /^\/(?:robots\.txt|sitemap[\w-]*\.xml|favicon\.ico|apple-touch-icon[\w-]*\.png|ads\.txt|(?:site\.web)?manifest(?:\.json)?|\.well-known\/.*)$/i;
+
+function classify(method, target, path) {
+  let decoded = target;
+  // Dos pasadas: es habitual codificar dos veces para esquivar filtros.
+  for (let i = 0; i < 2; i++) { try { decoded = decodeURIComponent(decoded); } catch { break; } }
+  for (const [name, pattern] of RULES) if (pattern.test(decoded)) return name;
+  if (!["GET", "HEAD", "OPTIONS"].includes(method)) return "intenta enviar datos";
+  return HARMLESS.test(path) ? "normal" : "página inexistente";
+}
+
+export default {
+  async fetch(request) {
+    const url = new URL(request.url);
+    const cf = request.cf || {};
+    const type = classify(request.method, url.pathname + url.search, url.pathname);
+    console.log({
+      tipo: type,
+      sospechoso: !["normal", "página inexistente"].includes(type),
+      ruta: (url.pathname + url.search).slice(0, 300),
+      metodo: request.method,
+      pais: cf.country || "",
+      red: cf.asOrganization || "",
+      programa: (request.headers.get("user-agent") || "").slice(0, 200),
+    });
+    return new Response(request.method === "HEAD" ? null : "404: esta página no existe.\n", {
+      status: 404,
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "X-Content-Type-Options": "nosniff",
+        "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
+        "Cache-Control": "no-store",
+      },
+    });
+  },
+};
