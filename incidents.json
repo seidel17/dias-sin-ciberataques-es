@@ -28,6 +28,15 @@
       "url": "https://www.escudodigital.com/ciberseguridad/brico-depot-alerta-a-sus-clientes-de-una-filtracion-de-datos-personales-tras-un-incidente-de-seguridad.html"
     },
     {
+      "date": "2026-12-21",
+      "target": "Diputación de Badajoz",
+      "title": "Un ciberataque deja sin servicios informáticos a los ayuntamientos de Badajoz",
+      "source": "Escudo Digital",
+      "url": "https://www.escudodigital.com/ciberseguridad/ciberataque-diputacion-badajoz-servicios-informaticos-ayuntamientos.html",
+      "id": "65f844a705c7",
+      "severity": "major"
+    },
+    {
       "id": "b098569f2308",
       "date": "2026-12-19",
       "target": "Red.es",
