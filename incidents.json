@@ -10,6 +10,24 @@
       "url": "https://www.muycomputerpro.com/2026/12/21/dgt-limita-parte-servicios-tras-ciberataque"
     },
     {
+      "id": "199138097641",
+      "date": "2026-12-21",
+      "target": "Kutxabank",
+      "title": "Kutxabank detecta un acceso malicioso a formularios con datos personales, sin datos bancarios",
+      "severity": "major",
+      "source": "Deia",
+      "url": "https://www.deia.eus/economia/2026/12/21/kutxabank-detecta-incidencia-seguridad-servidores-datos-11881184.html"
+    },
+    {
+      "id": "0d1cb0ef48ba",
+      "date": "2026-12-21",
+      "target": "Brico Depôt",
+      "title": "Brico Depôt avisa de una filtración de datos de clientes en un proveedor externo",
+      "severity": "minor",
+      "source": "Escudo Digital",
+      "url": "https://www.escudodigital.com/ciberseguridad/brico-depot-alerta-a-sus-clientes-de-una-filtracion-de-datos-personales-tras-un-incidente-de-seguridad.html"
+    },
+    {
       "id": "b098569f2308",
       "date": "2026-12-19",
       "target": "Red.es",

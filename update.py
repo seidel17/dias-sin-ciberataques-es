@@ -185,6 +185,7 @@ def collect(incidents):
         print(f"OK     {source}: {len(feed.entries)} noticias")
         for entry in feed.entries[:40]:
             title = one_line(entry.get("title"))
+            title = re.sub(r"^[^|]{1,30}\|\s*", "", title)  # quita la sección: «ciberseguridad | …»
             link = safe_url(entry.get("link"))
             stamp = entry.get("published_parsed") or entry.get("updated_parsed")
             when = datetime(*stamp[:6], tzinfo=timezone.utc) if stamp else now
