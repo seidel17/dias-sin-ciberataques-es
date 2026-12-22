@@ -1,0 +1,16 @@
+{
+  "last_updated": "2026-12-22T07:58:00Z",
+  "last_major_incident": "2026-12-10T10:30:00Z",
+  "record_days": 45,
+  "incidents": [
+    {
+      "id": "init-001",
+      "date": "2026-12-10T10:30:00Z",
+      "title": "Ciberataque con impacto en servicios municipales (ejemplo inicial)",
+      "target": "Administración Pública",
+      "severity": "major",
+      "source": "Registro inicial",
+      "url": "https://www.incibe.es/"
+    }
+  ]
+}

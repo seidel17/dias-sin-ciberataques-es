@@ -1,0 +1,39 @@
+name: Actualizar Ciberataques ES
+
+on:
+  schedule:
+    - cron: "0 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-incidents:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependencias
+        run: pip install feedparser
+
+      - name: Ejecutar scraper
+        run: python update.py
+
+      - name: Guardar cambios si hay incidentes nuevos
+        run: |
+          if [ -n "$(git status --porcelain incidents.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add incidents.json
+            git commit -m "chore: actualizar incidents.json"
+            git push
+          else
+            echo "Sin cambios en incidents.json"
+          fi
