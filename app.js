@@ -131,7 +131,8 @@ function drawImage(height) {
   ctx.shadowBlur = 0;
   text(`${state.days === 1 ? "día" : "días"} sin un ciberataque mayor confirmado`, 52, 700, "#e2e8f0", mid + 140);
   text(`Último: ${state.last.target}, ${longDate(state.last.date)}`, 34, 400, "#a9b6c9", mid + 300);
-  text(location.host, 32, 600, accent, mid + 460);
+  text("@linuxyciber30s", 38, 700, accent, mid + 410);
+  text(location.host, 26, 400, "#a9b6c9", mid + 465);
   return new Promise(done => c.toBlob(done, "image/png"));
 }
 
