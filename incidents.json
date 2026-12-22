@@ -1,6 +1,15 @@
 {
   "incidents": [
     {
+      "date": "2026-12-22",
+      "target": "Cajamar",
+      "title": "Cajamar detecta un acceso no autorizado que pudo exponer datos personales de clientes",
+      "source": "elEconomista",
+      "url": "https://www.eleconomista.es/banca-finanzas/noticias/14039247/12/26/cajamar-sufre-un-incidente-de-seguridad-que-afecta-a-datos-personales-de-clientes-pero-no-bancarios.html",
+      "id": "9ad779567a1b",
+      "severity": "major"
+    },
+    {
       "id": "de48a2b5043a",
       "date": "2026-12-21",
       "target": "DGT",
