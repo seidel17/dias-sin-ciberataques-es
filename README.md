@@ -26,7 +26,7 @@ comando de despliegue: `npx wrangler deploy`. Cada cambio en `main` se publica s
 Todo se ve en la cuenta de Cloudflare; la web no tiene panel ni acceso privado.
 
 - **Visitas:** Web Analytics.
-- **Cosas raras:** Workers & Pages → `dias-sin-ciberataques-es` → Observability. Filtra por `sospechoso = true` y agrupa por `tipo`, `pais` o `ruta`.
+- **Cosas raras:** Workers & Pages → `es` → Observability. Filtra por `sospechoso = true` y agrupa por `tipo`, `pais` o `ruta`.
 
 ## Imágenes para redes
 
