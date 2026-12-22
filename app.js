@@ -38,6 +38,31 @@ function render() {
   $("recent").textContent = state.recent;
   $("record").textContent = plural(state.record);
   $("since").textContent = `desde el ${longDate(state.first.date)}`;
+  renderTab();
+}
+
+// Icono y título de la pestaña con los días reales.
+let tabDrawn = "";
+function renderTab() {
+  const key = state.days + state.level;
+  if (key === tabDrawn) return;
+  tabDrawn = key;
+  document.title = `${plural(state.days)} sin ciberataques en España`;
+  const c = document.createElement("canvas");
+  c.width = c.height = 64;
+  const ctx = c.getContext("2d");
+  const color = { alert: "#ff4d6a", recent: "#ffb020", calm: "#00ff88" }[state.level];
+  ctx.fillStyle = "#070b0f";
+  ctx.beginPath(); ctx.roundRect(0, 0, 64, 64, 14); ctx.fill();
+  ctx.strokeStyle = color; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.roundRect(3, 3, 58, 58, 12); ctx.stroke();
+  const label = String(state.days);
+  ctx.fillStyle = color; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.font = `800 ${[48, 40, 29, 22][label.length - 1] || 18}px Arial, sans-serif`;
+  ctx.fillText(label, 32, 35);
+  const icon = document.querySelector('link[rel="icon"]');
+  icon.type = "image/png";
+  icon.href = c.toDataURL("image/png");
 }
 
 function renderList() {
@@ -138,6 +163,11 @@ document.querySelectorAll(".tab").forEach(tab => tab.addEventListener("click", (
 $("shareBtn").addEventListener("click", () => state && share());
 $("postBtn").addEventListener("click", () => state && saveImage(1080, "dias-sin-ciberataques-post.png"));
 $("storyBtn").addEventListener("click", () => state && saveImage(1920, "dias-sin-ciberataques-story.png"));
+
+// Las imágenes para redes solo se muestran al abrir la web con #redes al final.
+const toggleImages = () => { $("postBtn").hidden = $("storyBtn").hidden = location.hash !== "#redes"; };
+addEventListener("hashchange", toggleImages);
+toggleImages();
 
 const getJson = async path => { const r = await fetch(path, { cache: "no-cache" }); if (!r.ok) throw new Error(r.status); return r.json(); };
 
