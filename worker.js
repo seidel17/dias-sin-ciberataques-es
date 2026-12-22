@@ -20,9 +20,18 @@ function classify(method, target, path) {
   return HARMLESS.test(path) ? "normal" : "página inexistente";
 }
 
+// Verificación de Google Search Console. No la borres: Google la vuelve a comprobar.
+// Va aquí y no como archivo para que responda sin redirección.
+const GOOGLE_FILE = "googlee0e5065b66178721.html";
+
 export default {
   async fetch(request) {
     const url = new URL(request.url);
+    if (url.pathname === `/${GOOGLE_FILE}`) {
+      return new Response(`google-site-verification: ${GOOGLE_FILE}`, {
+        headers: { "Content-Type": "text/html; charset=utf-8", "X-Content-Type-Options": "nosniff" },
+      });
+    }
     const cf = request.cf || {};
     const type = classify(request.method, url.pathname + url.search, url.pathname);
     console.log({

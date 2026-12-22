@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://es.diassinciberataques.workers.dev/sitemap.xml
