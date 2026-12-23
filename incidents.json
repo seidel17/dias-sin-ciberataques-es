@@ -200,6 +200,20 @@
       "summary": "El incidente ocurrió en un proveedor de SEUR Pro y pudo afectar a información de clientes y envíos."
     },
     {
+      "date": "2026-12-09",
+      "target": "Endesa",
+      "title": "Endesa reconoce el robo de datos de clientes, incluido el DNI, en un ataque a un proveedor",
+      "source": "Mundiario",
+      "url": "https://www.mundiario.com/economia/endesa-reconoce-ciberataque-que-expone-datos-personales-clientes/20261223204126460213.html",
+      "data": [
+        "contacto",
+        "identidad"
+      ],
+      "summary": "Atacaron a un proveedor que gestiona la firma digital de contratos y se llevaron nombres, teléfonos, correos y DNI de clientes. Endesa lo supo el 9 de diciembre y avisó a los afectados el 23.",
+      "id": "66ef5da043c7",
+      "severity": "major"
+    },
+    {
       "id": "4c79dc25d3a6",
       "date": "2026-12-07",
       "target": "Milanuncios",
