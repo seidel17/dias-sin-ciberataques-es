@@ -1,5 +1,8 @@
 {
-  "last_checked": "2026-12-23T01:23:30Z",
-  "feeds_ok": 4,
-  "feeds_total": 5
+  "last_checked": "2026-12-23T08:35:28Z",
+  "feeds_ok": 7,
+  "feeds_total": 8,
+  "feeds_failed": [
+    "MuyComputerPRO"
+  ]
 }
