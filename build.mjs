@@ -1,0 +1,108 @@
+// Genera la web publicada en dist/: portada, una página por ataque y sitemap.
+// Cloudflare lo ejecuta solo en cada despliegue. No necesita instalar nada.
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync } from "node:fs";
+
+const SITE = "https://es.diassinciberataques.workers.dev";
+const COPY = ["app.js", "style.css", "favicon.svg", "og.png", "robots.txt", "status.json", "_headers"];
+
+// Consejos según lo que se vio en cada caso.
+const ADVICE = {
+  contacto: ["Datos personales o de contacto", "Desconfía de correos, SMS y llamadas en su nombre, aunque sepan tu nombre o tu pedido. No pulses enlaces: entra tú en la web o la app oficial."],
+  compras: ["Compras o pedidos", "Cuidado con avisos falsos de entregas, devoluciones o pagos pendientes que mencionen una compra real."],
+  identidad: ["Nombre y DNI", "Vigila que nadie contrate nada a tu nombre. Si recibes un contrato, una factura o una deuda que no reconoces, reclama a la empresa y denúncialo."],
+  "contraseñas": ["Contraseñas", "Cambia la contraseña en ese servicio y en cualquier otro donde la repitas. Activa la verificación en dos pasos."],
+  bancarios: ["Tarjetas o datos bancarios", "Revisa los movimientos y activa los avisos de tu banco. Si ves un cargo extraño o tu banco te lo aconseja, bloquea la tarjeta y pide otra."],
+  salud: ["Datos de salud", "Desconfía de quien mencione tu historial médico para pedirte dinero o datos. Si te amenazan, no pagues, guarda las pruebas y denuncia."],
+  servicio: ["Servicios interrumpidos", "Consulta el estado en la web o las redes oficiales antes de hacer un trámite, y guarda justificantes si se te pasa un plazo."],
+  "sin concretar": ["Sin concretar", "Todavía no se sabe qué datos hay afectados, o la fuente no lo detalla. Atento a si te avisan directamente y comprueba ese aviso en el canal oficial."],
+};
+const MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const slugify = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const longDate = d => { const [y, m, day] = d.split("-").map(Number); return `${day} de ${MONTHS[m - 1]} de ${y}`; };
+const safeUrl = u => (/^https?:\/\//i.test(u) ? u : "#");
+
+const { incidents } = JSON.parse(readFileSync("incidents.json", "utf8"));
+const used = new Set();
+for (const i of incidents) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(i.date)) throw new Error(`Fecha incorrecta en ${i.target}: ${i.date}`);
+  let slug = `${slugify(i.target)}-${i.date}`;
+  for (let n = 2; used.has(slug); n++) slug = `${slugify(i.target)}-${i.date}-${n}`;
+  used.add(slug);
+  i.slug = slug;
+  i.data = (i.data || []).filter(d => ADVICE[d]);
+  if (!i.data.length) i.data = ["sin concretar"];
+}
+incidents.sort((a, b) => b.date.localeCompare(a.date));
+
+function page(i) {
+  const [y, m] = i.date.split("-").map(Number);
+  const title = `Ciberataque ${i.target}, ${MONTHS[m - 1]} de ${y}: qué se sabe y qué hacer`;
+  const summary = i.summary || i.title + ".";
+  const others = incidents.filter(o => o !== i && o.severity === "major").slice(0, 4);
+  return `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(summary)}">
+  <meta name="theme-color" content="#070b0f">
+  <link rel="canonical" href="${SITE}/ataque/${i.slug}">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:url" content="${SITE}/ataque/${i.slug}">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(summary)}">
+  <meta property="og:image" content="${SITE}/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="container detail">
+    <a class="back" href="/">← Ver el contador</a>
+    <p class="meta"><span>${longDate(i.date)}</span><span>${i.severity === "major" ? "Incidente mayor" : "Incidente menor"}</span></p>
+    <h1>${esc(i.title)}</h1>
+    <h2>Qué se sabe</h2>
+    <p>${esc(summary)}</p>
+    <h2>Qué se vio afectado</h2>
+    <ul class="tags">${i.data.map(d => `<li>${ADVICE[d][0]}</li>`).join("")}</ul>
+    <h2>Qué hacer si te afecta</h2>
+    <ul class="advice">
+${i.data.map(d => `      <li>${ADVICE[d][1]}</li>`).join("\n")}
+      <li>No des claves ni códigos a nadie que te contacte, aunque diga ser de la empresa.</li>
+      <li>¿Dudas? Llama gratis al <strong>017</strong>, la línea de ayuda en ciberseguridad de INCIBE.</li>
+    </ul>
+    <p class="source">Fuente: <a href="${esc(safeUrl(i.url))}" target="_blank" rel="noopener noreferrer">${esc(i.source)}</a>. La información puede haber cambiado desde su publicación.</p>
+    <h2>Otros ciberataques</h2>
+    <ul class="others">${others.map(o => `<li><a href="/ataque/${o.slug}">${esc(o.target)}</a> <span>${longDate(o.date)}</span></li>`).join("")}</ul>
+    <footer><p>Proyecto independiente de <strong>@linuxyciber30s</strong>, sin relación con ${esc(i.target)} ni con ningún organismo oficial.</p></footer>
+  </main>
+</body>
+</html>
+`;
+}
+
+rmSync("dist", { recursive: true, force: true });
+mkdirSync("dist/ataque", { recursive: true });
+for (const f of COPY) copyFileSync(f, `dist/${f}`);
+for (const i of incidents) writeFileSync(`dist/ataque/${i.slug}.html`, page(i));
+writeFileSync("dist/incidents.json", JSON.stringify({ incidents }));
+
+// La lista va ya escrita en la portada para que los buscadores vean los enlaces.
+const list = incidents.filter(i => i.severity === "major").map(i =>
+  `<article class="item"><div class="meta"><span>${longDate(i.date)}</span><span>${esc(i.target)}</span></div><a href="/ataque/${i.slug}">${esc(i.title)}</a></article>`).join("");
+const home = readFileSync("index.html", "utf8");
+const slot = '<div id="list" class="list"></div>';
+if (!home.includes(slot)) throw new Error("Falta la lista en index.html");
+writeFileSync("dist/index.html", home.replace(slot, () => `<div id="list" class="list">${list}</div>`));
+
+const urls = [`  <url><loc>${SITE}/</loc></url>`, ...incidents.map(i => `  <url><loc>${SITE}/ataque/${i.slug}</loc></url>`)];
+writeFileSync("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`);
+
+const rfcDate = d => new Date(d + "T12:00:00Z").toUTCString();
+const feed = incidents.slice(0, 30).map(i => `  <item><title>${esc(i.title)}</title><link>${SITE}/ataque/${i.slug}</link><guid>${SITE}/ataque/${i.slug}</guid><pubDate>${rfcDate(i.date)}</pubDate><description>${esc(i.summary || i.title)}</description></item>`);
+writeFileSync("dist/feed.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Días sin ciberataques en España</title><link>${SITE}/</link><description>Ciberataques confirmados en España, con su fuente</description><language>es</language>\n${feed.join("\n")}\n</channel></rss>\n`);
+console.log(`dist/ listo: portada y ${incidents.length} páginas de ataques`);

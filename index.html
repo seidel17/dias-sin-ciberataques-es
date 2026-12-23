@@ -18,6 +18,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://es.diassinciberataques.workers.dev/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Días sin ciberataques en España" href="/feed.xml">
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
 </head>
@@ -42,6 +43,15 @@
       <div class="stat"><div class="label">Última comprobación</div><div id="sync" class="val">–</div></div>
     </section>
 
+    <section class="chart" aria-labelledby="chartTitle">
+      <h2 id="chartTitle">Ciberataques mayores por mes</h2>
+      <div id="bars" class="bars" role="list"></div>
+      <p id="chartNote" class="note"></p>
+    </section>
+
+    <label class="search" for="q">¿Está tu banco, tu hospital o tu tienda?
+      <input id="q" type="search" placeholder="Busca una empresa u organismo" autocomplete="off" maxlength="60">
+    </label>
     <div class="tabs">
       <button class="tab" type="button" data-filter="major" aria-pressed="true">Mayores</button>
       <button class="tab" type="button" data-filter="minor" aria-pressed="false">Menores</button>
@@ -54,7 +64,8 @@
         <li><strong>Vuelve a 0:</strong> un ciberataque confirmado que afecta a un servicio público, un operador crítico, un hospital o una gran empresa en España.</li>
         <li><strong>No reinicia:</strong> rumores, amenazas sin confirmar, avisos de vulnerabilidades e incidentes de menor alcance.</li>
         <li><strong>La fecha</strong> es la del ataque o, si no se conoce, la de su detección o anuncio.</li>
-        <li>Un programa busca noticias cada 3 horas y una persona confirma cada incidente. El registro empieza en septiembre de 2026 y puede no ser exhaustivo.</li>
+        <li>Un programa busca noticias de forma automática durante todo el día y una persona confirma cada incidente. El registro empieza en septiembre de 2026 y puede no ser exhaustivo.</li>
+        <li><strong>No contamos todos los avisos:</strong> otros recuentos dan cifras más altas porque incluyen incidentes pequeños o sin confirmar.</li>
       </ul>
     </section>
     <footer>
@@ -64,6 +75,7 @@
         <a href="https://x.com/linuxyciber30s" target="_blank" rel="me noopener">X</a>
         <a href="https://www.tiktok.com/@linuxyciber30s" target="_blank" rel="me noopener">TikTok</a>
         <a href="https://www.youtube.com/@Linuxyciber30s" target="_blank" rel="me noopener">YouTube</a>
+        <a href="/feed.xml">RSS</a>
       </nav>
       <p>Proyecto independiente, sin relación con ningún organismo oficial. Esta web no usa cookies. Medimos las visitas de forma agregada y registramos las peticiones a páginas inexistentes, sin guardar la IP.</p>
     </footer>

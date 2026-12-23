@@ -7,7 +7,11 @@
       "source": "elEconomista",
       "url": "https://www.eleconomista.es/banca-finanzas/noticias/14039247/12/26/cajamar-sufre-un-incidente-de-seguridad-que-afecta-a-datos-personales-de-clientes-pero-no-bancarios.html",
       "id": "9ad779567a1b",
-      "severity": "major"
+      "severity": "major",
+      "data": [
+        "contacto"
+      ],
+      "summary": "Cajamar detectó un acceso no legítimo a sistemas internos que pudo comprometer algunos datos personales de clientes, sin concretar cuáles. Según sus primeros análisis, los datos bancarios no están afectados."
     },
     {
       "id": "de48a2b5043a",
@@ -16,7 +20,11 @@
       "title": "Un ciberataque limita la app miDGT y la sede electrónica de Tráfico",
       "severity": "major",
       "source": "MuyComputerPRO",
-      "url": "https://www.muycomputerpro.com/2026/12/21/dgt-limita-parte-servicios-tras-ciberataque"
+      "url": "https://www.muycomputerpro.com/2026/12/21/dgt-limita-parte-servicios-tras-ciberataque",
+      "data": [
+        "servicio"
+      ],
+      "summary": "La DGT confirmó un ciberataque y avisó de limitaciones temporales en sus servicios digitales. No ha aclarado si los atacantes accedieron a datos personales."
     },
     {
       "id": "199138097641",
@@ -25,7 +33,11 @@
       "title": "Kutxabank detecta un acceso malicioso a formularios con datos personales, sin datos bancarios",
       "severity": "major",
       "source": "Deia",
-      "url": "https://www.deia.eus/economia/2026/12/21/kutxabank-detecta-incidencia-seguridad-servidores-datos-11881184.html"
+      "url": "https://www.deia.eus/economia/2026/12/21/kutxabank-detecta-incidencia-seguridad-servidores-datos-11881184.html",
+      "data": [
+        "contacto"
+      ],
+      "summary": "El banco detectó un acceso malicioso a formularios de contacto alojados en un proveedor externo. Avisa a los afectados y descarta por ahora datos bancarios."
     },
     {
       "id": "0d1cb0ef48ba",
@@ -34,7 +46,12 @@
       "title": "Brico Depôt avisa de una filtración de datos de clientes en un proveedor externo",
       "severity": "minor",
       "source": "Escudo Digital",
-      "url": "https://www.escudodigital.com/ciberseguridad/brico-depot-alerta-a-sus-clientes-de-una-filtracion-de-datos-personales-tras-un-incidente-de-seguridad.html"
+      "url": "https://www.escudodigital.com/ciberseguridad/brico-depot-alerta-a-sus-clientes-de-una-filtracion-de-datos-personales-tras-un-incidente-de-seguridad.html",
+      "data": [
+        "contacto",
+        "compras"
+      ],
+      "summary": "El incidente afectó a la empresa externa que gestiona las valoraciones de clientes. Expuso correos, referencias y fechas de pedidos y productos comprados."
     },
     {
       "date": "2026-12-21",
@@ -43,7 +60,11 @@
       "source": "Escudo Digital",
       "url": "https://www.escudodigital.com/ciberseguridad/ciberataque-diputacion-badajoz-servicios-informaticos-ayuntamientos.html",
       "id": "65f844a705c7",
-      "severity": "major"
+      "severity": "major",
+      "data": [
+        "servicio"
+      ],
+      "summary": "La Diputación suspendió temporalmente los servicios informáticos que presta a los ayuntamientos de la provincia. No consta que se hayan expuesto datos personales."
     },
     {
       "id": "b098569f2308",
@@ -52,7 +73,11 @@
       "title": "Red.es confirma un acceso no autorizado a varios de sus sistemas",
       "severity": "major",
       "source": "Red.es",
-      "url": "https://www.red.es/es/actualidad/noticias/comunicado_institucional"
+      "url": "https://www.red.es/es/actualidad/noticias/comunicado_institucional",
+      "data": [
+        "sin concretar"
+      ],
+      "summary": "Red.es, que gestiona los dominios .es, confirmó un acceso no autorizado a varios sistemas. En ese momento no había detectado extracción de datos personales."
     },
     {
       "id": "af4cc4e68bcb",
@@ -61,7 +86,11 @@
       "title": "GLS España informa de un ciberataque que expone datos de destinatarios",
       "severity": "major",
       "source": "El País",
-      "url": "https://elpais.com/economia/2026-12-19/gls-sufre-un-ciberataque-que-expone-datos-de-destinatarios-de-paquetes-en-plena-campana-de-navidad.html"
+      "url": "https://elpais.com/economia/2026-12-19/gls-sufre-un-ciberataque-que-expone-datos-de-destinatarios-de-paquetes-en-plena-campana-de-navidad.html",
+      "data": [
+        "contacto"
+      ],
+      "summary": "Quedaron expuestos datos de contacto de destinatarios y direcciones asociadas a envíos."
     },
     {
       "id": "b3b758ee413e",
@@ -70,7 +99,11 @@
       "title": "Grifols comunica un incidente de ciberseguridad",
       "severity": "major",
       "source": "Grifols",
-      "url": "https://www.grifols.com/es/view-news/-/news/cybersecurity-incident"
+      "url": "https://www.grifols.com/es/view-news/-/news/cybersecurity-incident",
+      "data": [
+        "sin concretar"
+      ],
+      "summary": "Grifols contuvo el incidente y siguió operando con normalidad. Su primera valoración habla de una exposición limitada, sin datos sensibles."
     },
     {
       "id": "331ad6eb0da4",
@@ -79,7 +112,11 @@
       "title": "Un ciberataque interrumpe la plataforma de pagos Nuek (Indra)",
       "severity": "major",
       "source": "Cinco Días",
-      "url": "https://cincodias.elpais.com/companias/2026-12-15/nuek-indra-sufre-un-ciberataque-en-su-plataforma-de-pagos-que-afecta-a-varios-de-sus-clientes.html"
+      "url": "https://cincodias.elpais.com/companias/2026-12-15/nuek-indra-sufre-un-ciberataque-en-su-plataforma-de-pagos-que-afecta-a-varios-de-sus-clientes.html",
+      "data": [
+        "servicio"
+      ],
+      "summary": "El ataque afectó a la disponibilidad de esta plataforma de pagos para varios clientes. La empresa dice que no hay evidencia de extracción de información sensible y que recuperó los servicios."
     },
     {
       "id": "2bc821368c46",
@@ -88,7 +125,11 @@
       "title": "Aena confirma la filtración de información de repositorios internos, sin efecto en los vuelos",
       "severity": "major",
       "source": "Aena",
-      "url": "https://www.aena.es/es/prensa/comunicado-de-prensa-de-aena-del-16-12-2026.html"
+      "url": "https://www.aena.es/es/prensa/comunicado-de-prensa-de-aena-del-16-12-2026.html",
+      "data": [
+        "sin concretar"
+      ],
+      "summary": "Se filtraron documentos de repositorios internos. Aena aseguró que no afectó al funcionamiento de los aeropuertos."
     },
     {
       "id": "23375189793c",
@@ -96,8 +137,13 @@
       "target": "Renfe",
       "title": "Renfe confirma una fuga de datos de clientes registrados",
       "severity": "major",
-      "source": "OKdiario",
-      "url": "https://okdiario.com/tecnologia/que-estan-multiplicando-ciberataques-espana-este-final-ano-21446924"
+      "source": "Renfe",
+      "url": "https://www.renfe.com/es/es/ayuda/notificacion-personas-afectadas",
+      "data": [
+        "contacto",
+        "contraseñas"
+      ],
+      "summary": "Se extrajeron correos, teléfonos, números de tarjeta Más Renfe y contraseñas protegidas de usuarios registrados. No constan tarjetas bancarias ni documentos de identidad."
     },
     {
       "id": "90ded7d6f1f2",
@@ -106,7 +152,11 @@
       "title": "SEUR informa de un incidente en un proveedor de SEUR Pro",
       "severity": "minor",
       "source": "SEUR",
-      "url": "https://www.seur.com/es/informacion-servicios/"
+      "url": "https://www.seur.com/es/informacion-servicios/",
+      "data": [
+        "contacto"
+      ],
+      "summary": "El incidente ocurrió en un proveedor de SEUR Pro y pudo afectar a información de clientes y envíos."
     },
     {
       "id": "4c79dc25d3a6",
@@ -115,7 +165,11 @@
       "title": "Milanuncios avisa de un acceso no autorizado a datos de contacto",
       "severity": "minor",
       "source": "Cybersecurity News",
-      "url": "https://cybersecuritynews.es/oleada-ciberataques-espana-2026/"
+      "url": "https://cybersecuritynews.es/oleada-ciberataques-espana-2026/",
+      "data": [
+        "contacto"
+      ],
+      "summary": "La plataforma avisó de un acceso no autorizado a información de contacto de usuarios."
     },
     {
       "id": "427eaecc7db5",
@@ -124,7 +178,13 @@
       "title": "HM Hospitales avisa de la publicación de datos clínicos de pacientes",
       "severity": "major",
       "source": "HM Hospitales",
-      "url": "https://www.hmhospitales.com/comunicado-aviso-seguridad"
+      "url": "https://www.hmhospitales.com/comunicado-aviso-seguridad",
+      "data": [
+        "salud",
+        "identidad",
+        "contacto"
+      ],
+      "summary": "Terceros publicaron datos de pacientes: nombre, DNI, número de paciente, contacto e información de la historia clínica. No se ha dicho cuántas personas son."
     },
     {
       "id": "8c277366ccbc",
@@ -133,7 +193,11 @@
       "title": "La Agencia Tributaria reconoce consultas masivas no autorizadas de identidades",
       "severity": "major",
       "source": "Agencia Tributaria",
-      "url": "https://sede.agenciatributaria.gob.es/Sede/todas-noticias/2026/diciembre/17/consulta-no-autorizada-nombres-apellidos-electronica.html"
+      "url": "https://sede.agenciatributaria.gob.es/Sede/todas-noticias/2026/diciembre/17/consulta-no-autorizada-nombres-apellidos-electronica.html",
+      "data": [
+        "identidad"
+      ],
+      "summary": "Hubo consultas masivas que permitían obtener el nombre y los apellidos a partir de un NIF. No se podían ver declaraciones, cuentas bancarias, contraseñas, correo ni teléfono."
     },
     {
       "id": "556ea2dbb4c4",
@@ -142,7 +206,12 @@
       "title": "JYSK notifica una brecha con datos de clientes profesionales",
       "severity": "minor",
       "source": "RedesZone",
-      "url": "https://www.redeszone.net/noticias/seguridad/incidente-seguridad-jysk-clientes-empresas/"
+      "url": "https://www.redeszone.net/noticias/seguridad/incidente-seguridad-jysk-clientes-empresas/",
+      "data": [
+        "contacto",
+        "compras"
+      ],
+      "summary": "La brecha afectó a información de clientes profesionales y a facturas."
     },
     {
       "id": "d7dad4cd7f80",
@@ -151,7 +220,11 @@
       "title": "Redsys reconoce un ciberataque que pudo exponer unas 500.000 tarjetas",
       "severity": "major",
       "source": "Banco de España",
-      "url": "https://www.bde.es/f/webbe/GAP/Secciones/SalaPrensa/NotasInformativas/26/presbe2026-120.pdf"
+      "url": "https://www.bde.es/f/webbe/GAP/Secciones/SalaPrensa/NotasInformativas/26/presbe2026-120.pdf",
+      "data": [
+        "bancarios"
+      ],
+      "summary": "Redsys habló de unas 500.000 tarjetas que pudieron quedar expuestas en compras por internet. Los pagos en tienda física y Bizum quedan descartados."
     },
     {
       "id": "c27a45d3e7d5",
@@ -159,8 +232,13 @@
       "target": "Sanitas",
       "title": "Sanitas confirma un acceso no autorizado a perfiles de MiSanitas",
       "severity": "major",
-      "source": "Channel Partner",
-      "url": "https://www.channelpartner.es/seguridad/principales-ciberataques-en-espana-en-2026/"
+      "source": "WWWhat's new",
+      "url": "https://wwwhatsnew.com/2026/11/30/sanitas-ciberataque-dni-datos-medicos-riesgo-fraude/",
+      "data": [
+        "identidad",
+        "salud"
+      ],
+      "summary": "Se expusieron nombres, DNI y el listado de documentos médicos de la app MiSanitas. La compañía dice que no se accedió al contenido de los informes."
     },
     {
       "id": "6b7efc0601ff",
@@ -169,7 +247,11 @@
       "title": "LaLiga confirma el robo de datos personales de aficionados",
       "severity": "major",
       "source": "LaLiga",
-      "url": "https://www.laliga.com/noticias/laliga-ha-sido-victima-de-un-ciberataque-que-ha-afectado-a-datos-personales-de-aficionados"
+      "url": "https://www.laliga.com/noticias/laliga-ha-sido-victima-de-un-ciberataque-que-ha-afectado-a-datos-personales-de-aficionados",
+      "data": [
+        "contacto"
+      ],
+      "summary": "Afectó a usuarios registrados en servicios digitales de LaLiga y de algunos clubes. LaLiga no detalló en su comunicado qué datos se extrajeron."
     },
     {
       "id": "f726a5cc1f58",
@@ -178,7 +260,12 @@
       "title": "Una brecha en GAME expone datos de contacto y compras de clientes",
       "severity": "minor",
       "source": "FACUA",
-      "url": "https://facua.org/noticias/una-brecha-de-seguridad-en-game-expone-los-datos-personales-de-sus-clientes/"
+      "url": "https://facua.org/noticias/una-brecha-de-seguridad-en-game-expone-los-datos-personales-de-sus-clientes/",
+      "data": [
+        "contacto",
+        "compras"
+      ],
+      "summary": "Quedaron expuestos números de cliente, teléfonos, correos e historial de pedidos."
     },
     {
       "id": "d9756d9d4b44",
@@ -187,7 +274,13 @@
       "title": "Un incidente cifra varios sistemas de Salvamento Marítimo; las emergencias siguen operativas",
       "severity": "major",
       "source": "Salvamento Marítimo",
-      "url": "https://www.salvamentomaritimo.es/aviso-sobre-incidente-de-ciberseguridad-y-posible-afectacion-de-datos-personales"
+      "url": "https://www.salvamentomaritimo.es/aviso-sobre-incidente-de-ciberseguridad-y-posible-afectacion-de-datos-personales",
+      "data": [
+        "servicio",
+        "identidad",
+        "contacto"
+      ],
+      "summary": "Parte de los sistemas quedó inutilizada, pero el servicio de rescate se mantuvo. Pudieron verse afectados datos identificativos y de contacto."
     },
     {
       "id": "78f65f77a2d6",
@@ -196,7 +289,11 @@
       "title": "Un ciberataque interrumpe los servicios digitales del Ayuntamiento de La Laguna",
       "severity": "major",
       "source": "Ayuntamiento de La Laguna",
-      "url": "https://www.lalaguna.es/actualidad/noticias/Comunicado-00004/"
+      "url": "https://www.lalaguna.es/actualidad/noticias/Comunicado-00004/",
+      "data": [
+        "servicio"
+      ],
+      "summary": "El Ayuntamiento suspendió trámites y cerró la sede electrónica, que ya ha reabierto. Su comunicado no menciona datos personales."
     },
     {
       "id": "ab64dd9eeb6c",
@@ -205,7 +302,11 @@
       "title": "Un ciberataque al Servicio Extremeño de Salud afecta a datos de 18.416 pacientes",
       "severity": "major",
       "source": "Junta de Extremadura",
-      "url": "https://www.juntaex.es/en/w/ciberataque-ses?inheritRedirect=true"
+      "url": "https://www.juntaex.es/en/w/ciberataque-ses?inheritRedirect=true",
+      "data": [
+        "salud"
+      ],
+      "summary": "El ataque afectó a registros sanitarios de 18.416 pacientes."
     },
     {
       "id": "55c600a9a71f",
@@ -214,7 +315,11 @@
       "title": "Renfe confirma un incidente vinculado a sistemas externos de Adif",
       "severity": "major",
       "source": "Renfe",
-      "url": "https://grupo.renfe.com/es/es/sala-de-prensa/noticias/2026/09/renfe-investiga-un-incidente-de-ciberseguridad-vinculado-a-sistemas-externos-de-adif"
+      "url": "https://grupo.renfe.com/es/es/sala-de-prensa/noticias/2026/09/renfe-investiga-un-incidente-de-ciberseguridad-vinculado-a-sistemas-externos-de-adif",
+      "data": [
+        "contacto"
+      ],
+      "summary": "El incidente llegó a través de sistemas de Adif. Pudo afectar a nombres y correos; Renfe descartó medios de pago y documentos de identidad."
     }
   ]
 }

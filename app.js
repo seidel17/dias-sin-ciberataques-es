@@ -10,6 +10,7 @@ let state = null;
 const dayNumber = iso => Date.parse(iso + "T00:00:00Z") / DAY;
 const today = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 const longDate = iso => new Date(iso + "T12:00:00Z").toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const plain = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const plural = n => `${n} ${n === 1 ? "día" : "días"}`;
 
 function compute() {
@@ -66,25 +67,65 @@ function renderTab() {
 }
 
 function renderList() {
-  const items = incidents.filter(i => i.severity === filter).sort((a, b) => b.date.localeCompare(a.date));
+  const query = plain($("q").value.trim());
+  // Al buscar se miran todos, mayores y menores.
+  const items = incidents.filter(i => query ? plain(`${i.target} ${i.title}`).includes(query) : i.severity === filter)
+    .sort((a, b) => b.date.localeCompare(a.date));
+  document.querySelector(".tabs").hidden = Boolean(query);
   // textContent en lugar de innerHTML: un titular externo nunca puede ejecutar código.
   $("list").replaceChildren(...items.map(i => {
     const card = document.createElement("article");
     card.className = "item";
     const meta = document.createElement("div");
     meta.className = "meta";
-    for (const text of [longDate(i.date), i.source]) {
+    for (const text of [longDate(i.date), query && i.severity === "minor" ? `${i.target} · menor` : i.target]) {
       const span = document.createElement("span");
       span.textContent = text;
       meta.append(span);
     }
     const link = document.createElement("a");
     link.textContent = i.title;
-    if (/^https?:\/\//i.test(i.url)) { link.href = i.url; link.target = "_blank"; link.rel = "noopener noreferrer"; }
-    card.append(meta, link);
+    link.href = `/ataque/${i.slug}`;
+    const more = document.createElement("span");
+    more.className = "more";
+    more.textContent = "Qué se sabe y qué hacer →";
+    card.append(meta, link, more);
     return card;
   }));
-  if (!items.length) $("list").textContent = "No hay incidentes en esta categoría.";
+  if (!items.length) $("list").textContent = query
+    ? "No está en el registro. Eso no garantiza que no haya tenido un incidente: solo recogemos casos confirmados desde septiembre de 2026."
+    : "No hay incidentes en esta categoría.";
+}
+
+function renderChart() {
+  const major = incidents.filter(i => i.severity === "major");
+  if (!major.length) return;
+  const count = {};
+  for (const i of major) count[i.date.slice(0, 7)] = (count[i.date.slice(0, 7)] || 0) + 1;
+  const months = [];
+  const end = today().slice(0, 7);
+  let [y, m] = major.map(i => i.date).sort()[0].split("-").map(Number);
+  for (let key; (key = `${y}-${String(m).padStart(2, "0")}`) <= end; m === 12 ? (y++, m = 1) : m++) months.push(key);
+  const shown = months.slice(-12);
+  const max = Math.max(...shown.map(k => count[k] || 0));
+  $("bars").replaceChildren(...shown.map(k => {
+    const n = count[k] || 0;
+    const name = new Date(k + "-15T12:00:00Z").toLocaleDateString("es-ES", { month: "long", year: "numeric", timeZone: "UTC" });
+    const bar = document.createElement("div");
+    bar.className = "bar";
+    bar.setAttribute("role", "listitem");
+    bar.setAttribute("aria-label", `${name}: ${n}`);
+    bar.title = `${name}: ${n}`;
+    const value = document.createElement("span");
+    value.textContent = n;
+    const fill = document.createElement("i");
+    fill.style.height = `${(n / max) * 110}px`;
+    const label = document.createElement("small");
+    label.textContent = name.slice(0, 3);
+    bar.append(value, fill, label);
+    return bar;
+  }));
+  $("chartNote").textContent = `${shown[0] === months[0] ? `El registro empieza el ${longDate(major.map(i => i.date).sort()[0])}. ` : ""}El mes actual aún no ha terminado.`;
 }
 
 function renderStatus(status) {
@@ -161,6 +202,7 @@ document.querySelectorAll(".tab").forEach(tab => tab.addEventListener("click", (
   filter = tab.dataset.filter;
   renderList();
 }));
+$("q").addEventListener("input", renderList);
 $("shareBtn").addEventListener("click", () => state && share());
 $("postBtn").addEventListener("click", () => state && saveImage(1080, "dias-sin-ciberataques-post.png"));
 $("storyBtn").addEventListener("click", () => state && saveImage(1920, "dias-sin-ciberataques-story.png"));
@@ -175,7 +217,7 @@ const getJson = async path => { const r = await fetch(path, { cache: "no-cache" 
 (async () => {
   try {
     incidents = (await getJson("/incidents.json")).incidents;
-    render(); renderList();
+    render(); renderChart(); renderList();
   } catch { $("badge").textContent = "Sin conexión"; $("last").textContent = "No se ha podido cargar el registro. Recarga la página."; return; }
   let status = null;
   try { status = await getJson("/status.json"); renderStatus(status); } catch { $("sync").textContent = "No disponible"; }

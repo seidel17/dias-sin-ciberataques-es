@@ -4,7 +4,7 @@ Web estática con un contador y un registro de incidentes confirmados.
 
 ## Cómo se añade un incidente
 
-1. Cada 3 horas, GitHub Actions lee las noticias y abre una propuesta en la pestaña **Issues**.
+1. Cada 15 minutos (o cuando GitHub lo permite), GitHub Actions lee las noticias y abre una propuesta en la pestaña **Issues**.
 2. Comprueba que la entidad afectada lo ha confirmado y corrige los campos si hace falta.
 3. Pon la etiqueta **mayor** (reinicia el contador) o **menor** (no lo reinicia). Para descartarla, ciérrala.
 
@@ -18,7 +18,7 @@ comando de despliegue: `npx wrangler deploy`. Cada cambio en `main` se publica s
 
 ## Probar en el ordenador
 
-    python3 -m http.server 8000
+    node build.mjs && python3 -m http.server 8000 -d dist
     pip install feedparser && python3 update.py --dry-run
 
 ## Ver visitas e intentos sospechosos

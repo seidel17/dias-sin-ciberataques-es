@@ -16,3 +16,12 @@ body:
   - type: input
     attributes: {label: Enlace, placeholder: "https://..."}
     validations: {required: true}
+  - type: dropdown
+    attributes:
+      label: Datos afectados
+      multiple: true
+      options: [contacto, compras, identidad, contraseñas, bancarios, salud, servicio, sin concretar]
+  - type: textarea
+    attributes:
+      label: Resumen
+      description: Una o dos frases para la página del ataque
