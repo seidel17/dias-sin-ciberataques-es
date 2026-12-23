@@ -227,6 +227,19 @@
       "summary": "Redsys habló de unas 500.000 tarjetas que pudieron quedar expuestas en compras por internet. Los pagos en tienda física y Bizum quedan descartados."
     },
     {
+      "date": "2026-11-27",
+      "target": "Universidad de Córdoba",
+      "title": "La Universidad de Córdoba confirma una filtración de datos de unos 2.000 usuarios de Moodle",
+      "source": "Universidad de Córdoba",
+      "url": "https://cordopolis.eldiario.es/cordoba-hoy/sucesos/robo-contrasena-deja-descubierto-datos-miles-estudiantes-profesores-uco_1_13752654.html",
+      "data": [
+        "contacto"
+      ],
+      "summary": "Se publicaron en un foro nombres, apellidos y fotos de perfil de unas 2.000 personas del Moodle del curso 2024/25. La universidad descarta que se vieran afectados DNI, contraseñas o notas. La fecha es la de detección.",
+      "id": "4766f807668b",
+      "severity": "minor"
+    },
+    {
       "id": "c27a45d3e7d5",
       "date": "2026-11-24",
       "target": "Sanitas",
