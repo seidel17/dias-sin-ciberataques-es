@@ -1,5 +1,5 @@
 // Genera la web publicada en dist/: portada, una página por ataque y sitemap.
-// Cloudflare lo ejecuta solo en cada despliegue. No necesita instalar nada.
+// Cloudflare lo ejecuta solo en cada despliegue.
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync } from "node:fs";
 
 const SITE = "https://es.diassinciberataques.workers.dev";
@@ -22,6 +22,11 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;"
 const slugify = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const longDate = d => { const [y, m, day] = d.split("-").map(Number); return `${day} de ${MONTHS[m - 1]} de ${y}`; };
 const safeUrl = u => (/^https?:\/\//i.test(u) ? u : "#");
+
+// Si la herramienta de imágenes falla, la web se publica igual con la imagen general.
+let shareImage = null;
+try { ({ shareImage } = await import("./image.mjs")); }
+catch (e) { console.warn("Sin imágenes por ataque:", e.message); }
 
 const { incidents } = JSON.parse(readFileSync("incidents.json", "utf8"));
 const used = new Set();
@@ -55,7 +60,11 @@ function page(i) {
   <meta property="og:url" content="${SITE}/ataque/${i.slug}">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(summary)}">
-  <meta property="og:image" content="${SITE}/og.png">
+  <meta property="og:image" content="${SITE}${i.image || "/og.png"}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${esc(i.image ? `Ciberataque: ${i.target}, ${longDate(i.date)}` : "Días sin ciberataques en España")}">
+  <meta name="twitter:creator" content="@linuxyciber30s">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
@@ -88,8 +97,18 @@ ${i.data.map(d => `      <li>${ADVICE[d][1]}</li>`).join("\n")}
 rmSync("dist", { recursive: true, force: true });
 mkdirSync("dist/ataque", { recursive: true });
 for (const f of COPY) copyFileSync(f, `dist/${f}`);
+let images = 0;
+for (const i of incidents) {
+  if (!shareImage) break;
+  try {
+    const png = shareImage({ target: i.target, date: longDate(i.date), affected: i.data.includes("sin concretar") ? ["Datos afectados sin concretar"] : i.data.map(d => ADVICE[d][0]), major: i.severity === "major" });
+    writeFileSync(`dist/ataque/${i.slug}.png`, png);
+    i.image = `/ataque/${i.slug}.png`;
+    images++;
+  } catch (e) { console.warn(`Sin imagen para ${i.target}:`, e.message); }
+}
 for (const i of incidents) writeFileSync(`dist/ataque/${i.slug}.html`, page(i));
-writeFileSync("dist/incidents.json", JSON.stringify({ incidents }));
+writeFileSync("dist/incidents.json", JSON.stringify({ incidents: incidents.map(({ image, ...i }) => i) }));
 
 // La lista va ya escrita en la portada para que los buscadores vean los enlaces.
 const list = incidents.filter(i => i.severity === "major").map(i =>
@@ -105,4 +124,4 @@ writeFileSync("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urls
 const rfcDate = d => new Date(d + "T12:00:00Z").toUTCString();
 const feed = incidents.slice(0, 30).map(i => `  <item><title>${esc(i.title)}</title><link>${SITE}/ataque/${i.slug}</link><guid>${SITE}/ataque/${i.slug}</guid><pubDate>${rfcDate(i.date)}</pubDate><description>${esc(i.summary || i.title)}</description></item>`);
 writeFileSync("dist/feed.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Días sin ciberataques en España</title><link>${SITE}/</link><description>Ciberataques confirmados en España, con su fuente</description><language>es</language>\n${feed.join("\n")}\n</channel></rss>\n`);
-console.log(`dist/ listo: portada y ${incidents.length} páginas de ataques`);
+console.log(`dist/ listo: portada y ${incidents.length} páginas de ataques, ${images} imágenes`);

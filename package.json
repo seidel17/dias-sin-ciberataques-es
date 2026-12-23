@@ -1,0 +1,7 @@
+{
+  "name": "dias-sin-ciberataques-es",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": { "@resvg/resvg-js": "2.6.2" }
+}
