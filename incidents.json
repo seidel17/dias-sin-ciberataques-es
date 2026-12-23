@@ -14,6 +14,20 @@
       "summary": "Cajamar detectó un acceso no legítimo a sistemas internos que pudo comprometer algunos datos personales de clientes, sin concretar cuáles. Según sus primeros análisis, los datos bancarios no están afectados."
     },
     {
+      "date": "2026-12-22",
+      "target": "Mapfre",
+      "title": "Mapfre avisa a clientes de un acceso no autorizado a sus datos personales y bancarios",
+      "source": "Bit Life Media",
+      "url": "https://bitlifemedia.com/2026/12/mapfre-sufre-un-ciberataque-que-compromete-datos-personales-de-sus-clientes/",
+      "data": [
+        "identidad",
+        "bancarios"
+      ],
+      "summary": "Un tercero entró en el portal que usan los vendedores de seguros, con las claves de varios de ellos, y accedió a nombres, DNI, datos de pólizas y recibos, y cuentas bancarias de clientes. La fecha es la del anuncio.",
+      "id": "b03b32a2d842",
+      "severity": "major"
+    },
+    {
       "id": "de48a2b5043a",
       "date": "2026-12-21",
       "target": "DGT",
