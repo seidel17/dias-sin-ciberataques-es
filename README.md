@@ -16,6 +16,9 @@ Para corregir o retirar uno ya publicado, edita `incidents.json`.
 **Workers & Pages → Create → importar este repositorio**. Sin comando de compilación;
 comando de despliegue: `npx wrangler deploy`. Cada cambio en `main` se publica solo.
 
+La dirección oficial es https://diassinciberataques.com (dominio personalizado del Worker `es`).
+Si cambia, hay que tocar `SITE` en `build.mjs`, `index.html`, `robots.txt` y `redirect.js`.
+
 ## Probar en el ordenador
 
     node build.mjs && python3 -m http.server 8000 -d dist
@@ -25,7 +28,7 @@ comando de despliegue: `npx wrangler deploy`. Cada cambio en `main` se publica s
 
 Todo se ve en la cuenta de Cloudflare; la web no tiene panel ni acceso privado.
 
-- **Visitas:** Web Analytics.
+- **Visitas:** Web Analytics → `diassinciberataques.com`. Cloudflare añade solo el código en todas las páginas.
 - **Cosas raras:** Workers & Pages → `es` → Observability. Filtra por `sospechoso = true` y agrupa por `tipo`, `pais` o `ruta`.
 
 ## Imágenes para redes

@@ -2,8 +2,8 @@
 // Cloudflare lo ejecuta solo en cada despliegue.
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync } from "node:fs";
 
-const SITE = "https://es.diassinciberataques.workers.dev";
-const COPY = ["app.js", "style.css", "favicon.svg", "og.png", "robots.txt", "status.json", "_headers"];
+const SITE = "https://diassinciberataques.com";
+const COPY = ["app.js", "redirect.js", "style.css", "favicon.svg", "og.png", "robots.txt", "status.json", "_headers"];
 
 // Consejos según lo que se vio en cada caso.
 const ADVICE = {
@@ -68,6 +68,7 @@ function page(i) {
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
+  <script src="/redirect.js"></script>
 </head>
 <body>
   <main class="container detail">
@@ -108,7 +109,7 @@ for (const i of incidents) {
   } catch (e) { console.warn(`Sin imagen para ${i.target}:`, e.message); }
 }
 for (const i of incidents) writeFileSync(`dist/ataque/${i.slug}.html`, page(i));
-writeFileSync("dist/incidents.json", JSON.stringify({ incidents: incidents.map(({ image, ...i }) => i) }));
+writeFileSync("dist/incidents.json", JSON.stringify({ incidents: incidents.map(({ image, ...i }) => i), advice: ADVICE }));
 
 // La lista va ya escrita en la portada para que los buscadores vean los enlaces.
 const list = incidents.filter(i => i.severity === "major").map(i =>

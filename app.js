@@ -3,6 +3,7 @@ const $ = id => document.getElementById(id);
 const DAY = 86400000;
 const STALE_HOURS = 24;
 let incidents = [];
+let advice = {};
 let filter = "major";
 let state = null;
 
@@ -66,6 +67,31 @@ function renderTab() {
   icon.href = c.toDataURL("image/png");
 }
 
+const make = (tag, text, className) => {
+  const el = document.createElement(tag);
+  if (text) el.textContent = text;
+  if (className) el.className = className;
+  return el;
+};
+
+// Vista previa que se despliega en la propia lista.
+function preview(i) {
+  const box = make("details", "", "preview");
+  const body = make("div", "", "preview-body");
+  const tips = make("ul");
+  const known = i.data.filter(d => advice[d]);
+  tips.append(...known.map(d => make("li", advice[d][1])), make("li", "No des claves ni códigos a nadie que te contacte, aunque diga ser de la empresa."));
+  const full = make("a", "Ver la página completa y la fuente →");
+  full.href = `/ataque/${i.slug}`;
+  body.append(
+    make("h3", "Qué se sabe"), make("p", i.summary || i.title + "."),
+    make("p", `Afectado: ${known.map(d => advice[d][0].toLowerCase().replace("dni", "DNI")).join(", ")}.`, "note"),
+    make("h3", "Qué hacer si te afecta"), tips, full);
+  const title = make("summary", "Qué se sabe y qué hacer");
+  box.append(title, body);
+  return box;
+}
+
 function renderList() {
   const query = plain($("q").value.trim());
   // Al buscar se miran todos, mayores y menores.
@@ -86,10 +112,7 @@ function renderList() {
     const link = document.createElement("a");
     link.textContent = i.title;
     link.href = `/ataque/${i.slug}`;
-    const more = document.createElement("span");
-    more.className = "more";
-    more.textContent = "Qué se sabe y qué hacer →";
-    card.append(meta, link, more);
+    card.append(meta, link, preview(i));
     return card;
   }));
   if (!items.length) $("list").textContent = query
@@ -216,7 +239,7 @@ const getJson = async path => { const r = await fetch(path, { cache: "no-cache" 
 
 (async () => {
   try {
-    incidents = (await getJson("/incidents.json")).incidents;
+    ({ incidents, advice = {} } = await getJson("/incidents.json"));
     render(); renderChart(); renderList();
   } catch { $("badge").textContent = "Sin conexión"; $("last").textContent = "No se ha podido cargar el registro. Recarga la página."; return; }
   let status = null;
