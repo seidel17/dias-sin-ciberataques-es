@@ -39,7 +39,8 @@ for (const i of incidents) {
   i.data = (i.data || []).filter(d => ADVICE[d]);
   if (!i.data.length) i.data = ["sin concretar"];
 }
-incidents.sort((a, b) => b.date.localeCompare(a.date));
+// Por fecha; si coinciden, primero el último que se añadió (está más abajo en el archivo).
+incidents.reverse().sort((a, b) => b.date.localeCompare(a.date));
 
 function page(i) {
   const [y, m] = i.date.split("-").map(Number);
