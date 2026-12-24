@@ -24,7 +24,30 @@ function classify(method, target, path) {
 // Va aquí y no como archivo para que responda sin redirección.
 const GOOGLE_FILE = "googlee0e5065b66178721.html";
 
+// Reloj del robot: Cloudflare lo pone en marcha cada 15 minutos (ver «triggers» en wrangler.jsonc).
+// GITHUB_TOKEN es un secreto guardado en Cloudflare; nunca debe escribirse en este archivo.
+const ROBOT = "https://api.github.com/repos/seidel17/dias-sin-ciberataques-es/actions/workflows/update.yml/dispatches";
+
+async function startRobot(env) {
+  if (!env.GITHUB_TOKEN) throw new Error("Robot: falta el secreto GITHUB_TOKEN en Cloudflare.");
+  const res = await fetch(ROBOT, {
+    method: "POST",
+    headers: {
+      "Authorization": `Bearer ${env.GITHUB_TOKEN.trim()}`,
+      "Accept": "application/vnd.github+json",
+      "Content-Type": "application/json",
+      "User-Agent": "dias-sin-ciberataques-es",
+    },
+    body: JSON.stringify({ ref: "main" }),
+  });
+  if (!res.ok) throw new Error(`Robot: GitHub responde ${res.status}. ${res.status === 401 ? "La clave ha caducado o está mal copiada." : (await res.text()).slice(0, 200)}`);
+  console.log({ tipo: "robot en marcha", sospechoso: false });
+}
+
 export default {
+  async scheduled(controller, env) {
+    await startRobot(env);
+  },
   async fetch(request) {
     const url = new URL(request.url);
     if (url.pathname === `/${GOOGLE_FILE}`) {

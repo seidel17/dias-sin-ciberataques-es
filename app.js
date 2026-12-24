@@ -148,7 +148,7 @@ function renderChart() {
     bar.append(value, fill, label);
     return bar;
   }));
-  $("chartNote").textContent = `${shown[0] === months[0] ? `El registro empieza el ${longDate(major.map(i => i.date).sort()[0])}. ` : ""}El mes actual aún no ha terminado.`;
+  $("chartNote").textContent = `${shown[0] === months[0] ? `El registro empieza el ${longDate(major.map(i => i.date).sort()[0])}. ` : ""}El mes actual aún no ha terminado. «Mayores en 30 días» incluye también parte del mes anterior.`;
 }
 
 function renderStatus(status) {

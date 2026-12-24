@@ -20,6 +20,7 @@ DATA_FILE = Path("incidents.json")
 STATUS_FILE = Path("status.json")
 MAX_AGE_DAYS = 5      # noticias más antiguas no se proponen
 GROUP_DAYS = 14       # misma entidad en este plazo = mismo incidente
+KNOWN_DAYS = 21       # igual, para los que ya están publicados: muchas empresas avisan semanas después
 MAX_PER_RUN = 8
 
 RSS_FEEDS = [
@@ -103,6 +104,7 @@ def names(title):
 STARTERS = {
     "el", "la", "los", "las", "un", "una", "tras", "roban", "nuevo", "nueva", "otro", "otra", "hackean",
     "hackeo", "filtración", "fuga", "brecha", "robo", "ataque", "incidente", "alerta", "confirman", "sufre",
+    "caos", "más", "desconectar", "ciberdelincuentes", "hackers", "piratas", "así", "también", "nuevos", "nuevas",
 }
 
 
@@ -131,7 +133,7 @@ def registered_names(incidents, today):
     """Entidades que ya están en la web por un incidente reciente."""
     found = set()
     for i in incidents:
-        if abs((today - date.fromisoformat(i["date"])).days) <= GROUP_DAYS:
+        if abs((today - date.fromisoformat(i["date"])).days) <= KNOWN_DAYS:
             target = i["target"].lower()
             found |= set(re.findall(r"[\w.&-]*\w", target)) | ALIASES.get(target, set())
     return found

@@ -6,6 +6,7 @@
   "preview_urls": false,
   "build": { "command": "node build.mjs" },
   "assets": { "directory": "./dist" },
+  "triggers": { "crons": ["*/15 * * * *"] },
   "observability": {
     "enabled": true,
     "head_sampling_rate": 1,
