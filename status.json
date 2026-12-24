@@ -1,8 +1,9 @@
 {
-  "last_checked": "2026-12-23T20:35:34Z",
-  "feeds_ok": 7,
+  "last_checked": "2026-12-24T00:46:26Z",
+  "feeds_ok": 6,
   "feeds_total": 8,
   "feeds_failed": [
+    "Escudo Digital",
     "MuyComputerPRO"
   ]
 }
