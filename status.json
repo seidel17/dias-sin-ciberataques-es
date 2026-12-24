@@ -1,9 +1,8 @@
 {
-  "last_checked": "2026-12-24T06:49:15Z",
-  "feeds_ok": 6,
+  "last_checked": "2026-12-24T14:28:18Z",
+  "feeds_ok": 7,
   "feeds_total": 8,
   "feeds_failed": [
-    "Cybersecurity News",
     "MuyComputerPRO"
   ]
 }
