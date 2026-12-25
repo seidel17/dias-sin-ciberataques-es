@@ -3,13 +3,14 @@
     {
       "date": "2026-12-24",
       "target": "Som Energia",
-      "title": "Acceso a datos de socios y clientes de la cooperativa Som Energia",
+      "title": "om Energia avisa a socios y clientes de un acceso no autorizado a sus datos",
       "source": "À Punt",
       "url": "https://www.apuntmedia.es/noticies/societat/cooperativa-som-energia-patix-un-ciberatac-deixa-exposades-dades-personals-clients_1_1918028.html",
       "data": [
         "contacto",
         "identidad"
       ],
+      "summary": "Accedieron a nombres, correos, NIF, número de socio, código postal y tipo de contrato. La cooperativa dice que la brecha está resuelta y no ha dado el número de afectados. La fecha es la del anuncio.",
       "id": "19ffd46c5d6a",
       "severity": "minor"
     },
