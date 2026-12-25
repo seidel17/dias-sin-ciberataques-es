@@ -134,10 +134,10 @@ function renderChart() {
   $("bars").replaceChildren(...shown.map(k => {
     const n = count[k] || 0;
     const name = new Date(k + "-15T12:00:00Z").toLocaleDateString("es-ES", { month: "long", year: "numeric", timeZone: "UTC" });
-    const bar = document.createElement("div");
+    const bar = document.createElement(incidents.some(i => i.date.startsWith(k)) ? "a" : "div");
     bar.className = "bar";
-    bar.setAttribute("role", "listitem");
-    bar.setAttribute("aria-label", `${name}: ${n}`);
+    if (bar.tagName === "A") bar.href = `/mes/${k}`;
+    bar.setAttribute("aria-label", `${name}: ${n} ataques mayores`);
     bar.title = `${name}: ${n}`;
     const value = document.createElement("span");
     value.textContent = n;
@@ -148,7 +148,7 @@ function renderChart() {
     bar.append(value, fill, label);
     return bar;
   }));
-  $("chartNote").textContent = `${shown[0] === months[0] ? `El registro empieza el ${longDate(major.map(i => i.date).sort()[0])}. ` : ""}El mes actual aún no ha terminado. «Mayores en 30 días» incluye también parte del mes anterior.`;
+  $("chartNote").textContent = `Pulsa un mes para ver la lista. ${shown[0] === months[0] ? `El registro empieza el ${longDate(major.map(i => i.date).sort()[0])}. ` : ""}El mes actual aún no ha terminado. «Mayores en 30 días» incluye también parte del mes anterior.`;
 }
 
 function renderStatus(status) {
