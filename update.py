@@ -27,14 +27,18 @@ RSS_FEEDS = [
     ("elDiario.es", "https://www.eldiario.es/rss/tecnologia/"),
     ("Escudo Digital", "https://www.escudodigital.com/rss"),
     ("Cybersecurity News", "https://cybersecuritynews.es/feed/"),
-    ("MuyComputerPRO", "https://www.muycomputerpro.com/feed"),
     ("Una al Día", "https://unaaldia.hispasec.com/feed"),
     ("Capital", "https://capital.es/feed/"),
     ("Forbes España", "https://forbes.es/feed/"),
     ("elhacker.NET", "https://blog.elhacker.net/feeds/posts/default?alt=rss&max-results=50"),
+    ("brechas.es", "https://brechas.es/rss.xml"),
 ]
 # Fuentes con muchas noticias de fuera: solo se proponen si el titular menciona España o una entidad española.
 ONLY_SPAIN = {"elhacker.NET"}
+# brechas.es ya es un registro de casos en España. De los sectores esenciales se propone todo;
+# del resto, solo lo de riesgo alto, para no llenar la lista de tiendas pequeñas.
+REGISTRY = "brechas.es"
+KEY_SECTORS = {"administración", "transporte", "energía", "banca", "seguros", "salud", "educación", "telecomunicaciones", "pagos"}
 STATUS_EVERY = timedelta(hours=1)  # cada guardado publica la web entera: con uno por hora basta
 
 
@@ -145,6 +149,37 @@ def already_seen(title, known):
     return bool(entities) and entities <= known
 
 
+DATA_HINTS = {
+    "contacto": r"contacto|correo|tel[eé]fono|direcci[oó]n|domicilio|nombre",
+    "compras": r"pedido|compra|factura|reserva",
+    "identidad": r"dni|nif|nie|pasaporte|identidad|identificaci[oó]n",
+    "contraseñas": r"contraseñas?|claves",
+    "bancarios": r"iban|bancari[ao]s?|tarjeta",
+    "salud": r"m[eé]dic\w+|salud|cl[ií]nic\w+",
+}
+
+
+def from_registry(entry, title, link, today):
+    """Ficha de brechas.es: «Entidad · riesgo alto. DNI y contacto. Aviso del 4 de diciembre de 2026.»"""
+    text = one_line(entry.get("description") or entry.get("summary"), 400)
+    parts = re.match(r"(.+?) · riesgo ([\w ]+?)\. (.+?)\. Aviso del", text)
+    when = re.search(r"-(\d{4}-\d\d-\d\d)/?$", link)  # la fecha del canal es la de revisión, no la del aviso
+    if not parts or not when or (today - date.fromisoformat(when[1])).days > MAX_AGE_DAYS:
+        return None
+    entity, risk, leaked = parts.groups()
+    sectors = {(t.get("term") or "").lower() for t in entry.get("tags", [])}
+    if not sectors & KEY_SECTORS and "alto" not in risk:
+        return None
+    sure = not re.search(r"sin confirmar|sin detallar", leaked, re.I)
+    data = [k for k, hint in DATA_HINTS.items() if re.search(rf"\b(?:{hint})", leaked, re.I)] if sure else []
+    return {"title": title, "target": entity, "date": when[1], "source": REGISTRY, "url": link,
+            "data": ", ".join(data) or "sin concretar", "entity": entity_words(entity)}
+
+
+def entity_words(entity):
+    return {w for w in re.findall(r"[\w&-]+", entity.lower()) if len(w) > 2 and w not in {"del", "las", "los", "universidad", "universitat", "ayuntamiento", "grupo"}}
+
+
 # ---------- GitHub ----------
 
 def github(method, path, payload=None):
@@ -180,7 +215,7 @@ def issue_body(c):
     return (
         f"### Titular\n\n{c['title']}\n\n### Entidad afectada\n\n{c['target']}\n\n"
         f"### Fecha del incidente\n\n{c['date']}\n\n### Medio\n\n{c['source']}\n\n### Enlace\n\n{c['url']}\n\n"
-        f"### Datos afectados\n\nsin concretar\n\n### Resumen\n\n(opcional)\n\n"
+        f"### Datos afectados\n\n{c.get('data', 'sin concretar')}\n\n### Resumen\n\n(opcional)\n\n"
         "---\n"
         "Antes de decidir, comprueba que la entidad afectada lo ha confirmado. Si hace falta, edita los campos de arriba "
         "(sobre todo la entidad y la fecha).\n\n"
@@ -217,6 +252,11 @@ def collect():
             title = one_line(entry.get("title"))
             title = re.sub(r"^[^|]{1,30}\|\s*", "", title)  # quita la sección: «ciberseguridad | …»
             link = safe_url(entry.get("link"))
+            if source == REGISTRY:
+                item = from_registry(entry, title, link, now.date()) if title and link else None
+                if item:
+                    found.append(item)
+                continue
             stamp = entry.get("published_parsed") or entry.get("updated_parsed")
             when = datetime(*stamp[:6], tzinfo=timezone.utc) if stamp else now
             if not title or not link or now - when > timedelta(days=MAX_AGE_DAYS):
@@ -249,10 +289,11 @@ def scan(dry_run=False):
     for c in candidates:
         if opened >= MAX_PER_RUN:
             break
-        if c["url"] in seen_urls or already_seen(c["title"], seen_names):
+        entity = c.get("entity")
+        if c["url"] in seen_urls or (entity <= seen_names if entity else already_seen(c["title"], seen_names)):
             continue
         seen_urls.add(c["url"])
-        seen_names |= names(c["title"])
+        seen_names |= names(c["title"]) | (entity or set())
         opened += 1
         print(f"PROPUESTA  {c['title']}  [{c['source']}]")
         if not dry_run:
