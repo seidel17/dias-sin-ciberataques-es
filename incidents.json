@@ -322,6 +322,20 @@
       "summary": "La brecha afectó a información de clientes profesionales y a facturas."
     },
     {
+      "date": "2026-12-02",
+      "target": "UFD (Naturgy)",
+      "title": "UFD, la distribuidora eléctrica de Naturgy, avisa de un acceso no autorizado a datos de clientes",
+      "source": "El Español",
+      "url": "https://www.elespanol.com/quincemil/economia/energia/20261204/naturgy-detecta-acceso-no-autorizado-datos-clientes-podria-afectar-usuarios-galicia/1003744484984_0.html",
+      "data": [
+        "contacto",
+        "identidad"
+      ],
+      "summary": "Accedieron a nombres, NIF, correos, teléfonos, direcciones y datos del suministro, como el código CUPS, de cerca del 4 % de los clientes. UFD dice que no hay datos bancarios ni contraseñas afectados. La fecha es la de la detección.",
+      "id": "d8473a64edb4",
+      "severity": "major"
+    },
+    {
       "id": "d7dad4cd7f80",
       "date": "2026-11-30",
       "target": "Redsys",
