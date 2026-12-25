@@ -79,6 +79,9 @@ const linkList = items => `<ul class="others">${items.map(i => `<li><a href="/at
 const guidesFor = data => GUIDES.filter(g => g.data.some(d => data.includes(d)));
 const chips = guides => `<ul class="chips">${guides.map(g => `<li><a href="/guia/${g.slug}">${esc(g.chip)}</a></li>`).join("")}</ul>`;
 
+// Enlace normal de WhatsApp: no carga nada suyo en la web.
+const share = (text, path) => `<p class="more"><a class="wa" href="https://wa.me/?text=${encodeURIComponent(`${text} ${SITE}${path}`)}" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a></p>`;
+
 function page(i) {
   const [y, m] = i.date.split("-").map(Number);
   const title = `Ciberataque ${i.target}, ${MONTHS[m - 1]} de ${y}: qué se sabe y qué hacer`;
@@ -99,7 +102,8 @@ ${i.data.map(d => `      <li>${ADVICE[d][1]}</li>`).join("\n")}
       <li>No des claves ni códigos a nadie que te contacte, aunque diga ser de la empresa.</li>
       <li>¿Dudas? Llama gratis al <strong>017</strong>, la línea de ayuda en ciberseguridad de INCIBE.</li>
     </ul>
-${guidesFor(i.data).length ? `    <h3>Guías paso a paso</h3>\n    ${chips(guidesFor(i.data))}\n` : ""}    <p class="source">Fuente: <a href="${esc(safeUrl(i.url))}" target="_blank" rel="noopener noreferrer">${esc(i.source)}</a>. La información puede haber cambiado desde su publicación.</p>
+${guidesFor(i.data).length ? `    <h3>Guías paso a paso</h3>\n    ${chips(guidesFor(i.data))}\n` : ""}    ${share(`${i.title}. Qué se sabe y qué hacer:`, `/ataque/${i.slug}`)}
+    <p class="source">Fuente: <a href="${esc(safeUrl(i.url))}" target="_blank" rel="noopener noreferrer">${esc(i.source)}</a>. La información puede haber cambiado desde su publicación.</p>
     <h2>Otros ciberataques</h2>
     ${linkList(others)}
     <p class="more"><a href="/mes/${i.date.slice(0, 7)}">Todos los de ${monthName(i.date.slice(0, 7))} →</a></p>
@@ -121,6 +125,7 @@ function guidePage(g) {
 ${g.steps.map(([t, d]) => `      <li><strong>${esc(t)}</strong> ${esc(d)}</li>`).join("\n")}
     </ol>
 ${g.ask.map(([q, a]) => `    <h2>${esc(q)}</h2>\n    <p>${esc(a)}</p>`).join("\n")}
+    ${share(`${g.title}. Guía paso a paso:`, `/guia/${g.slug}`)}
     <h2>¿Necesitas ayuda?</h2>
     <p>Llama gratis al <strong>017</strong>, la línea de INCIBE. Atienden todos los días de 8:00 a 23:00, y también por WhatsApp en el 900 116 117.</p>
     <h2>Fuentes oficiales y enlaces</h2>
@@ -183,10 +188,34 @@ const list = incidents.filter(i => i.severity === "major").map(i =>
 const home = readFileSync("index.html", "utf8");
 const slot = '<div id="list" class="list"></div>';
 if (!home.includes(slot)) throw new Error("Falta la lista en index.html");
+// Las cifras van ya escritas para que se vean sin esperar y las lean los buscadores. app.js las recalcula al abrir.
+const DAY = 86400000;
+const num = d => Date.parse(d + "T00:00:00Z") / DAY;
+const now = num(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()));
+const majors = incidents.filter(i => i.severity === "major");
+const days = Math.max(0, now - num(majors[0].date));
+const record = majors.reduce((max, i, n) => n ? Math.max(max, num(majors[n - 1].date) - num(i.date)) : max, days);
+const level = days === 0 ? "alert" : days < 7 ? "recent" : "calm";
+const checked = new Date(JSON.parse(readFileSync("status.json", "utf8")).last_checked)
+  .toLocaleString("es-ES", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" });
+let front = home;
+const fill = (from, to) => {
+  if (!front.includes(from)) throw new Error(`Falta en index.html: ${from}`);
+  front = front.replace(from, () => to);
+};
+fill("<body>", `<body class="${level}">`);
+fill('class="badge">Cargando<', `class="badge">${{ alert: "Contador a cero", recent: "Ataque reciente", calm: "Sin ataques mayores recientes" }[level]}<`);
+fill('class="counter">–<', `class="counter">${days}<`);
+fill("Cargando el registro…", `Último: ${esc(majors[0].target)}, ${longDate(majors[0].date)}`);
+fill('id="recent" class="val">–<', `id="recent" class="val">${majors.filter(i => now - num(i.date) < 30).length}<`);
+fill('id="record" class="val">–<', `id="record" class="val">${record} ${record === 1 ? "día" : "días"}<`);
+fill('id="since" class="note"><', `id="since" class="note">desde el ${longDate(majors[majors.length - 1].date)}<`);
+fill('id="sync" class="val">–<', `id="sync" class="val">${checked}<`);
+
 const guideSlot = "<!-- guias -->";
 if (!home.includes(guideSlot)) throw new Error("Falta el hueco de las guías en index.html");
 const latest = months[months.length - 1];
-writeFileSync("dist/index.html", home.replace(slot, () => `<div id="list" class="list">${list}</div>`)
+writeFileSync("dist/index.html", front.replace(slot, () => `<div id="list" class="list">${list}</div>`)
   .replace(guideSlot, () => `${chips(GUIDES)}\n      <p class="more"><a href="/mes/${latest}">Ver todos los de ${monthName(latest)} →</a></p>`));
 
 const urls = [`  <url><loc>${SITE}/</loc></url>`, ...months.map(m => `  <url><loc>${SITE}/mes/${m}</loc></url>`), ...GUIDES.map(g => `  <url><loc>${SITE}/guia/${g.slug}</loc></url>`), ...incidents.map(i => `  <url><loc>${SITE}/ataque/${i.slug}</loc></url>`)];
