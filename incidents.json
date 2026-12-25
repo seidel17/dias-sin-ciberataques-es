@@ -148,6 +148,19 @@
       "severity": "minor"
     },
     {
+      "date": "2026-12-18",
+      "target": "Aquaservice",
+      "title": "Aquaservice avisa a clientes de un acceso no autorizado a sus nombres y DNI",
+      "source": "brechas.es",
+      "url": "https://brechas.es/brecha/aquaservice-2026-12-18/",
+      "data": [
+        "identidad"
+      ],
+      "summary": "La empresa avisó por correo a parte de sus clientes de un acceso no autorizado a su nombre, apellidos y DNI. Descarta cuentas, tarjetas y teléfonos. La fecha es la del aviso.",
+      "id": "6e129cfda5f0",
+      "severity": "minor"
+    },
+    {
       "id": "b3b758ee413e",
       "date": "2026-12-17",
       "target": "Grifols",
