@@ -108,6 +108,19 @@
       "summary": "La Diputación suspendió temporalmente los servicios informáticos que presta a los ayuntamientos de la provincia. No consta que se hayan expuesto datos personales."
     },
     {
+      "date": "2026-12-21",
+      "target": "Avanza Zaragoza",
+      "title": "Un ciberataque a Avanza impide recargar por internet la tarjeta del bus de Zaragoza",
+      "source": "Aragón Digital",
+      "url": "https://www.aragondigital.es/articulo/zaragoza/ciberataque-colapsa-avanza-caida-app-deja-viajeros-poder-recargar-abonos/202612211115501029679.html",
+      "data": [
+        "servicio"
+      ],
+      "summary": "La empresa del autobús urbano atribuye a un ataque informático la caída de su web y los fallos de la app, que impiden recargar la tarjeta por internet. No ha informado de datos personales afectados. La fecha es la del anuncio.",
+      "id": "fee306cde79f",
+      "severity": "major"
+    },
+    {
       "id": "b098569f2308",
       "date": "2026-12-19",
       "target": "Red.es",
