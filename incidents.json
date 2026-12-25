@@ -1,6 +1,19 @@
 {
   "incidents": [
     {
+      "date": "2026-12-24",
+      "target": "Som Energia",
+      "title": "Acceso a datos de socios y clientes de la cooperativa Som Energia",
+      "source": "brechas.es",
+      "url": "https://brechas.es/brecha/somenergia-2026-12-24/",
+      "data": [
+        "contacto",
+        "identidad"
+      ],
+      "id": "19ffd46c5d6a",
+      "severity": "minor"
+    },
+    {
       "date": "2026-12-22",
       "target": "Cajamar",
       "title": "Cajamar detecta un acceso no autorizado que pudo exponer datos personales de clientes",
