@@ -81,7 +81,7 @@ const head = ({ path, title, description, image, alt }) => `<!DOCTYPE html>
   <script src="/redirect.js"></script>
 </head>
 `;
-const FOOT = `<footer><p>Proyecto independiente de <strong>@linuxyciber30s</strong>, sin relación con ningún organismo oficial.</p></footer>
+const FOOT = `<footer><p>Proyecto personal de <strong>@linuxyciber30s</strong>, sin relación con ningún organismo oficial.</p></footer>
   </main>
 </body>
 </html>
@@ -120,7 +120,7 @@ ${guidesFor(i.data).length ? `    <h3>Guías paso a paso</h3>\n    ${chips(guide
     <h2>Otros ciberataques</h2>
     ${linkList(others)}
     <p class="more"><a href="/mes/${i.date.slice(0, 7)}">Todos los de ${monthName(i.date.slice(0, 7))} →</a></p>
-    <footer><p>Proyecto independiente de <strong>@linuxyciber30s</strong>, sin relación con ${esc(i.target)} ni con ningún organismo oficial.</p></footer>
+    <footer><p>Proyecto personal de <strong>@linuxyciber30s</strong>, sin relación con ${esc(i.target)} ni con ningún organismo oficial.</p></footer>
   </main>
 </body>
 </html>
@@ -159,7 +159,7 @@ function monthPage(key) {
   const count = Object.keys(ADVICE).map(d => [ADVICE[d][0], all.filter(i => i.data.includes(d)).length]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]);
   const times = (n, one, many) => `${n} ${n === 1 ? one : many}`;
   const open = key === thisMonth ? " hasta ahora" : "";
-  const lead = `En ${name} hemos registrado${open} ${times(major.length, "ciberataque mayor confirmado", "ciberataques mayores confirmados")} en España${minor.length ? ` y ${times(minor.length, "incidente menor", "incidentes menores")}` : ""}.`;
+  const lead = `En ${name} he registrado${open} ${times(major.length, "ciberataque mayor confirmado", "ciberataques mayores confirmados")} en España${minor.length ? ` y ${times(minor.length, "incidente menor", "incidentes menores")}` : ""}.`;
   const at = months.indexOf(key), near = [[months[at - 1], "←"], [months[at + 1], "→"]];
   const cards = items => `<div class="list">${items.map(i => `<article class="item"><div class="meta"><span>${longDate(i.date)}</span><span>${esc(i.target)}</span></div><a href="/ataque/${i.slug}">${esc(i.title)}</a></article>`).join("")}</div>`;
   return head({ path: `/mes/${key}`, title: `Ciberataques en España en ${name}: lista y datos`, description: lead }) + `<body>
@@ -170,8 +170,8 @@ function monthPage(key) {
     <h2>Qué se vio afectado</h2>
     <table><tbody>${count.map(([t, n]) => `<tr><th scope="row">${t}</th><td>${n}</td></tr>`).join("")}</tbody></table>
     <p class="source">Número de casos. Un mismo ataque puede afectar a varios tipos de datos.</p>
-${major.length ? `    <h2>Ciberataques mayores (${major.length})</h2>\n    ${cards(major)}\n` : ""}${minor.length ? `    <h2>Incidentes menores (${minor.length})</h2>\n    ${cards(minor)}\n` : ""}    <h2>Cómo contamos</h2>
-    <p>Solo casos confirmados y con fuente; no incluimos amenazas sin verificar. «Mayor» es un ataque a un servicio público, un operador crítico, un hospital o una gran empresa.${firstDate.startsWith(key) && firstDate.slice(8) !== "01" ? ` El registro empieza el ${longDate(firstDate)}, así que este mes está incompleto.` : ""} La lista puede cambiar: algunas empresas avisan semanas después.</p>
+${major.length ? `    <h2>Ciberataques mayores (${major.length})</h2>\n    ${cards(major)}\n` : ""}${minor.length ? `    <h2>Incidentes menores (${minor.length})</h2>\n    ${cards(minor)}\n` : ""}    <h2>Cómo cuento</h2>
+    <p>Solo casos confirmados y con fuente; no incluyo amenazas sin verificar. «Mayor» es un ataque a un servicio público, un operador crítico, un hospital o una gran empresa.${firstDate.startsWith(key) && firstDate.slice(8) !== "01" ? ` El registro empieza el ${longDate(firstDate)}, así que este mes está incompleto.` : ""} La lista puede cambiar: algunas empresas avisan semanas después.</p>
     <p>Puedes usar estos datos citando <strong>diassinciberataques.com</strong>.</p>
     <nav class="months" aria-label="Otros meses">${near.map(([m, arrow]) => m ? `<a href="/mes/${m}">${arrow === "←" ? "← " : ""}${capital(monthName(m))}${arrow === "→" ? " →" : ""}</a>` : "<span></span>").join("")}</nav>
     ${FOOT}`;

@@ -116,7 +116,7 @@ function renderList() {
     return card;
   }));
   if (!items.length) $("list").textContent = query
-    ? "No está en el registro. Eso no garantiza que no haya tenido un incidente: solo recogemos casos confirmados desde septiembre de 2026."
+    ? "No está en el registro. Eso no garantiza que no haya tenido un incidente: solo recojo casos confirmados desde septiembre de 2026."
     : "No hay incidentes en esta categoría.";
 }
 
