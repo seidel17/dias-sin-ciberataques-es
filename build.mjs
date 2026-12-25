@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync } from "no
 import { GUIDES, HELP } from "./guias.mjs";
 
 const SITE = "https://diassinciberataques.com";
-const COPY = ["app.js", "redirect.js", "style.css", "favicon.svg", "og.png", "robots.txt", "status.json", "_headers"];
+const COPY = ["app.js", "redirect.js", "style.css", "og.png", "robots.txt", "status.json", "_headers"];
 
 // Consejos según lo que se vio en cada caso.
 const ADVICE = {
@@ -43,6 +43,19 @@ for (const i of incidents) {
 // Por fecha; si coinciden, primero el último que se añadió (está más abajo en el archivo).
 incidents.reverse().sort((a, b) => b.date.localeCompare(a.date));
 
+// Las cifras van ya escritas para que se vean sin esperar y las lean los buscadores. app.js las recalcula al abrir.
+const DAY = 86400000;
+const num = d => Date.parse(d + "T00:00:00Z") / DAY;
+const now = num(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()));
+const majors = incidents.filter(i => i.severity === "major");
+const days = Math.max(0, now - num(majors[0].date));
+const record = majors.reduce((max, i, n) => n ? Math.max(max, num(majors[n - 1].date) - num(i.date)) : max, days);
+const level = days === 0 ? "alert" : days < 7 ? "recent" : "calm";
+// Icono de la pestaña con los días reales. El número en la dirección evita que el navegador guarde el viejo.
+const ICON = `/favicon.svg?d=${days}`;
+const iconColor = { alert: "#ff4d6a", recent: "#ffb020", calm: "#00ff88" }[level];
+const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#070b0f"/><rect x="3" y="3" width="58" height="58" rx="12" fill="none" stroke="${iconColor}" stroke-width="3"/><text x="32" y="${[49, 46, 43][String(days).length - 1] || 40}" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="${[48, 40, 29][String(days).length - 1] || 22}" fill="${iconColor}">${days}</text></svg>`;
+
 const head = ({ path, title, description, image, alt }) => `<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -63,7 +76,7 @@ const head = ({ path, title, description, image, alt }) => `<!DOCTYPE html>
   <meta property="og:image:alt" content="${esc(alt || "Días sin ciberataques en España")}">
   <meta name="twitter:creator" content="@linuxyciber30s">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="${ICON}" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
   <script src="/redirect.js"></script>
 </head>
@@ -167,6 +180,7 @@ ${major.length ? `    <h2>Ciberataques mayores (${major.length})</h2>\n    ${car
 rmSync("dist", { recursive: true, force: true });
 for (const d of ["ataque", "guia", "mes"]) mkdirSync(`dist/${d}`, { recursive: true });
 for (const f of COPY) copyFileSync(f, `dist/${f}`);
+writeFileSync("dist/favicon.svg", icon);
 let images = 0;
 for (const i of incidents) {
   if (!shareImage) break;
@@ -188,14 +202,6 @@ const list = incidents.filter(i => i.severity === "major").map(i =>
 const home = readFileSync("index.html", "utf8");
 const slot = '<div id="list" class="list"></div>';
 if (!home.includes(slot)) throw new Error("Falta la lista en index.html");
-// Las cifras van ya escritas para que se vean sin esperar y las lean los buscadores. app.js las recalcula al abrir.
-const DAY = 86400000;
-const num = d => Date.parse(d + "T00:00:00Z") / DAY;
-const now = num(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()));
-const majors = incidents.filter(i => i.severity === "major");
-const days = Math.max(0, now - num(majors[0].date));
-const record = majors.reduce((max, i, n) => n ? Math.max(max, num(majors[n - 1].date) - num(i.date)) : max, days);
-const level = days === 0 ? "alert" : days < 7 ? "recent" : "calm";
 const checked = new Date(JSON.parse(readFileSync("status.json", "utf8")).last_checked)
   .toLocaleString("es-ES", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" });
 let front = home;
@@ -203,6 +209,7 @@ const fill = (from, to) => {
   if (!front.includes(from)) throw new Error(`Falta en index.html: ${from}`);
   front = front.replace(from, () => to);
 };
+fill('href="/favicon.svg"', `href="${ICON}"`);
 fill("<body>", `<body class="${level}">`);
 fill('class="badge">Cargando<', `class="badge">${{ alert: "Contador a cero", recent: "Ataque reciente", calm: "Sin ataques mayores recientes" }[level]}<`);
 fill('class="counter">–<', `class="counter">${days}<`);
