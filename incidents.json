@@ -323,6 +323,20 @@
       "summary": "Se expusieron nombres, DNI y el listado de documentos médicos de la app MiSanitas. La compañía dice que no se accedió al contenido de los informes."
     },
     {
+      "date": "2026-11-20",
+      "target": "Pelayo",
+      "title": "Pelayo confirma un acceso no autorizado a datos de clientes, con IBAN en algunos casos",
+      "source": "SegurosNews",
+      "url": "https://segurosnews.com/news/un-ciberataque-a-pelayo-se-hace-con-los-datos-personales-de-clientes-sus-polizas-e-iban",
+      "data": [
+        "contacto",
+        "bancarios"
+      ],
+      "summary": "La aseguradora detectó un acceso no autorizado a datos identificativos y de contacto de clientes y, en algunos casos, a información de sus pólizas y al IBAN. La fecha es la del comunicado.",
+      "id": "715114943a86",
+      "severity": "major"
+    },
+    {
       "id": "6b7efc0601ff",
       "date": "2026-11-13",
       "target": "LaLiga",
