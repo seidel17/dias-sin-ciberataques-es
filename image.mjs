@@ -1,4 +1,4 @@
-// Dibuja la imagen (1200x630) que sale al compartir la página de cada ataque.
+// Dibuja las imágenes (1200x630) que salen al compartir la web en redes y WhatsApp.
 import { Resvg } from "@resvg/resvg-js";
 
 const FONTS = ["fonts/DejaVuSansMono.ttf", "fonts/DejaVuSansMono-Bold.ttf"];
@@ -26,13 +26,49 @@ function fitName(name) {
   return { size: 48, lines: [name.length > 35 ? name.slice(0, 34).trimEnd() + "…" : name] };
 }
 
+const text = (x, y, s, fill, content, extra = "") =>
+  `<text x="${x}" y="${y}" font-family="DejaVu Sans Mono" font-size="${s}" fill="${fill}" ${extra}>${esc(content)}</text>`;
+const BOLD = 'font-weight="700"', MID = 'text-anchor="middle"';
+const render = svg => new Resvg(svg, { font: { fontFiles: FONTS, loadSystemFonts: false, defaultFontFamily: "DejaVu Sans Mono" } }).render().asPng();
+
+// Portada: los días reales, con la fecha para que se entienda aunque se vea más tarde.
+export function counterImage({ days, color, last, today }) {
+  return render(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
+  <rect width="${W}" height="${H}" fill="#070b0f"/>
+  <rect width="${W}" height="10" fill="${color}"/>
+  ${text(W / 2, 92, 34, "#94a3b8", "España lleva", MID)}
+  ${text(W / 2, 330, 280, color, days, `${BOLD} ${MID}`)}
+  ${text(W / 2, 410, 40, "#e2e8f0", `${days === 1 ? "día" : "días"} sin un ciberataque mayor confirmado`, `${BOLD} ${MID}`)}
+  ${text(W / 2, 470, 28, "#94a3b8", last.length > 60 ? last.slice(0, 59) + "…" : last, MID)}
+  <rect x="${X}" y="528" width="${MAX}" height="2" fill="#1e293b"/>
+  ${text(X, 578, 26, "#94a3b8", `A ${today}`)}
+  ${text(W - X, 578, 26, "#94a3b8", "diassinciberataques.com", 'text-anchor="end"')}
+</svg>`);
+}
+
+// Guías y meses: un titular grande y una línea de apoyo.
+export function titleImage({ label, title, line, color }) {
+  let size = 76, fit;
+  while (!(fit = wrap(title, size)).fits || fit.lines.length > 3) size -= 4;
+  const lineH = size * 1.18, top = 290 - ((fit.lines.length - 1) * lineH) / 2 + size * 0.36;
+  return render(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
+  <rect width="${W}" height="${H}" fill="#070b0f"/>
+  <rect width="${W}" height="10" fill="${color}"/>
+  <rect x="${X}" y="68" width="${label.length * 28 * CHAR + 48}" height="56" rx="28" fill="${color}"/>
+  ${text(X + 24, 106, 28, "#070b0f", label, BOLD)}
+  ${fit.lines.map((l, n) => text(X, top + n * lineH, size, "#e2e8f0", l, BOLD)).join("\n  ")}
+  ${text(X, 484, 34, color, line, BOLD)}
+  <rect x="${X}" y="528" width="${MAX}" height="2" fill="#1e293b"/>
+  ${text(X, 578, 26, "#94a3b8", "diassinciberataques.com")}
+  ${text(W - X, 578, 26, "#94a3b8", "@linuxyciber30s", 'text-anchor="end"')}
+</svg>`);
+}
+
 export function shareImage({ target, date, affected, major }) {
   const color = major ? "#ff4d6a" : "#ffb020";
   const { size, lines } = fitName(target);
   const lineH = size * 1.12;
   const top = 272 - ((lines.length - 1) * lineH) / 2 + size * 0.36;
-  const text = (x, y, s, fill, content, extra = "") =>
-    `<text x="${x}" y="${y}" font-family="DejaVu Sans Mono" font-size="${s}" fill="${fill}" ${extra}>${esc(content)}</text>`;
   const room = Math.floor(MAX / (30 * CHAR));
   let data = affected.join(" · ");
   for (let n = affected.length - 1; data.length > room && n > 0; n--) data = affected.slice(0, n).join(" · ") + " y más";
@@ -49,5 +85,5 @@ export function shareImage({ target, date, affected, major }) {
   ${text(X, 578, 26, "#94a3b8", "Días sin ciberataques en España")}
   ${text(W - X, 578, 26, "#94a3b8", "@linuxyciber30s", 'text-anchor="end"')}
 </svg>`;
-  return new Resvg(svg, { font: { fontFiles: FONTS, loadSystemFonts: false, defaultFontFamily: "DejaVu Sans Mono" } }).render().asPng();
+  return render(svg);
 }

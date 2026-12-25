@@ -44,6 +44,15 @@ async function startRobot(env) {
   console.log({ tipo: "robot en marcha", sospechoso: false });
 }
 
+// Página de error con el aspecto de la web, para quien llega por un enlace roto.
+const NOT_FOUND = `<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página no encontrada</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/style.css"></head>
+<body><main class="container detail"><h1>Esta página no existe</h1>
+<p class="intro">Puede que el enlace esté mal copiado o que la página haya cambiado de sitio.</p>
+<p class="more"><a href="/">Ir al contador de ciberataques →</a></p></main></body></html>
+`;
+
 export default {
   async scheduled(controller, env) {
     await startRobot(env);
@@ -66,12 +75,12 @@ export default {
       red: cf.asOrganization || "",
       programa: (request.headers.get("user-agent") || "").slice(0, 200),
     });
-    return new Response(request.method === "HEAD" ? null : "404: esta página no existe.\n", {
+    return new Response(request.method === "HEAD" ? null : NOT_FOUND, {
       status: 404,
       headers: {
-        "Content-Type": "text/plain; charset=utf-8",
+        "Content-Type": "text/html; charset=utf-8",
         "X-Content-Type-Options": "nosniff",
-        "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
+        "Content-Security-Policy": "default-src 'none'; style-src 'self'; img-src 'self'; frame-ancestors 'none'",
         "Cache-Control": "no-store",
       },
     });

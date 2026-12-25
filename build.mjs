@@ -25,8 +25,8 @@ const longDate = d => { const [y, m, day] = d.split("-").map(Number); return `${
 const safeUrl = u => (/^https?:\/\//i.test(u) ? u : "#");
 
 // Si la herramienta de imágenes falla, la web se publica igual con la imagen general.
-let shareImage = null;
-try { ({ shareImage } = await import("./image.mjs")); }
+let shareImage = null, counterImage, titleImage;
+try { ({ shareImage, counterImage, titleImage } = await import("./image.mjs")); }
 catch (e) { console.warn("Sin imágenes por ataque:", e.message); }
 
 const { incidents } = JSON.parse(readFileSync("incidents.json", "utf8"));
@@ -129,7 +129,7 @@ ${guidesFor(i.data).length ? `    <h3>Guías paso a paso</h3>\n    ${chips(guide
 
 function guidePage(g) {
   const cases = incidents.filter(i => i.data.some(d => g.data.includes(d))).slice(0, 6);
-  return head({ path: `/guia/${g.slug}`, title: g.title, description: g.intro }) + `<body>
+  return head({ path: `/guia/${g.slug}`, title: g.title, description: g.intro, image: g.image }) + `<body>
   <main class="container detail">
     <a class="back" href="/">← Ver el contador</a>
     <h1>${esc(g.title)}</h1>
@@ -152,6 +152,7 @@ ${cases.length ? `    <h2>Ataques recientes con este tipo de datos</h2>\n    ${l
 const months = [...new Set(incidents.map(i => i.date.slice(0, 7)))].sort();
 const firstDate = incidents[incidents.length - 1].date;
 const thisMonth = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit" }).format(new Date()).slice(0, 7);
+const monthImages = {};
 function monthPage(key) {
   const all = incidents.filter(i => i.date.startsWith(key));
   const major = all.filter(i => i.severity === "major"), minor = all.filter(i => i.severity === "minor");
@@ -162,7 +163,7 @@ function monthPage(key) {
   const lead = `En ${name} he registrado${open} ${times(major.length, "ciberataque mayor confirmado", "ciberataques mayores confirmados")} en España${minor.length ? ` y ${times(minor.length, "incidente menor", "incidentes menores")}` : ""}.`;
   const at = months.indexOf(key), near = [[months[at - 1], "←"], [months[at + 1], "→"]];
   const cards = items => `<div class="list">${items.map(i => `<article class="item"><div class="meta"><span>${longDate(i.date)}</span><span>${esc(i.target)}</span></div><a href="/ataque/${i.slug}">${esc(i.title)}</a></article>`).join("")}</div>`;
-  return head({ path: `/mes/${key}`, title: `Ciberataques en España en ${name}: lista y datos`, description: lead }) + `<body>
+  return head({ path: `/mes/${key}`, title: `Ciberataques en España en ${name}: lista y datos`, description: lead, image: monthImages[key] }) + `<body>
   <main class="container detail">
     <a class="back" href="/">← Ver el contador</a>
     <h1>Ciberataques en España: ${name}</h1>
@@ -191,6 +192,22 @@ for (const i of incidents) {
     images++;
   } catch (e) { console.warn(`Sin imagen para ${i.target}:`, e.message); }
 }
+// Si alguna falla, esa página usa la imagen general.
+const saveImage = (path, draw) => {
+  if (!shareImage) return undefined;
+  try { writeFileSync(`dist${path}`, draw()); images++; return path; }
+  catch (e) { console.warn(`Sin imagen ${path}:`, e.message); return undefined; }
+};
+for (const g of GUIDES) g.image = saveImage(`/guia/${g.slug}.png`, () => titleImage({ label: "GUÍA", title: g.title, line: "Paso a paso y con fuentes oficiales", color: "#3b9dff" }));
+for (const m of months) {
+  const n = majors.filter(i => i.date.startsWith(m)).length;
+  monthImages[m] = saveImage(`/mes/${m}.png`, () => titleImage({
+    label: monthName(m).toUpperCase(), color: "#ffb020", line: "La lista completa, con sus fuentes",
+    title: n ? `${n} ${n === 1 ? "ciberataque mayor confirmado" : "ciberataques mayores confirmados"} en España` : "Ciberataques en España",
+  }));
+}
+saveImage("/og.png", () => counterImage({ days, color: iconColor, last: `Último: ${majors[0].target}, ${longDate(majors[0].date)}`, today: longDate(new Date(now * DAY).toISOString().slice(0, 10)) }));
+
 for (const i of incidents) writeFileSync(`dist/ataque/${i.slug}.html`, page(i));
 for (const g of GUIDES) writeFileSync(`dist/guia/${g.slug}.html`, guidePage(g));
 for (const m of months) writeFileSync(`dist/mes/${m}.html`, monthPage(m));
@@ -210,6 +227,7 @@ const fill = (from, to) => {
   front = front.replace(from, () => to);
 };
 fill('href="/favicon.svg"', `href="${ICON}"`);
+fill("https://diassinciberataques.com/og.png", `${SITE}/og.png?d=${now}`);
 fill("<body>", `<body class="${level}">`);
 fill('class="badge">Cargando<', `class="badge">${{ alert: "Contador a cero", recent: "Ataque reciente", calm: "Sin ataques mayores recientes" }[level]}<`);
 fill('class="counter">–<', `class="counter">${days}<`);
