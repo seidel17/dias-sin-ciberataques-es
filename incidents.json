@@ -148,6 +148,19 @@
       "severity": "minor"
     },
     {
+      "date": "2026-12-19",
+      "target": "Iberia",
+      "title": "Iberia avisa del robo de datos de clientes que reclamaron equipaje extraviado",
+      "source": "elhacker.NET",
+      "url": "https://blog.elhacker.net/2026/12/iberia-alerta-en-nochebuena-sobre-el.html",
+      "data": [
+        "contacto"
+      ],
+      "summary": "Accedieron al sistema de equipaje extraviado y se llevaron nombres, correos, teléfonos, direcciones de entrega y datos del vuelo de parte de los clientes. No hay contraseñas ni datos bancarios afectados. Iberia avisó el 24 de diciembre.",
+      "id": "93eb53480db1",
+      "severity": "major"
+    },
+    {
       "date": "2026-12-18",
       "target": "Aquaservice",
       "title": "Aquaservice avisa a clientes de un acceso no autorizado a sus nombres y DNI",
