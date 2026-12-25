@@ -134,6 +134,20 @@
       "summary": "Quedaron expuestos datos de contacto de destinatarios y direcciones asociadas a envíos."
     },
     {
+      "date": "2026-12-19",
+      "target": "IKEA",
+      "title": "IKEA avisa de una filtración de datos de clientes a través de su proveedor de reseñas",
+      "source": "elDiario.es",
+      "url": "https://www.eldiario.es/tecnologia/ikea-sufre-ciberataque-expone-nombres-correos-electronicos-clientes_1_13759101.html",
+      "data": [
+        "contacto",
+        "compras"
+      ],
+      "summary": "El ataque fue a la empresa externa que gestiona las reseñas. Expuso nombre o apodo, correo y datos del pedido de clientes a los que se pidió opinión sobre compras de 2024 o anteriores. La fecha es la del aviso.",
+      "id": "88e81d855b40",
+      "severity": "minor"
+    },
+    {
       "id": "b3b758ee413e",
       "date": "2026-12-17",
       "target": "Grifols",
