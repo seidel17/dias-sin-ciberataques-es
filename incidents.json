@@ -15,6 +15,19 @@
       "severity": "minor"
     },
     {
+      "date": "2026-12-23",
+      "target": "Universidad Carlos III de Madrid",
+      "title": "La Universidad Carlos III avisa de un incidente de seguridad sin dar detalles",
+      "source": "brechas.es",
+      "url": "https://brechas.es/brecha/uc3m-2026-12-23/",
+      "data": [
+        "sin concretar"
+      ],
+      "summary": "La universidad avisó por correo a sus estudiantes de un «incidente de seguridad» en sus aplicaciones. No ha dicho en qué consistió, si hubo un ataque ni si hay datos afectados. Informó a la Agencia de Protección de Datos y al Centro Criptológico Nacional.",
+      "id": "eabd2352c3e2",
+      "severity": "unconfirmed"
+    },
+    {
       "date": "2026-12-22",
       "target": "Universitat Politècnica de València",
       "title": "Un ataque informático interrumpe durante horas los accesos a la Universitat Politècnica de València",
@@ -146,6 +159,19 @@
       "summary": "La empresa del autobús urbano atribuye a un ataque informático la caída de su web y los fallos de la app, que impiden recargar la tarjeta por internet. No ha informado de datos personales afectados. La fecha es la del anuncio.",
       "id": "fee306cde79f",
       "severity": "major"
+    },
+    {
+      "date": "2026-12-19",
+      "target": "Cirsa",
+      "title": "Un grupo criminal dice haber accedido a registros de empleados de Cirsa",
+      "source": "Escudo Digital",
+      "url": "https://www.escudodigital.com/ciberseguridad/cirsa-ciberataque-empleados.html",
+      "data": [
+        "sin concretar"
+      ],
+      "summary": "Un grupo de reciente creación asegura que robó casi 5.000 registros de empleados sobre horarios y ausencias. No ha aportado pruebas y no habla de datos de clientes. Cirsa no ha confirmado ningún ataque. La fecha es la del anuncio del grupo.",
+      "id": "36021ccbb69f",
+      "severity": "unconfirmed"
     },
     {
       "date": "2026-12-19",

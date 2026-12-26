@@ -69,7 +69,9 @@
     <div class="tabs">
       <button class="tab" type="button" data-filter="major" aria-pressed="true">Major</button>
       <button class="tab" type="button" data-filter="minor" aria-pressed="false">Minor</button>
+      <button class="tab" type="button" data-filter="unconfirmed" aria-pressed="false">Unconfirmed</button>
     </div>
+    <p id="listNote" class="warning" hidden><strong>None of this is confirmed</strong> and it doesn't count towards the counter. If it is confirmed, it moves to major or minor. If not, I remove it.</p>
     <div id="list" class="list">{{LIST}}</div>
 
     <section class="tip" id="avisar" aria-labelledby="tipTitle">
@@ -84,6 +86,7 @@
       <ul>
         <li><strong>Resets to 0:</strong> a confirmed cyberattack on a public service, a critical operator, a hospital or a large company in Spain.</li>
         <li><strong>Doesn't reset:</strong> rumours, unconfirmed threats, vulnerability warnings and smaller incidents.</li>
+        <li><strong>Unconfirmed:</strong> cases mentioned by a news outlet or the organisation itself, but with no confirmation that there was a cyberattack. They are kept separate and don't count in any figure.</li>
         <li><strong>The date</strong> is that of the attack or, if unknown, of its detection or announcement.</li>
         <li>A program looks for news automatically all day and I confirm each incident before publishing it. The record starts in September 2026 and may not be exhaustive.</li>
         <li><strong>I don't count every notice:</strong> other tallies are higher because they include small or unconfirmed incidents.</li>

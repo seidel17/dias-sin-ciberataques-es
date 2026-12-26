@@ -64,8 +64,10 @@ export function titleImage({ label, title, line, color }) {
 </svg>`);
 }
 
-export function shareImage({ target, date, affected, major, en }) {
-  const color = major ? "#ff4d6a" : "#ffb020";
+export function shareImage({ target, date, affected, major, unconfirmed, en }) {
+  const color = unconfirmed ? "#94a3b8" : major ? "#ff4d6a" : "#ffb020";
+  const label = unconfirmed ? (en ? "UNCONFIRMED" : "SIN CONFIRMAR") : (en ? "CYBERATTACK" : "CIBERATAQUE");
+  const line = unconfirmed ? (en ? "What is being said so far" : "Qué se dice hasta ahora") : (en ? "What we know and what to do" : "Qué se sabe y qué hacer si te afecta");
   const { size, lines } = fitName(target);
   const lineH = size * 1.12;
   const top = 272 - ((lines.length - 1) * lineH) / 2 + size * 0.36;
@@ -75,12 +77,12 @@ export function shareImage({ target, date, affected, major, en }) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
   <rect width="${W}" height="${H}" fill="#070b0f"/>
   <rect width="${W}" height="10" fill="${color}"/>
-  <rect x="${X}" y="68" width="${(en ? "CYBERATTACK" : "CIBERATAQUE").length * 28 * CHAR + 48}" height="56" rx="28" fill="${color}"/>
-  ${text(X + 24, 106, 28, "#070b0f", en ? "CYBERATTACK" : "CIBERATAQUE", 'font-weight="700"')}
+  <rect x="${X}" y="68" width="${label.length * 28 * CHAR + 48}" height="56" rx="28" fill="${color}"/>
+  ${text(X + 24, 106, 28, "#070b0f", label, 'font-weight="700"')}
   ${text(W - X, 106, 28, "#94a3b8", date, 'text-anchor="end"')}
   ${lines.map((l, n) => text(X, top + n * lineH, size, "#e2e8f0", l, 'font-weight="700"')).join("\n  ")}
   ${text(X, 430, 30, "#94a3b8", data)}
-  ${text(X, 484, 38, color, en ? "What we know and what to do" : "Qué se sabe y qué hacer si te afecta", 'font-weight="700"')}
+  ${text(X, 484, 38, color, line, 'font-weight="700"')}
   <rect x="${X}" y="528" width="${MAX}" height="2" fill="#1e293b"/>
   ${text(X, 578, 26, "#94a3b8", en ? "Days without cyberattacks in Spain" : "Días sin ciberataques en España")}
   ${text(W - X, 578, 26, "#94a3b8", "@linuxyciber30s", 'text-anchor="end"')}

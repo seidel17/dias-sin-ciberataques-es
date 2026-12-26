@@ -97,19 +97,22 @@ function preview(i) {
   return box;
 }
 
+const TAG = { minor: t("menor", "minor"), unconfirmed: t("sin confirmar", "unconfirmed") };
+
 function renderList() {
   const query = plain($("q").value.trim());
-  // Al buscar se miran todos, mayores y menores.
+  // Al buscar se miran todos: mayores, menores y sin confirmar.
   const items = incidents.filter(i => query ? plain(`${i.target} ${i.title}`).includes(query) : i.severity === filter)
     .sort((a, b) => b.date.localeCompare(a.date));
   document.querySelector(".tabs").hidden = Boolean(query);
+  $("listNote").hidden = Boolean(query) || filter !== "unconfirmed";
   // textContent en lugar de innerHTML: un titular externo nunca puede ejecutar código.
   $("list").replaceChildren(...items.map(i => {
     const card = document.createElement("article");
     card.className = "item";
     const meta = document.createElement("div");
     meta.className = "meta";
-    for (const text of [longDate(i.date), query && i.severity === "minor" ? `${i.target} · ${t("menor", "minor")}` : i.target]) {
+    for (const text of [longDate(i.date), query && TAG[i.severity] ? `${i.target} · ${TAG[i.severity]}` : i.target]) {
       const span = document.createElement("span");
       span.textContent = text;
       meta.append(span);
@@ -117,11 +120,14 @@ function renderList() {
     const link = document.createElement("a");
     link.textContent = i.title;
     link.href = ATTACK + i.slug;
-    card.append(meta, link, preview(i));
+    card.append(meta, link);
+    if (i.severity === "unconfirmed") {
+      if (i.summary) card.append(make("p", i.summary, "said"));
+    } else card.append(preview(i));
     return card;
   }));
   if (!items.length) $("list").textContent = query
-    ? t("No está en el registro. Eso no garantiza que no haya tenido un incidente: solo recojo casos confirmados desde septiembre de 2026.", "Not on record. That doesn't guarantee it hasn't had an incident: I only collect confirmed cases since September 2026.")
+    ? t("No está en el registro. Eso no garantiza que no haya tenido un incidente: solo recojo casos desde septiembre de 2026.", "Not on record. That doesn't guarantee it hasn't had an incident: I only collect cases since September 2026.")
     : t("No hay incidentes en esta categoría.", "There are no incidents in this category.");
 }
 
@@ -139,7 +145,7 @@ function renderChart() {
   $("bars").replaceChildren(...shown.map(k => {
     const n = count[k] || 0;
     const name = new Date(k + "-15T12:00:00Z").toLocaleDateString(LOCALE, { month: "long", year: "numeric", timeZone: "UTC" });
-    const bar = document.createElement(incidents.some(i => i.date.startsWith(k)) ? "a" : "div");
+    const bar = document.createElement(incidents.some(i => i.severity !== "unconfirmed" && i.date.startsWith(k)) ? "a" : "div");
     bar.className = "bar";
     if (bar.tagName === "A") bar.href = t("/mes/", "/en/month/") + k;
     bar.setAttribute("aria-label", `${name}: ${n} ${t("ataques mayores", "major attacks")}`);

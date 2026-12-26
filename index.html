@@ -69,7 +69,9 @@
     <div class="tabs">
       <button class="tab" type="button" data-filter="major" aria-pressed="true">Mayores</button>
       <button class="tab" type="button" data-filter="minor" aria-pressed="false">Menores</button>
+      <button class="tab" type="button" data-filter="unconfirmed" aria-pressed="false">Sin confirmar</button>
     </div>
+    <p id="listNote" class="warning" hidden><strong>Nada de esto está confirmado</strong> y no cuenta para el contador. Si se confirma, pasa a mayor o menor. Si no, lo retiro.</p>
     <div id="list" class="list"></div>
 
     <section class="tip" id="avisar" aria-labelledby="tipTitle">
@@ -83,7 +85,8 @@
       <h2>Cómo cuento</h2>
       <ul>
         <li><strong>Vuelve a 0:</strong> un ciberataque confirmado que afecta a un servicio público, un operador crítico, un hospital o una gran empresa en España.</li>
-        <li><strong>No reinicia:</strong> rumores, amenazas sin confirmar, avisos de vulnerabilidades e incidentes de menor alcance.</li>
+        <li><strong>No reinicia:</strong> casos sin confirmar, avisos de vulnerabilidades e incidentes de menor alcance.</li>
+        <li><strong>Sin confirmar:</strong> casos de los que habla un medio o la propia entidad, pero sin confirmar que hubo un ciberataque. Van aparte y no entran en ninguna cifra.</li>
         <li><strong>La fecha</strong> es la del ataque o, si no se conoce, la de su detección o anuncio.</li>
         <li>Un programa busca noticias de forma automática durante todo el día y yo confirmo cada incidente antes de publicarlo. El registro empieza en septiembre de 2026 y puede no ser exhaustivo.</li>
         <li><strong>No cuento todos los avisos:</strong> otros recuentos dan cifras más altas porque incluyen incidentes pequeños o sin confirmar.</li>

@@ -30,9 +30,9 @@ let shareImage = null, counterImage, titleImage;
 try { ({ shareImage, counterImage, titleImage } = await import("./image.mjs")); }
 catch (e) { console.warn("Sin imágenes por ataque:", e.message); }
 
-const { incidents } = JSON.parse(readFileSync("incidents.json", "utf8"));
+const { incidents: raw } = JSON.parse(readFileSync("incidents.json", "utf8"));
 const used = new Set();
-for (const i of incidents) {
+for (const i of raw) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(i.date)) throw new Error(`Fecha incorrecta en ${i.target}: ${i.date}`);
   let slug = `${slugify(i.target)}-${i.date}`;
   for (let n = 2; used.has(slug); n++) slug = `${slugify(i.target)}-${i.date}-${n}`;
@@ -42,12 +42,16 @@ for (const i of incidents) {
   if (!i.data.length) i.data = ["sin concretar"];
 }
 // Por fecha; si coinciden, primero el último que se añadió (está más abajo en el archivo).
-incidents.reverse().sort((a, b) => b.date.localeCompare(a.date));
+raw.reverse().sort((a, b) => b.date.localeCompare(a.date));
+// Los casos sin confirmar van aparte: no entran en el contador, ni en las cifras, ni en las páginas de meses.
+const incidents = raw.filter(i => i.severity !== "unconfirmed");
+const UNCONFIRMED_DAYS = 60; // sin novedades en este plazo, se retiran solos
 
 // Las cifras van ya escritas para que se vean sin esperar y las lean los buscadores. app.js las recalcula al abrir.
 const DAY = 86400000;
 const num = d => Date.parse(d + "T00:00:00Z") / DAY;
 const now = num(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()));
+const unconfirmed = raw.filter(i => i.severity === "unconfirmed" && now - num(i.date) <= UNCONFIRMED_DAYS);
 const majors = incidents.filter(i => i.severity === "major");
 const days = Math.max(0, now - num(majors[0].date));
 const record = majors.reduce((max, i, n) => n ? Math.max(max, num(majors[n - 1].date) - num(i.date)) : max, days);
@@ -136,6 +140,34 @@ ${guidesFor(i.data).length ? `    <h3>Guías paso a paso</h3>\n    ${chips(guide
 `;
 }
 
+// Caso sin confirmar: misma dirección que tendrá si se confirma, pero con otro texto y sin compartir.
+function unconfirmedPage(i) {
+  const summary = i.summary || i.title + ".";
+  return head({ path: `/ataque/${i.slug}`, es: `/ataque/${i.slug}`, en: `/en/attack/${i.slug}`, title: `${i.target}: posible ciberataque sin confirmar`, description: `Sin confirmar. ${summary}`, image: i.image, alt: `Sin confirmar: ${i.target}` }) + `<body>
+  <main class="container detail">
+    ${topbar(`/ataque/${i.slug}`, `/en/attack/${i.slug}`)}
+    <p class="meta"><span>${longDate(i.date)}</span><span>Sin confirmar</span></p>
+    <h1>${esc(i.title)}</h1>
+    <p class="warning"><strong>Esto no está confirmado.</strong> Puede ser falso o quedarse en nada. No cuenta para el contador ni para ninguna cifra de esta web.</p>
+    <h2>Qué se dice</h2>
+    <p>${esc(summary)}</p>
+    <h2>Qué hacer mientras tanto</h2>
+    <ul class="advice">
+      <li>Nada urgente. Espera a que la entidad lo confirme o lo desmienta.</li>
+      <li>Si recibes un aviso en su nombre, no pulses enlaces: compruébalo en su web o su app oficial.</li>
+      <li>No des claves ni códigos a nadie que te contacte por esto.</li>
+      <li>¿Dudas? Llama gratis al <strong>017</strong>, la línea de ayuda en ciberseguridad de INCIBE.</li>
+    </ul>
+    <h2>Qué pasará con este caso</h2>
+    <p>Si se confirma, pasará a mayor o menor. Si se desmiente, o tras ${UNCONFIRMED_DAYS} días sin confirmarse, lo retiro. ¿Trabajas en ${esc(i.target)} y quieres aclararlo? <a href="https://x.com/linuxyciber30s" target="_blank" rel="noopener noreferrer">Escríbeme en X</a>.</p>
+    <p class="source">Fuente: <a href="${esc(safeUrl(i.url))}" target="_blank" rel="noopener noreferrer">${esc(i.source)}</a>. La información puede haber cambiado desde su publicación.</p>
+    <footer><p>Proyecto personal de <strong>@linuxyciber30s</strong>, sin relación con ${esc(i.target)} ni con ningún organismo oficial.</p></footer>
+  </main>
+</body>
+</html>
+`;
+}
+
 function guidePage(g) {
   const cases = incidents.filter(i => i.data.some(d => g.data.includes(d))).slice(0, 6);
   return head({ path: `/guia/${g.slug}`, es: `/guia/${g.slug}`, en: `/en/guide/${guideSlugEn(g.slug)}`, title: g.title, description: g.intro, image: g.image }) + `<body>
@@ -196,10 +228,10 @@ writeFileSync("dist/redirect.js", `${readFileSync("redirect.js", "utf8")}
 { const icon = document.querySelector('link[rel="icon"]'); if (icon) { icon.type = "image/svg+xml"; icon.removeAttribute("sizes"); icon.href = "${ICON}"; } }
 `);
 let images = 0;
-for (const i of incidents) {
+for (const i of [...incidents, ...unconfirmed]) {
   if (!shareImage) break;
   try {
-    const png = shareImage({ target: i.target, date: longDate(i.date), affected: i.data.includes("sin concretar") ? ["Datos afectados sin concretar"] : i.data.map(d => ADVICE[d][0]), major: i.severity === "major" });
+    const png = shareImage({ target: i.target, date: longDate(i.date), unconfirmed: i.severity === "unconfirmed", affected: i.severity === "unconfirmed" ? ["La entidad no lo ha confirmado"] : i.data.includes("sin concretar") ? ["Datos afectados sin concretar"] : i.data.map(d => ADVICE[d][0]), major: i.severity === "major" });
     writeFileSync(`dist/ataque/${i.slug}.png`, png);
     i.image = `/ataque/${i.slug}.png`;
     images++;
@@ -222,9 +254,10 @@ for (const m of months) {
 saveImage("/og.png", () => counterImage({ days, color: iconColor, last: `Último: ${majors[0].target}, ${longDate(majors[0].date)}`, today: longDate(new Date(now * DAY).toISOString().slice(0, 10)) }));
 
 for (const i of incidents) writeFileSync(`dist/ataque/${i.slug}.html`, page(i));
+for (const i of unconfirmed) writeFileSync(`dist/ataque/${i.slug}.html`, unconfirmedPage(i));
 for (const g of GUIDES) writeFileSync(`dist/guia/${g.slug}.html`, guidePage(g));
 for (const m of months) writeFileSync(`dist/mes/${m}.html`, monthPage(m));
-writeFileSync("dist/incidents.json", JSON.stringify({ incidents: incidents.map(({ image, ...i }) => i), advice: ADVICE }));
+writeFileSync("dist/incidents.json", JSON.stringify({ incidents: [...incidents, ...unconfirmed].map(({ image, ...i }) => i), advice: ADVICE }));
 
 // La lista va ya escrita en la portada para que los buscadores vean los enlaces.
 const list = incidents.filter(i => i.severity === "major").map(i =>
@@ -258,13 +291,13 @@ writeFileSync("dist/index.html", front.replace(slot, () => `<div id="list" class
 
 const dateEn = new Date(JSON.parse(readFileSync("status.json", "utf8")).last_checked)
   .toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" });
-const english = buildEnglish({ SITE, incidents, GUIDES, HELP, months, thisMonth, firstDate, majors, days, record, level, iconColor, now,
+const english = buildEnglish({ SITE, incidents, unconfirmed, UNCONFIRMED_DAYS, GUIDES, HELP, months, thisMonth, firstDate, majors, days, record, level, iconColor, now,
   recent: majors.filter(i => now - num(i.date) < 30).length, lastChecked: dateEn, esc, safeUrl, head, langNav, images: { shareImage, counterImage, titleImage } });
 
-const urls = [`  <url><loc>${SITE}/</loc></url>`, ...months.map(m => `  <url><loc>${SITE}/mes/${m}</loc></url>`), ...GUIDES.map(g => `  <url><loc>${SITE}/guia/${g.slug}</loc></url>`), ...incidents.map(i => `  <url><loc>${SITE}/ataque/${i.slug}</loc></url>`), ...english.map(u => `  <url><loc>${SITE}${u}</loc></url>`)];
+const urls = [`  <url><loc>${SITE}/</loc></url>`, ...months.map(m => `  <url><loc>${SITE}/mes/${m}</loc></url>`), ...GUIDES.map(g => `  <url><loc>${SITE}/guia/${g.slug}</loc></url>`), ...[...incidents, ...unconfirmed].map(i => `  <url><loc>${SITE}/ataque/${i.slug}</loc></url>`), ...english.map(u => `  <url><loc>${SITE}${u}</loc></url>`)];
 writeFileSync("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`);
 
 const rfcDate = d => new Date(d + "T12:00:00Z").toUTCString();
 const feed = incidents.slice(0, 30).map(i => `  <item><title>${esc(i.title)}</title><link>${SITE}/ataque/${i.slug}</link><guid>${SITE}/ataque/${i.slug}</guid><pubDate>${rfcDate(i.date)}</pubDate><description>${esc(i.summary || i.title)}</description></item>`);
 writeFileSync("dist/feed.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Días sin ciberataques en España</title><link>${SITE}/</link><description>Ciberataques confirmados en España, con su fuente</description><language>es</language>\n${feed.join("\n")}\n</channel></rss>\n`);
-console.log(`dist/ listo: portada y ${incidents.length} páginas de ataques, ${months.length} meses, ${GUIDES.length} guías, ${images} imágenes y ${english.length} páginas en inglés`);
+console.log(`dist/ listo: portada y ${incidents.length} páginas de ataques, ${unconfirmed.length} sin confirmar, ${months.length} meses, ${GUIDES.length} guías, ${images} imágenes y ${english.length} páginas en inglés`);

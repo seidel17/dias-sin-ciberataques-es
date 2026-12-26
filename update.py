@@ -2,7 +2,7 @@
 
   python update.py            Lee las noticias y abre una propuesta (issue) por cada posible incidente.
   python update.py --dry-run  Igual, pero solo muestra las propuestas en pantalla.
-  python update.py approve    Publica la propuesta a la que se ha puesto la etiqueta «mayor» o «menor».
+  python update.py approve    Publica la propuesta a la que se ha puesto la etiqueta «mayor», «menor» o «sin-confirmar».
 
 El robot nunca publica un incidente por su cuenta: siempre lo confirma una persona.
 """
@@ -203,6 +203,7 @@ def ensure_labels():
         ("candidato", "fbca04", "Posible incidente pendiente de revisar"),
         ("mayor", "d73a4a", "Confirmado: el contador vuelve a 0"),
         ("menor", "8b9bb4", "Confirmado, pero no reinicia el contador"),
+        ("sin-confirmar", "6e7681", "Se publica aparte, sin contar en ninguna cifra"),
     ):
         if name not in existing:
             github("POST", "/labels", {"name": name, "color": color, "description": text})
@@ -223,6 +224,7 @@ def issue_body(c):
         "En «Resumen», una o dos frases para la página del ataque.\n\n"
         "- Etiqueta **mayor**: se publica y reinicia el contador.\n"
         "- Etiqueta **menor**: se publica sin reiniciar el contador.\n"
+        "- Etiqueta **sin-confirmar**: se publica aparte y no cuenta en ninguna cifra.\n"
         "- **Cerrar** sin etiqueta: se descarta.\n"
     )
 
@@ -276,12 +278,16 @@ def scan(dry_run=False):
     if ok == 0:
         sys.exit("Ninguna fuente responde: no se actualiza la hora de comprobación.")
 
-    seen_urls, seen_names = set(), registered_names(load_incidents(), now.date())
+    seen_urls, seen_names = set(), registered_names(
+        # Un caso sin confirmar no tapa la noticia que lo confirme.
+        [i for i in load_incidents() if i.get("severity") != "unconfirmed"], now.date())
     if not dry_run:
         ensure_labels()
         since = now - timedelta(days=GROUP_DAYS)
         for issue in github("GET", "/issues?labels=candidato&state=all&per_page=100"):
             seen_urls.update(re.findall(r"https?://\S+", issue["body"] or ""))
+            if any(l["name"] == "sin-confirmar" for l in issue["labels"]):
+                continue
             if datetime.fromisoformat(issue["created_at"].replace("Z", "+00:00")) > since:
                 seen_names |= names(issue["title"])
 
@@ -337,7 +343,7 @@ def parse_issue(body):
 def approve():
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
     issue = event["issue"]
-    severity = {"mayor": "major", "menor": "minor"}[event["label"]["name"]]
+    severity = {"mayor": "major", "menor": "minor", "sin-confirmar": "unconfirmed"}[event["label"]["name"]]
     trusted = issue["user"]["login"] == "github-actions[bot]" or issue["author_association"] in ("OWNER", "MEMBER", "COLLABORATOR")
     if not trusted:
         sys.exit("Propuesta de una persona externa: crea la tuya con los datos comprobados.")
@@ -349,7 +355,9 @@ def approve():
         sys.exit(str(e))
     item["id"] = hashlib.sha1(item["url"].encode()).hexdigest()[:12]
     item["severity"] = severity
-    rest = [i for i in load_incidents() if i["id"] != item["id"]]
+    # Al confirmarse, sustituye al caso «sin confirmar» de la misma entidad.
+    rest = [i for i in load_incidents() if i["id"] != item["id"]
+            and not (i.get("severity") == "unconfirmed" and i["target"].casefold() == item["target"].casefold())]
     write_json(DATA_FILE, {"incidents": sorted(rest + [item], key=lambda i: i["date"], reverse=True)})
     print(f"Publicado como {severity}: {item['title']}")
 

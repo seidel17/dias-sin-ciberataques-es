@@ -14,12 +14,14 @@ function autoTitle(i) {
   return `Cyberattack on ${i.target}${what.length ? `: ${what.join(", ").replace(/, ([^,]*)$/, " and $1")} affected` : ""}`;
 }
 
-export function buildEnglish({ SITE, incidents, GUIDES, HELP, months, thisMonth, firstDate, majors, days, record, level, iconColor, now, recent, lastChecked, esc, safeUrl, head, langNav, images }) {
+export function buildEnglish({ SITE, incidents, unconfirmed, UNCONFIRMED_DAYS, GUIDES, HELP, months, thisMonth, firstDate, majors, days, record, level, iconColor, now, recent, lastChecked, esc, safeUrl, head, langNav, images }) {
   for (const d of ["attack", "guide", "month"]) mkdirSync(`dist/en/${d}`, { recursive: true });
-  const items = incidents.map(i => {
+  const translate = i => {
     const [title, summary] = INCIDENTS_EN[i.slug] || [];
+    if (i.severity === "unconfirmed") return { ...i, title: title || `${i.target}: possible cyberattack, not confirmed`, summary, original: summary ? "" : i.summary || i.title, image: undefined };
     return { ...i, title: title || autoTitle(i), summary, original: summary ? "" : i.summary || i.title, image: undefined };
-  });
+  };
+  const items = incidents.map(translate), pending = unconfirmed.map(translate);
   const guides = GUIDES.map(g => ({ data: g.data, links: g.links, es: g.slug, ...GUIDES_EN[g.slug] })).filter(g => g.slug);
   const draw = (path, fn) => {
     try { const png = fn(); if (!png) return undefined; writeFileSync(`dist${path}`, png); return path; }
@@ -58,6 +60,28 @@ ${related.length ? `    <h3>Step-by-step guides</h3>\n    ${chips(related)}\n` :
     <h2>Other cyberattacks</h2>
     ${list(items.filter(o => o !== i && o.severity === "major").slice(0, 4))}
     <p class="more"><a href="/en/month/${i.date.slice(0, 7)}">All of ${monthName(i.date.slice(0, 7))} →</a></p>
+    ${FOOT}`);
+  }
+
+  for (const i of pending) {
+    const path = `/en/attack/${i.slug}`;
+    const image = draw(`${path}.png`, () => images.shareImage?.({ target: i.target, date: date(i.date), affected: ["Not confirmed by the organisation"], unconfirmed: true, en: true }));
+    writeFileSync(`dist${path}.html`, page([`/ataque/${i.slug}`, path], { title: `${i.target}: possible cyberattack, not confirmed`, description: `Unconfirmed. ${i.summary || i.title}`, image, alt: `Unconfirmed: ${i.target}` }) + `
+    <p class="meta"><span>${date(i.date)}</span><span>Unconfirmed</span></p>
+    <h1>${esc(i.title)}</h1>
+    <p class="warning"><strong>This is not confirmed.</strong> It may be false or come to nothing. It doesn't count towards the counter or any figure on this site.</p>
+    <h2>What is being said</h2>
+    ${i.summary ? `<p>${esc(i.summary)}</p>` : `<p class="note">This summary is only available in Spanish for now:</p>\n    <p lang="es">${esc(i.original)}</p>`}
+    <h2>What to do in the meantime</h2>
+    <ul class="advice">
+      <li>Nothing urgent. Wait for the organisation to confirm or deny it.</li>
+      <li>If you get a notice in their name, don't tap links: check it on their official website or app.</li>
+      <li>Don't give passwords or codes to anyone who contacts you about this.</li>
+      <li>Any doubts? Call <strong>017</strong> free from Spain, INCIBE's cybersecurity helpline.</li>
+    </ul>
+    <h2>What will happen with this case</h2>
+    <p>If it is confirmed, it will move to major or minor. If it is denied, or after ${UNCONFIRMED_DAYS} days without confirmation, I remove it. Do you work at ${esc(i.target)} and want to clarify it? <a href="https://x.com/linuxyciber30s" target="_blank" rel="noopener noreferrer">Write to me on X</a>.</p>
+    <p class="source">Source: <a href="${esc(safeUrl(i.url))}" target="_blank" rel="noopener noreferrer">${esc(i.source)}</a> (not in English). Information may have changed since publication.</p>
     ${FOOT}`);
   }
 
@@ -120,7 +144,7 @@ ${major.length ? `    <h2>Major cyberattacks (${major.length})</h2>\n    <div cl
     return vals[k];
   });
   writeFileSync("dist/en.html", home);
-  writeFileSync("dist/en/incidents.json", JSON.stringify({ incidents: items.map(({ image, original, ...i }) => i), advice: ADVICE_EN }));
-  return ["/en", ...months.map(m => `/en/month/${m}`), ...guides.map(g => `/en/guide/${g.slug}`), ...items.map(i => `/en/attack/${i.slug}`)];
+  writeFileSync("dist/en/incidents.json", JSON.stringify({ incidents: [...items, ...pending].map(({ image, original, ...i }) => i), advice: ADVICE_EN }));
+  return ["/en", ...months.map(m => `/en/month/${m}`), ...guides.map(g => `/en/guide/${g.slug}`), ...[...items, ...pending].map(i => `/en/attack/${i.slug}`)];
 }
 export const guideSlugEn = slug => GUIDES_EN[slug]?.slug;
