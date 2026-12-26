@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   publicar:
-    if: github.event.label.name == 'mayor' || github.event.label.name == 'menor'
+    if: github.event.label.name == 'mayor' || github.event.label.name == 'menor' || github.event.label.name == 'sin-confirmar'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
