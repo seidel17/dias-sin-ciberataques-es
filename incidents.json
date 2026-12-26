@@ -16,6 +16,19 @@
     },
     {
       "date": "2026-12-23",
+      "target": "Pelayo",
+      "title": "Un grupo criminal dice haber robado 120 GB de datos a la aseguradora Pelayo",
+      "source": "Escudo Digital",
+      "url": "https://www.escudodigital.com/ciberseguridad/un-grupo-de-ciberdelincuentes-asegura-haber-robado-120-gb-de-datos-de-pelayo-y-manipulado-su-sistema-de-pagos.html",
+      "data": [
+        "sin concretar"
+      ],
+      "summary": "Un grupo asegura tener datos de clientes, pólizas y cuentas bancarias, y haber desviado un pago. No hay pruebas verificadas y Pelayo no lo ha confirmado. No se sabe si tiene relación con el acceso que la aseguradora sí confirmó en noviembre. La fecha es la del anuncio del grupo.",
+      "id": "5fe47218e0ed",
+      "severity": "unconfirmed"
+    },
+    {
+      "date": "2026-12-23",
       "target": "Universidad Carlos III de Madrid",
       "title": "La Universidad Carlos III avisa de un incidente de seguridad sin dar detalles",
       "source": "brechas.es",
@@ -256,6 +269,19 @@
     },
     {
       "date": "2026-12-18",
+      "target": "Ayuntamiento de Castell-Platja d'Aro",
+      "title": "Castell-Platja d'Aro avisa de un posible acceso a los datos de su cita previa",
+      "source": "Ayuntamiento de Castell-Platja d'Aro",
+      "url": "https://ciutada.platjadaro.com/incident-de-seguretat-digital-%c2%b7-desembre-de-2026/",
+      "data": [
+        "contacto"
+      ],
+      "summary": "El ayuntamiento detectó un fallo en su sistema de cita previa que permitía ver y copiar nombres, correos, teléfonos y citas. Lo corrigió el mismo día y está avisando a los afectados. Habla de un «posible» acceso: no ha confirmado que alguien se llevara los datos.",
+      "id": "cb5f9d1ea0f9",
+      "severity": "unconfirmed"
+    },
+    {
+      "date": "2026-12-18",
       "target": "Aquaservice",
       "title": "Aquaservice avisa a clientes de un acceso no autorizado a sus nombres y DNI",
       "source": "brechas.es",
@@ -346,6 +372,21 @@
         "contacto"
       ],
       "summary": "El incidente ocurrió en un proveedor de SEUR Pro y pudo afectar a información de clientes y envíos."
+    },
+    {
+      "date": "2026-12-09",
+      "target": "Universidad Camilo José Cela",
+      "title": "La Universidad Camilo José Cela comunica una intrusión en un servidor de gestión",
+      "source": "brechas.es",
+      "url": "https://brechas.es/brecha/ucjc-2026-12-23/",
+      "data": [
+        "contacto",
+        "identidad",
+        "contraseñas"
+      ],
+      "summary": "La universidad avisó por correo de que alguien entró en un servidor con varias aplicaciones de gestión entre el 9 y el 12 de diciembre. Podrían estar afectados datos de alumnos, antiguos alumnos y personal. No le consta que se extrajeran, pero no lo descarta. Lo denunció ante la Guardia Civil.",
+      "id": "760901d75b9a",
+      "severity": "minor"
     },
     {
       "date": "2026-12-09",
