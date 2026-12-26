@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Days without cyberattacks in Spain</title>
+  <meta name="description" content="How many days has Spain gone without a confirmed major cyberattack? A counter and record of incidents, with sources and what to do if your data was leaked.">
+  <meta name="theme-color" content="#070b0f">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://diassinciberataques.com/en">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Days without cyberattacks in Spain">
+  <meta property="og:description" content="The counter of confirmed major cyberattacks in Spain, with sources.">
+  <meta property="og:image" content="{{OG}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:creator" content="@linuxyciber30s">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://diassinciberataques.com/en">
+  <link rel="alternate" hreflang="es" href="https://diassinciberataques.com/">
+  <link rel="alternate" hreflang="en" href="https://diassinciberataques.com/en">
+  <link rel="alternate" hreflang="x-default" href="https://diassinciberataques.com/">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/redirect.js"></script>
+  <script src="/app.js" defer></script>
+</head>
+<body class="{{LEVEL}}">
+  <div class="container">
+    <div class="topbar end">{{LANG}}</div>
+    <header>
+      <div id="badge" class="badge">{{BADGE}}</div>
+      <h1>Days without a confirmed major cyberattack in Spain</h1>
+      <div id="days" class="counter">{{DAYS}}</div>
+      <p id="last" class="last">{{LAST}}</p>
+      <div class="share">
+        <button id="shareBtn" class="btn primary" type="button">Share</button>
+        <button id="postBtn" class="btn" type="button" hidden>Image for a post</button>
+        <button id="storyBtn" class="btn" type="button" hidden>Image for a story</button>
+      </div>
+      <p id="shareMsg" class="share-msg" role="status"></p>
+    </header>
+
+    <section class="stats" aria-label="Summary">
+      <div class="stat"><div class="label">Major in 30 days</div><div id="recent" class="val">{{RECENT}}</div></div>
+      <div class="stat"><div class="label">Longest streak</div><div id="record" class="val">{{RECORD}}</div><div id="since" class="note">{{SINCE}}</div></div>
+      <div class="stat"><div class="label">Last checked</div><div id="sync" class="val">{{SYNC}}</div></div>
+    </section>
+
+    <section class="chart" aria-labelledby="chartTitle">
+      <h2 id="chartTitle">Major cyberattacks per month</h2>
+      <div id="bars" class="bars"></div>
+      <p id="chartNote" class="note"></p>
+    </section>
+
+    <section class="guides" aria-labelledby="guidesTitle">
+      <h2 id="guidesTitle">Was your data leaked? What to do</h2>
+      {{GUIDES}}
+      {{MONTH}}
+    </section>
+
+    <label class="search" for="q">Is your bank, hospital or shop here?
+      <input id="q" type="search" placeholder="Search a company or public body" autocomplete="off" maxlength="60">
+    </label>
+    <p class="missing">Not listed? <a href="https://x.com/linuxyciber30s" target="_blank" rel="noopener noreferrer">Tell me on X</a> (hide your data)</p>
+    <div class="tabs">
+      <button class="tab" type="button" data-filter="major" aria-pressed="true">Major</button>
+      <button class="tab" type="button" data-filter="minor" aria-pressed="false">Minor</button>
+    </div>
+    <div id="list" class="list">{{LIST}}</div>
+
+    <section class="tip" id="avisar" aria-labelledby="tipTitle">
+      <h2 id="tipTitle">Is an attack missing?</h2>
+      <p>If a company has told you about a leak, or you have seen a news story that isn't here, let me know. I check it before publishing.</p>
+      <p class="more"><a href="https://x.com/linuxyciber30s" target="_blank" rel="noopener noreferrer">Tell me on X</a></p>
+      <p class="note">Hide your ID number, phone and personal details before sending a screenshot.</p>
+    </section>
+
+    <section class="rules">
+      <h2>How I count</h2>
+      <ul>
+        <li><strong>Resets to 0:</strong> a confirmed cyberattack on a public service, a critical operator, a hospital or a large company in Spain.</li>
+        <li><strong>Doesn't reset:</strong> rumours, unconfirmed threats, vulnerability warnings and smaller incidents.</li>
+        <li><strong>The date</strong> is that of the attack or, if unknown, of its detection or announcement.</li>
+        <li>A program looks for news automatically all day and I confirm each incident before publishing it. The record starts in September 2026 and may not be exhaustive.</li>
+        <li><strong>I don't count every notice:</strong> other tallies are higher because they include small or unconfirmed incidents.</li>
+      </ul>
+    </section>
+    <footer>
+      <p class="credit">Created by <strong>@linuxyciber30s</strong></p>
+      <nav class="social" aria-label="Social media">
+        <a href="https://www.instagram.com/linuxyciber30s/" target="_blank" rel="me noopener">Instagram</a>
+        <a href="https://x.com/linuxyciber30s" target="_blank" rel="me noopener">X</a>
+        <a href="https://www.tiktok.com/@linuxyciber30s" target="_blank" rel="me noopener">TikTok</a>
+        <a href="https://www.youtube.com/@Linuxyciber30s" target="_blank" rel="me noopener">YouTube</a>
+      </nav>
+      <p>Personal and independent project, not linked to any official body. This site uses no cookies. I measure visits in aggregate and log requests to pages that don't exist, without storing the IP address.</p>
+    </footer>
+  </div>
+</body>
+</html>

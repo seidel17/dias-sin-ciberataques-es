@@ -16,6 +16,19 @@
     },
     {
       "date": "2026-12-22",
+      "target": "Universitat Politècnica de València",
+      "title": "Un ataque informático interrumpe durante horas los accesos a la Universitat Politècnica de València",
+      "source": "UPV",
+      "url": "https://www.upv.es/noticias-upv/noticia-16246-aviso-urgente-es.html",
+      "data": [
+        "servicio"
+      ],
+      "summary": "La universidad cortó durante unas horas los servidores con los que se inicia sesión en la intranet, la web y otros servicios. Pidió cambiar la contraseña a quien hubiera intentado entrar en esas horas.",
+      "id": "c918e2d715b7",
+      "severity": "major"
+    },
+    {
+      "date": "2026-12-22",
       "target": "Cajamar",
       "title": "Cajamar detecta un acceso no autorizado que pudo exponer datos personales de clientes",
       "source": "elEconomista",
@@ -135,6 +148,34 @@
       "severity": "major"
     },
     {
+      "date": "2026-12-19",
+      "target": "Heymondo",
+      "title": "Heymondo avisa de la descarga de informes con datos de clientes de sus seguros de viaje",
+      "source": "brechas.es",
+      "url": "https://brechas.es/brecha/heymondo-2026-12-23/",
+      "data": [
+        "contacto",
+        "identidad"
+      ],
+      "summary": "Descargaron informes con nombres, correos y números de DNI o pasaporte de clientes. La empresa descarta tarjetas y contraseñas. Lo supo el 19 de diciembre y avisó el 23.",
+      "id": "73ee73d36713",
+      "severity": "minor"
+    },
+    {
+      "date": "2026-12-19",
+      "target": "GOfit",
+      "title": "GOfit avisa de un ciberataque con acceso a datos personales de clientes de sus gimnasios",
+      "source": "ECO",
+      "url": "https://eco.sapo.pt/2026/12/23/ginasio-gofit-sofre-ciberataque-que-permitiu-acesso-a-dados-pessoais/",
+      "data": [
+        "contacto",
+        "identidad"
+      ],
+      "summary": "Accedieron a documentos de identidad, direcciones, teléfonos, correos y fechas de nacimiento de clientes de la cadena, que tiene centros en España, Portugal e Italia. No ha dicho cuántos afectados hay.",
+      "id": "0ad3c33345c6",
+      "severity": "minor"
+    },
+    {
       "id": "b098569f2308",
       "date": "2026-12-19",
       "target": "Red.es",
@@ -178,12 +219,12 @@
       "date": "2026-12-19",
       "target": "Iberia",
       "title": "Iberia avisa del robo de datos de clientes que reclamaron equipaje extraviado",
-      "source": "elhacker.NET",
-      "url": "https://blog.elhacker.net/2026/12/iberia-alerta-en-nochebuena-sobre-el.html",
+      "source": "Infobae (EFE)",
+      "url": "https://www.infobae.com/espana/agencias/2026/12/25/iberia-comunica-a-sus-clientes-un-ciberataque-al-sistema-de-gestion-de-equipaje-extraviado/",
       "data": [
         "contacto"
       ],
-      "summary": "Accedieron al sistema de equipaje extraviado y se llevaron nombres, correos, teléfonos, direcciones de entrega y datos del vuelo de parte de los clientes. No hay contraseñas ni datos bancarios afectados. Iberia avisó el 24 de diciembre.",
+      "summary": "Accedieron al sistema de equipaje extraviado y se llevaron nombres, correos, teléfonos, direcciones de entrega y datos del vuelo. No hay contraseñas ni datos bancarios afectados. Iberia avisó el 24 de diciembre y dice que son muy pocos clientes.",
       "id": "93eb53480db1",
       "severity": "major"
     },
@@ -212,6 +253,20 @@
         "sin concretar"
       ],
       "summary": "Grifols contuvo el incidente y siguió operando con normalidad. Su primera valoración habla de una exposición limitada, sin datos sensibles."
+    },
+    {
+      "date": "2026-12-15",
+      "target": "Consorcio de Aguas de Fuerteventura",
+      "title": "El Consorcio de Aguas de Fuerteventura detecta un acceso no autorizado a un servidor con recibos de abonados",
+      "source": "Diario de Fuerteventura",
+      "url": "https://diariodefuerteventura.com/noticia/el-consorcio-de-abastecimiento-de-aguas-de-fuerteventura-informa-de-una-incidencia-de",
+      "data": [
+        "identidad",
+        "bancarios"
+      ],
+      "summary": "Entraron en un servidor que gestiona el telecontrol del agua y los envíos a los bancos. Había recibos con nombres, documentos de identidad y cuentas bancarias. No se ha confirmado que se los llevaran, pero tampoco se descarta.",
+      "id": "d4c2495e5501",
+      "severity": "major"
     },
     {
       "id": "331ad6eb0da4",
@@ -279,6 +334,20 @@
       "summary": "Atacaron a un proveedor que gestiona la firma digital de contratos y se llevaron nombres, teléfonos, correos y DNI de clientes. Endesa lo supo el 9 de diciembre y avisó a los afectados el 23.",
       "id": "66ef5da043c7",
       "severity": "major"
+    },
+    {
+      "date": "2026-12-08",
+      "target": "Druni",
+      "title": "Druni avisa del robo de un listado de clientes de su tienda en línea",
+      "source": "brechas.es",
+      "url": "https://brechas.es/brecha/druni-2026-12-23/",
+      "data": [
+        "contacto",
+        "identidad"
+      ],
+      "summary": "Entraron en el panel de su tienda en línea y descargaron un listado con nombres, documentos de identidad, direcciones, teléfonos y correos. No hay contraseñas, cuentas bancarias ni pedidos afectados. Lo detectó el 8 de diciembre y no ha dicho cuántos clientes son.",
+      "id": "af5118e27398",
+      "severity": "minor"
     },
     {
       "id": "4c79dc25d3a6",
@@ -415,6 +484,21 @@
         "contacto"
       ],
       "summary": "Afectó a usuarios registrados en servicios digitales de LaLiga y de algunos clubes. LaLiga no detalló en su comunicado qué datos se extrajeron."
+    },
+    {
+      "date": "2026-11-11",
+      "target": "Forus",
+      "title": "La cadena de gimnasios Forus sufre un ciberataque que expone DNI y cuentas bancarias de clientes",
+      "source": "El Español",
+      "url": "https://www.elespanol.com/invertia/empresas/20261218/cadena-gimnasios-forus-sufre-ciberataque-logrado-robar-numeros-cuenta-dni-nombres/1003744500629_0.html",
+      "data": [
+        "contacto",
+        "identidad",
+        "bancarios"
+      ],
+      "summary": "Se vieron afectados nombres, correos, DNI y números de cuenta (IBAN) de clientes. La empresa tuvo conocimiento del acceso el 11 de noviembre y se conoció el 18 de diciembre. No ha dicho cuántos afectados hay.",
+      "id": "dc9d9780f723",
+      "severity": "minor"
     },
     {
       "id": "f726a5cc1f58",

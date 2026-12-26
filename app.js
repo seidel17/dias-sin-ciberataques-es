@@ -2,6 +2,11 @@
 const $ = id => document.getElementById(id);
 const DAY = 86400000;
 const STALE_HOURS = 24;
+// La portada en inglés usa este mismo archivo: t(español, inglés) elige según el idioma de la página.
+const EN = document.documentElement.lang === "en";
+const t = (es, en) => (EN ? en : es);
+const LOCALE = t("es-ES", "en-GB");
+const ATTACK = t("/ataque/", "/en/attack/");
 let incidents = [];
 let advice = {};
 let filter = "major";
@@ -10,9 +15,9 @@ let state = null;
 // Días de calendario en hora peninsular, igual para todos los visitantes.
 const dayNumber = iso => Date.parse(iso + "T00:00:00Z") / DAY;
 const today = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
-const longDate = iso => new Date(iso + "T12:00:00Z").toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const longDate = iso => new Date(iso + "T12:00:00Z").toLocaleDateString(LOCALE, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const plain = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-const plural = n => `${n} ${n === 1 ? "día" : "días"}`;
+const plural = n => `${n} ${n === 1 ? t("día", "day") : t("días", "days")}`;
 
 function compute() {
   const major = incidents.filter(i => i.severity === "major").sort((a, b) => b.date.localeCompare(a.date));
@@ -32,14 +37,14 @@ function compute() {
 
 function render() {
   state = compute();
-  if (!state) { $("last").textContent = "Todavía no hay incidentes en el registro."; return; }
+  if (!state) { $("last").textContent = t("Todavía no hay incidentes en el registro.", "There are no incidents on record yet."); return; }
   document.body.className = state.level;
-  $("badge").textContent = { alert: "Contador a cero", recent: "Ataque reciente", calm: "Sin ataques mayores recientes" }[state.level];
+  $("badge").textContent = { alert: t("Contador a cero", "Counter at zero"), recent: t("Ataque reciente", "Recent attack"), calm: t("Sin ataques mayores recientes", "No recent major attacks") }[state.level];
   $("days").textContent = state.days;
-  $("last").textContent = `Último: ${state.last.target}, ${longDate(state.last.date)}`;
+  $("last").textContent = `${t("Último", "Latest")}: ${state.last.target}, ${longDate(state.last.date)}`;
   $("recent").textContent = state.recent;
   $("record").textContent = plural(state.record);
-  $("since").textContent = `desde el ${longDate(state.first.date)}`;
+  $("since").textContent = `${t("desde el", "since")} ${longDate(state.first.date)}`;
   renderTab();
 }
 
@@ -49,7 +54,7 @@ function renderTab() {
   const key = state.days + state.level;
   if (key === tabDrawn) return;
   tabDrawn = key;
-  document.title = `${plural(state.days)} sin ciberataques en España`;
+  document.title = `${plural(state.days)} ${t("sin ciberataques en España", "without cyberattacks in Spain")}`;
   const c = document.createElement("canvas");
   c.width = c.height = 64;
   const ctx = c.getContext("2d");
@@ -80,14 +85,14 @@ function preview(i) {
   const body = make("div", "", "preview-body");
   const tips = make("ul");
   const known = i.data.filter(d => advice[d]);
-  tips.append(...known.map(d => make("li", advice[d][1])), make("li", "No des claves ni códigos a nadie que te contacte, aunque diga ser de la empresa."));
-  const full = make("a", "Ver la página completa y la fuente →");
-  full.href = `/ataque/${i.slug}`;
+  tips.append(...known.map(d => make("li", advice[d][1])), make("li", t("No des claves ni códigos a nadie que te contacte, aunque diga ser de la empresa.", "Don't give passwords or codes to anyone who contacts you, even if they say they are from the company.")));
+  const full = make("a", t("Ver la página completa y la fuente →", "See the full page and the source →"));
+  full.href = ATTACK + i.slug;
   body.append(
-    make("h3", "Qué se sabe"), make("p", i.summary || i.title + "."),
-    make("p", `Afectado: ${known.map(d => advice[d][0].toLowerCase().replace("dni", "DNI")).join(", ")}.`, "note"),
-    make("h3", "Qué hacer si te afecta"), tips, full);
-  const title = make("summary", "Qué se sabe y qué hacer");
+    make("h3", t("Qué se sabe", "What we know")), make("p", i.summary || i.title + "."),
+    make("p", `${t("Afectado", "Affected")}: ${known.map(d => advice[d][0].toLowerCase().replace("dni/nie", "DNI/NIE").replace("dni", "DNI").replace(" id ", " ID ")).join(", ")}.`, "note"),
+    make("h3", t("Qué hacer si te afecta", "What to do if it affects you")), tips, full);
+  const title = make("summary", t("Qué se sabe y qué hacer", "What we know and what to do"));
   box.append(title, body);
   return box;
 }
@@ -104,20 +109,20 @@ function renderList() {
     card.className = "item";
     const meta = document.createElement("div");
     meta.className = "meta";
-    for (const text of [longDate(i.date), query && i.severity === "minor" ? `${i.target} · menor` : i.target]) {
+    for (const text of [longDate(i.date), query && i.severity === "minor" ? `${i.target} · ${t("menor", "minor")}` : i.target]) {
       const span = document.createElement("span");
       span.textContent = text;
       meta.append(span);
     }
     const link = document.createElement("a");
     link.textContent = i.title;
-    link.href = `/ataque/${i.slug}`;
+    link.href = ATTACK + i.slug;
     card.append(meta, link, preview(i));
     return card;
   }));
   if (!items.length) $("list").textContent = query
-    ? "No está en el registro. Eso no garantiza que no haya tenido un incidente: solo recojo casos confirmados desde septiembre de 2026."
-    : "No hay incidentes en esta categoría.";
+    ? t("No está en el registro. Eso no garantiza que no haya tenido un incidente: solo recojo casos confirmados desde septiembre de 2026.", "Not on record. That doesn't guarantee it hasn't had an incident: I only collect confirmed cases since September 2026.")
+    : t("No hay incidentes en esta categoría.", "There are no incidents in this category.");
 }
 
 function renderChart() {
@@ -133,11 +138,11 @@ function renderChart() {
   const max = Math.max(...shown.map(k => count[k] || 0));
   $("bars").replaceChildren(...shown.map(k => {
     const n = count[k] || 0;
-    const name = new Date(k + "-15T12:00:00Z").toLocaleDateString("es-ES", { month: "long", year: "numeric", timeZone: "UTC" });
+    const name = new Date(k + "-15T12:00:00Z").toLocaleDateString(LOCALE, { month: "long", year: "numeric", timeZone: "UTC" });
     const bar = document.createElement(incidents.some(i => i.date.startsWith(k)) ? "a" : "div");
     bar.className = "bar";
-    if (bar.tagName === "A") bar.href = `/mes/${k}`;
-    bar.setAttribute("aria-label", `${name}: ${n} ataques mayores`);
+    if (bar.tagName === "A") bar.href = t("/mes/", "/en/month/") + k;
+    bar.setAttribute("aria-label", `${name}: ${n} ${t("ataques mayores", "major attacks")}`);
     bar.title = `${name}: ${n}`;
     const value = document.createElement("span");
     value.textContent = n;
@@ -148,17 +153,22 @@ function renderChart() {
     bar.append(value, fill, label);
     return bar;
   }));
-  $("chartNote").textContent = `Pulsa un mes para ver la lista. ${shown[0] === months[0] ? `El registro empieza el ${longDate(major.map(i => i.date).sort()[0])}. ` : ""}El mes actual aún no ha terminado. «Mayores en 30 días» incluye también parte del mes anterior.`;
+  const start = shown[0] === months[0] ? longDate(major.map(i => i.date).sort()[0]) : "";
+  $("chartNote").textContent = EN
+    ? `Tap a month to see the list. ${start ? `The record starts on ${start}. ` : ""}The current month isn't over yet. “Major in 30 days” also includes part of last month.`
+    : `Pulsa un mes para ver la lista. ${start ? `El registro empieza el ${start}. ` : ""}El mes actual aún no ha terminado. «Mayores en 30 días» incluye también parte del mes anterior.`;
 }
 
 function renderStatus(status) {
   const checked = new Date(status.last_checked);
-  $("sync").textContent = checked.toLocaleString("es-ES", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" });
-  if (Date.now() - checked > STALE_HOURS * 3600000) $("badge").textContent = "Datos sin actualizar";
+  $("sync").textContent = checked.toLocaleString(LOCALE, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" });
+  if (Date.now() - checked > STALE_HOURS * 3600000) $("badge").textContent = t("Datos sin actualizar", "Data not up to date");
 }
 
-const shareText = () =>
-  (state.days === 0
+const shareText = () => EN
+  ? (state.days === 0 ? `The counter is back to 0: ${state.last.title}.` : `Spain has gone ${plural(state.days)} without a confirmed major cyberattack. The latest: ${state.last.target}.`) +
+    ` In the last 30 days: ${state.recent}.`
+  : (state.days === 0
     ? `El contador vuelve a 0: ${state.last.title}.`
     : `España lleva ${plural(state.days)} sin un ciberataque mayor confirmado. El último: ${state.last.target}.`) +
   ` En los últimos 30 días: ${state.recent}.`;
@@ -189,12 +199,12 @@ function drawImage(height) {
     ctx.fillStyle = color; font(weight, size);
     wrap(ctx, value, 920).forEach((line, i) => ctx.fillText(line, 540, y + i * size * 1.3));
   };
-  text("España lleva", 52, 500, "#e2e8f0", mid - 330);
+  text(t("España lleva", "Spain has gone"), 52, 500, "#e2e8f0", mid - 330);
   font(800, 400); ctx.fillStyle = accent; ctx.shadowColor = accent; ctx.shadowBlur = 50;
   ctx.fillText(state.days, 540, mid + 40);
   ctx.shadowBlur = 0;
-  text(`${state.days === 1 ? "día" : "días"} sin un ciberataque mayor confirmado`, 52, 700, "#e2e8f0", mid + 140);
-  text(`Último: ${state.last.target}, ${longDate(state.last.date)}`, 34, 400, "#a9b6c9", mid + 300);
+  text(`${state.days === 1 ? t("día", "day") : t("días", "days")} ${t("sin un ciberataque mayor confirmado", "without a confirmed major cyberattack")}`, 52, 700, "#e2e8f0", mid + 140);
+  text(`${t("Último", "Latest")}: ${state.last.target}, ${longDate(state.last.date)}`, 34, 400, "#a9b6c9", mid + 300);
   text("@linuxyciber30s", 38, 700, accent, mid + 410);
   text(location.host, 26, 400, "#a9b6c9", mid + 465);
   return new Promise(done => c.toBlob(done, "image/png"));
@@ -205,18 +215,18 @@ async function saveImage(height, name) {
   const a = document.createElement("a");
   a.href = url; a.download = name; a.click();
   setTimeout(() => URL.revokeObjectURL(url), 5000);
-  $("shareMsg").textContent = "Imagen descargada.";
+  $("shareMsg").textContent = t("Imagen descargada.", "Image downloaded.");
 }
 
 async function share() {
-  const url = location.origin + "/";
+  const url = location.origin + t("/", "/en");
   if (navigator.share) {
     try { await navigator.share({ text: shareText(), url }); return; }
     catch (e) { if (e.name === "AbortError") return; }
   }
   try {
     await navigator.clipboard.writeText(`${shareText()} ${url}`);
-    $("shareMsg").textContent = "Texto y enlace copiados. Pégalos en tu red social.";
+    $("shareMsg").textContent = t("Texto y enlace copiados. Pégalos en tu red social.", "Text and link copied. Paste them on your social network.");
   } catch { $("shareMsg").textContent = `${shareText()} ${url}`; }
 }
 
@@ -239,10 +249,10 @@ const getJson = async path => { const r = await fetch(path, { cache: "no-cache" 
 
 (async () => {
   try {
-    ({ incidents, advice = {} } = await getJson("/incidents.json"));
+    ({ incidents, advice = {} } = await getJson(t("/incidents.json", "/en/incidents.json")));
     render(); renderChart(); renderList();
-  } catch { $("badge").textContent = "Sin conexión"; $("last").textContent = "No se ha podido cargar el registro. Recarga la página."; return; }
+  } catch { $("badge").textContent = t("Sin conexión", "No connection"); $("last").textContent = t("No se ha podido cargar el registro. Recarga la página.", "The record could not be loaded. Reload the page."); return; }
   let status = null;
-  try { status = await getJson("/status.json"); renderStatus(status); } catch { $("sync").textContent = "No disponible"; }
+  try { status = await getJson("/status.json"); renderStatus(status); } catch { $("sync").textContent = t("No disponible", "Not available"); }
   setInterval(() => { render(); if (status) renderStatus(status); }, 60000);
 })();
