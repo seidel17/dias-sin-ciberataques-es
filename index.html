@@ -9,6 +9,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://diassinciberataques.com/">
   <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Días sin ciberataques">
   <meta property="og:title" content="Días sin ciberataques en España">
   <meta property="og:description" content="El contador de ciberataques mayores confirmados en España, con sus fuentes.">
   <meta property="og:image" content="https://diassinciberataques.com/og.png">
@@ -23,6 +24,7 @@
   <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="alternate" type="application/rss+xml" title="Días sin ciberataques en España" href="/feed.xml">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Días sin ciberataques", "alternateName": ["Días sin ciberataques en España", "diassinciberataques.com"], "url": "https://diassinciberataques.com/"}</script>
   <link rel="stylesheet" href="/style.css">
   <script src="/redirect.js"></script>
   <script src="/app.js" defer></script>
@@ -43,13 +45,13 @@
       <p id="shareMsg" class="share-msg" role="status"></p>
     </header>
 
-    <section class="stats" aria-label="Resumen">
+    <section class="stats" data-nosnippet aria-label="Resumen">
       <div class="stat"><div class="label">Mayores en 30 días</div><div id="recent" class="val">–</div></div>
       <div class="stat"><div class="label">Racha más larga</div><div id="record" class="val">–</div><div id="since" class="note"></div></div>
       <div class="stat"><div class="label">Última comprobación</div><div id="sync" class="val">–</div></div>
     </section>
 
-    <section class="chart" aria-labelledby="chartTitle">
+    <section class="chart" data-nosnippet aria-labelledby="chartTitle">
       <h2 id="chartTitle">Ciberataques mayores por mes</h2>
       <div id="bars" class="bars"></div>
       <p id="chartNote" class="note"></p>

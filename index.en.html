@@ -9,6 +9,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://diassinciberataques.com/en">
   <meta property="og:locale" content="en_GB">
+  <meta property="og:site_name" content="Días sin ciberataques">
   <meta property="og:title" content="Days without cyberattacks in Spain">
   <meta property="og:description" content="The counter of confirmed major cyberattacks in Spain, with sources.">
   <meta property="og:image" content="{{OG}}">
@@ -22,6 +23,7 @@
   <link rel="alternate" hreflang="x-default" href="https://diassinciberataques.com/">
   <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Días sin ciberataques", "alternateName": ["Days without cyberattacks in Spain", "diassinciberataques.com"], "url": "https://diassinciberataques.com/"}</script>
   <link rel="stylesheet" href="/style.css">
   <script src="/redirect.js"></script>
   <script src="/app.js" defer></script>
@@ -42,13 +44,13 @@
       <p id="shareMsg" class="share-msg" role="status"></p>
     </header>
 
-    <section class="stats" aria-label="Summary">
+    <section class="stats" data-nosnippet aria-label="Summary">
       <div class="stat"><div class="label">Major in 30 days</div><div id="recent" class="val">{{RECENT}}</div></div>
       <div class="stat"><div class="label">Longest streak</div><div id="record" class="val">{{RECORD}}</div><div id="since" class="note">{{SINCE}}</div></div>
       <div class="stat"><div class="label">Last checked</div><div id="sync" class="val">{{SYNC}}</div></div>
     </section>
 
-    <section class="chart" aria-labelledby="chartTitle">
+    <section class="chart" data-nosnippet aria-labelledby="chartTitle">
       <h2 id="chartTitle">Major cyberattacks per month</h2>
       <div id="bars" class="bars"></div>
       <p id="chartNote" class="note"></p>
