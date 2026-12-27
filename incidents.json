@@ -1,6 +1,18 @@
 {
   "incidents": [
     {
+      "date": "2026-12-26",
+      "target": "Blackboard",
+      "title": "Incidente de seguridad en Blackboard, el campus virtual de varias universidades",
+      "source": "brechas.es",
+      "url": "https://brechas.es/brecha/blackboard-2026-12-26/",
+      "data": [
+        "sin concretar"
+      ],
+      "id": "1d6478ff06bf",
+      "severity": "unconfirmed"
+    },
+    {
       "date": "2026-12-24",
       "target": "Som Energia",
       "title": "Som Energia avisa a socios y clientes de un acceso no autorizado a sus datos",
