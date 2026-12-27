@@ -1,16 +1,31 @@
 {
   "incidents": [
     {
+      "date": "2026-12-27",
+      "target": "ADT",
+      "title": "ADT avisa de un posible acceso a datos y palabras clave de sus clientes",
+      "source": "El Español",
+      "url": "https://www.elespanol.com/invertia/empresas/20261227/adt-sufre-incidente-seguridad-traves-proveedor-externo-compromete-datos-usuarios/1003744508055_0.html",
+      "data": [
+        "contacto",
+        "contraseñas"
+      ],
+      "summary": "El posible acceso fue en la plataforma de un antiguo proveedor. Podrían haberse visto nombres, direcciones, datos de contacto y la palabra clave de seguridad. ADT dice que el PIN de la alarma no está afectado. No ha confirmado que alguien se llevara los datos. La fecha es la del aviso.",
+      "id": "fc727105110c",
+      "severity": "unconfirmed"
+    },
+    {
       "date": "2026-12-26",
       "target": "Blackboard",
-      "title": "Incidente de seguridad en Blackboard, el campus virtual de varias universidades",
-      "source": "brechas.es",
-      "url": "https://brechas.es/brecha/blackboard-2026-12-26/",
+      "title": "Blackboard apaga su campus virtual por un incidente de seguridad y afecta a universidades españolas",
+      "source": "El Pespunte",
+      "url": "https://www.elpespunte.es/otros/que-ha-caido-blackboard-hoy-es-que-sabe-incidente-seguridad/20261226164320170971.html",
       "data": [
-        "sin concretar"
+        "servicio"
       ],
-      "id": "1d6478ff06bf",
-      "severity": "unconfirmed"
+      "id": "243b245d6b7c",
+      "severity": "unconfirmed",
+      "summary": "La empresa desconectó su plataforma en todo el mundo como precaución mientras investiga. Dejó sin campus virtual a universidades como la de Sevilla, la Pablo de Olavide y Nebrija. No ha dicho qué ocurrió ni si hay datos afectados."
     },
     {
       "date": "2026-12-24",
@@ -184,18 +199,6 @@
       "summary": "La empresa del autobús urbano atribuye a un ataque informático la caída de su web y los fallos de la app, que impiden recargar la tarjeta por internet. No ha informado de datos personales afectados. La fecha es la del anuncio.",
       "id": "fee306cde79f",
       "severity": "major"
-    },
-    {
-      "date": "2026-12-21",
-      "target": "Ayuntamiento de Vélez-Málaga",
-      "title": "Código malicioso en la web del Ayuntamiento de Vélez-Málaga",
-      "source": "brechas.es",
-      "url": "https://brechas.es/brecha/velezmalaga-2026-12-21/",
-      "data": [
-        "sin concretar"
-      ],
-      "id": "af0beb4672b6",
-      "severity": "unconfirmed"
     },
     {
       "date": "2026-12-19",
@@ -619,6 +622,19 @@
         "contacto"
       ],
       "summary": "Parte de los sistemas quedó inutilizada, pero el servicio de rescate se mantuvo. Pudieron verse afectados datos identificativos y de contacto."
+    },
+    {
+      "date": "2026-11-02",
+      "target": "Ayuntamiento de Vélez-Málaga",
+      "title": "Un ciberataque introduce código malicioso en la web del Ayuntamiento de Vélez-Málaga",
+      "source": "Noticias 24",
+      "url": "https://www.noticias24digital.com/sociedad/ayuntamiento-velez-malaga-restablece-pagina-web-ciberataque-detectado-pasado-mes-noviembre/20261221141749019927.html",
+      "data": [
+        "servicio"
+      ],
+      "id": "46cedad3b325",
+      "severity": "minor",
+      "summary": "La web tuvo código malicioso entre el 2 y el 16 de noviembre, y estuvo apagada hasta el 15 de diciembre. No se ha aclarado si se accedió a datos. Si la visitaste en esas fechas, sobre todo con un iPhone, actualiza el móvil y reinícialo."
     },
     {
       "id": "78f65f77a2d6",
