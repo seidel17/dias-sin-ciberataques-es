@@ -30,30 +30,35 @@
 </head>
 <body class="{{LEVEL}}">
   <div class="container">
-    <div class="topbar end">{{LANG}}</div>
+    <div class="topbar"><span class="brand"><img src="/favicon.png" width="32" height="32" alt="">Days without cyberattacks</span>{{LANG}}</div>
     <header>
-      <div id="badge" class="badge">{{BADGE}}</div>
-      <h1>Days without a confirmed major cyberattack in Spain</h1>
-      <div id="days" class="counter">{{DAYS}}</div>
-      <p id="last" class="last">{{LAST}}</p>
-      <div class="share">
+      <div class="board">
+        <div id="days" class="counter">{{DAYS}}</div>
+        <div class="board-text">
+          <div id="badge" class="badge">{{BADGE}}</div>
+          <h1>Days without a confirmed major cyberattack in Spain</h1>
+          <p id="last" class="last">{{LAST}}</p>
+          <div class="share">
         <button id="shareBtn" class="btn primary" type="button">Share</button>
         <button id="postBtn" class="btn" type="button" hidden>Image for a post</button>
         <button id="storyBtn" class="btn" type="button" hidden>Image for a story</button>
       </div>
-      <p id="shareMsg" class="share-msg" role="status"></p>
-      <section class="clock" data-nosnippet aria-labelledby="clockTitle">
+          <p id="shareMsg" class="share-msg" role="status"></p>
+        </div>
+        <section class="clock" data-nosnippet aria-labelledby="clockTitle">
         <h2 id="clockTitle">Time since the latest attack</h2>
         <div class="clock-row" role="timer"><div><span id="cDays">–</span><small>days</small></div><div><span id="cHours">–</span><small>hours</small></div><div><span id="cMins">–</span><small>min</small></div><div><span id="cSecs">–</span><small>sec</small></div></div>
         <p id="clockNote" class="note">It counts from 00:00 on the day of the attack, because the time is hardly ever known.</p>
       </section>
+      </div>
       <details class="why" data-nosnippet>
         <summary>How does this counter work?</summary>
-        <div>
-          <p><strong>It counts the days since the latest confirmed major cyberattack.</strong> The day of the attack is 0, the next one is 1, and so on every midnight.</p>
-          <p><strong>It counts from the day of the attack,</strong> not the day it becomes known. If that date is unknown, I use the day it was detected or announced.</p>
-          <p><strong>That is why it can drop suddenly.</strong> Many companies take days to report an attack. If one from 2 days ago is confirmed today, the counter changes to 2.</p>
-        </div>
+        <ol class="scale"><li><b>0</b><small>day of the attack</small></li><li><b>1</b><small>next day</small></li><li><b>2</b><small>two days later</small></li></ol>
+        <dl>
+          <dt>When does it go up?</dt><dd>Every night, at 00:00, it adds one day.</dd>
+          <dt>When does it go down?</dt><dd>When a major cyberattack more recent than the latest one is confirmed.</dd>
+          <dt>Why doesn't it always drop to 0?</dt><dd>Because many attacks become known days later. If one that happened 2 days ago is confirmed today, the counter is set to 2: the days that have really passed.</dd>
+        </dl>
       </details>
     </header>
 
@@ -63,18 +68,20 @@
       <div class="stat"><div class="label">Last checked</div><div id="sync" class="val">{{SYNC}}</div></div>
     </section>
 
-    <section class="chart" data-nosnippet aria-labelledby="chartTitle">
-      <h2 id="chartTitle">Major cyberattacks per month</h2>
-      <div id="bars" class="bars"></div>
-      <p id="chartNote" class="note"></p>
-    </section>
-
+    <div class="columns">
+    <aside class="side">
     <section class="guides" aria-labelledby="guidesTitle">
       <h2 id="guidesTitle">Was your data leaked? What to do</h2>
       {{GUIDES}}
       {{MONTH}}
     </section>
-
+    <section class="chart" data-nosnippet aria-labelledby="chartTitle">
+      <h2 id="chartTitle">Major cyberattacks per month</h2>
+      <div id="bars" class="bars"></div>
+      <p id="chartNote" class="note"></p>
+    </section>
+    </aside>
+    <main class="feed">
     <label class="search" for="q">Is your bank, hospital or shop here?
       <input id="q" type="search" placeholder="Search a company or public body" autocomplete="off" maxlength="60">
     </label>
@@ -86,6 +93,8 @@
     </div>
     <p id="listNote" class="warning" hidden><strong>None of this is confirmed</strong> and it doesn't count towards the counter. If it is confirmed, it moves to major or minor. If not, I remove it.</p>
     <div id="list" class="list">{{LIST}}</div>
+    </main>
+    </div>
 
     <section class="tip" id="avisar" aria-labelledby="tipTitle">
       <h2 id="tipTitle">Is an attack missing?</h2>

@@ -5,7 +5,7 @@ import { GUIDES, HELP } from "./guias.mjs";
 import { buildEnglish, guideSlugEn } from "./en.mjs";
 
 const SITE = "https://diassinciberataques.com";
-const COPY = ["app.js", "redirect.js", "style.css", "og.png", "favicon.png", "favicon.ico", "apple-touch-icon.png", "robots.txt", "status.json", "_headers"];
+const COPY = ["app.js", "redirect.js", "style.css", "archivo.woff2", "og.png", "favicon.png", "favicon.ico", "apple-touch-icon.png", "robots.txt", "status.json", "_headers"];
 
 // Consejos según lo que se vio en cada caso.
 const ADVICE = {
@@ -222,6 +222,10 @@ ${major.length ? `    <h2>Ciberataques mayores (${major.length})</h2>\n    ${car
 rmSync("dist", { recursive: true, force: true });
 for (const d of ["ataque", "guia", "mes"]) mkdirSync(`dist/${d}`, { recursive: true });
 for (const f of COPY) copyFileSync(f, `dist/${f}`);
+// Permite cargar la letra propia y que el navegador la guarde.
+const headers = readFileSync("_headers", "utf8");
+writeFileSync("dist/_headers", (headers.includes("font-src") ? headers : headers.replace("style-src 'self';", "style-src 'self'; font-src 'self';")).trimEnd()
+  + "\n\n/archivo.woff2\n  Cache-Control: public, max-age=31536000, immutable\n");
 writeFileSync("dist/favicon.svg", icon);
 writeFileSync("dist/redirect.js", `${readFileSync("redirect.js", "utf8")}
 // Días reales en el icono de la pestaña. Lo añade build.mjs.

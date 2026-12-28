@@ -203,26 +203,26 @@ function drawImage(height) {
   const c = document.createElement("canvas");
   c.width = 1080; c.height = height;
   const ctx = c.getContext("2d");
-  const accent = { alert: "#ff4d6a", recent: "#ffb020", calm: "#00ff88" }[state.level];
-  const font = (weight, size) => { ctx.font = `${weight} ${size}px ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace`; };
-  const mid = height / 2;
-  const bg = ctx.createRadialGradient(540, 0, 0, 540, 0, height);
-  bg.addColorStop(0, "#15202c"); bg.addColorStop(1, "#070b0f");
-  ctx.fillStyle = bg; ctx.fillRect(0, 0, 1080, height);
+  const panel = getComputedStyle(document.body).getPropertyValue("--accent").trim(), ink = "#0a1220";
+  const font = (weight, size) => { ctx.font = `${weight} ${size}px Archivo, system-ui, sans-serif`; };
+  const top = (height - 1000) / 2 - 12;
+  ctx.fillStyle = panel; ctx.fillRect(0, 0, 1080, height);
   ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
-
-  const text = (value, size, weight, color, y) => {
-    ctx.fillStyle = color; font(weight, size);
-    wrap(ctx, value, 920).forEach((line, i) => ctx.fillText(line, 540, y + i * size * 1.3));
+  // Número dentro de la ficha oscura, como en la portada.
+  ctx.fillStyle = ink; ctx.beginPath(); ctx.roundRect(190, top, 700, 480, 28); ctx.fill();
+  font(800, 460); ctx.fillStyle = panel; ctx.fillText(state.days, 540, top + 240 + 460 * 0.345);
+  ctx.globalAlpha = .35; ctx.fillRect(190, top + 238, 700, 5); ctx.globalAlpha = 1;
+  const text = (value, size, weight, y) => {
+    ctx.fillStyle = ink; font(weight, size);
+    const lines = wrap(ctx, value, 920);
+    lines.forEach((line, i) => ctx.fillText(line, 540, y + i * size * 1.1));
+    return y + lines.length * size * 1.1;
   };
-  text(t("España lleva", "Spain has gone"), 52, 500, "#e2e8f0", mid - 330);
-  font(800, 400); ctx.fillStyle = accent; ctx.shadowColor = accent; ctx.shadowBlur = 50;
-  ctx.fillText(state.days, 540, mid + 40);
-  ctx.shadowBlur = 0;
-  text(`${state.days === 1 ? t("día", "day") : t("días", "days")} ${t("sin un ciberataque mayor confirmado", "without a confirmed major cyberattack")}`, 52, 700, "#e2e8f0", mid + 140);
-  text(`${t("Último", "Latest")}: ${state.last.target}, ${longDate(state.last.date)}`, 34, 400, "#a9b6c9", mid + 300);
-  text("@linuxyciber30s", 38, 700, accent, mid + 410);
-  text(location.host, 26, 400, "#a9b6c9", mid + 465);
+  const one = state.days === 1;
+  let y = text(t(`${one ? "Día" : "Días"} sin un ciberataque mayor confirmado en España`, `${one ? "Day" : "Days"} without a confirmed major cyberattack in Spain`), 76, 800, top + 575);
+  y = text(`${t("Último", "Latest")}: ${state.last.target}, ${longDate(state.last.date)}`, 38, 500, y + 20);
+  text("diassinciberataques.com", 42, 800, y + 60);
+  text("@linuxyciber30s", 36, 500, y + 112);
   return new Promise(done => c.toBlob(done, "image/png"));
 }
 

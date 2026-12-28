@@ -31,30 +31,35 @@
 </head>
 <body>
   <div class="container">
-    <div class="topbar end"><!-- idioma --></div>
+    <div class="topbar"><span class="brand"><img src="/favicon.png" width="32" height="32" alt="">Días sin ciberataques</span><!-- idioma --></div>
     <header>
-      <div id="badge" class="badge">Cargando</div>
-      <h1>Días sin un ciberataque mayor confirmado en España</h1>
-      <div id="days" class="counter">–</div>
-      <p id="last" class="last">Cargando el registro…</p>
-      <div class="share">
+      <div class="board">
+        <div id="days" class="counter">–</div>
+        <div class="board-text">
+          <div id="badge" class="badge">Cargando</div>
+          <h1>Días sin un ciberataque mayor confirmado en España</h1>
+          <p id="last" class="last">Cargando el registro…</p>
+          <div class="share">
         <button id="shareBtn" class="btn primary" type="button">Compartir</button>
         <button id="postBtn" class="btn" type="button" hidden>Imagen para post</button>
         <button id="storyBtn" class="btn" type="button" hidden>Imagen para story</button>
       </div>
-      <p id="shareMsg" class="share-msg" role="status"></p>
-      <section class="clock" data-nosnippet aria-labelledby="clockTitle">
+          <p id="shareMsg" class="share-msg" role="status"></p>
+        </div>
+        <section class="clock" data-nosnippet aria-labelledby="clockTitle">
         <h2 id="clockTitle">Tiempo desde el último ataque</h2>
         <div class="clock-row" role="timer"><div><span id="cDays">–</span><small>días</small></div><div><span id="cHours">–</span><small>horas</small></div><div><span id="cMins">–</span><small>min</small></div><div><span id="cSecs">–</span><small>seg</small></div></div>
         <p id="clockNote" class="note">Cuenta desde las 00:00 del día del ataque, porque casi nunca se conoce la hora.</p>
       </section>
+      </div>
       <details class="why" data-nosnippet>
         <summary>¿Cómo funciona este contador?</summary>
-        <div>
-          <p><strong>Cuenta los días que han pasado desde el último ciberataque mayor confirmado.</strong> El día del ataque es el 0, el siguiente es el 1, y así cada medianoche.</p>
-          <p><strong>Cuenta desde el día del ataque,</strong> no desde el día en que se conoce. Si no se sabe cuándo fue, uso el día en que se detectó o se anunció.</p>
-          <p><strong>Por eso puede bajar de golpe.</strong> Muchas empresas tardan días en avisar. Si hoy se confirma un ataque de hace 2 días, el contador pasa a marcar 2.</p>
-        </div>
+        <ol class="scale"><li><b>0</b><small>día del ataque</small></li><li><b>1</b><small>día siguiente</small></li><li><b>2</b><small>dos días después</small></li></ol>
+        <dl>
+          <dt>¿Cuándo sube?</dt><dd>Cada noche, a las 00:00, suma un día.</dd>
+          <dt>¿Cuándo baja?</dt><dd>Cuando se confirma un ciberataque importante más reciente que el último.</dd>
+          <dt>¿Por qué no baja siempre a 0?</dt><dd>Porque muchos ataques se conocen días después. Si hoy se confirma uno que ocurrió hace 2 días, el contador se pone en 2: son los días que han pasado de verdad.</dd>
+        </dl>
       </details>
     </header>
 
@@ -64,17 +69,19 @@
       <div class="stat"><div class="label">Última comprobación</div><div id="sync" class="val">–</div></div>
     </section>
 
+    <div class="columns">
+    <aside class="side">
+    <section class="guides" aria-labelledby="guidesTitle">
+      <h2 id="guidesTitle">¿Han filtrado tus datos? Qué hacer</h2>
+      <!-- guias -->
+    </section>
     <section class="chart" data-nosnippet aria-labelledby="chartTitle">
       <h2 id="chartTitle">Ciberataques mayores por mes</h2>
       <div id="bars" class="bars"></div>
       <p id="chartNote" class="note"></p>
     </section>
-
-    <section class="guides" aria-labelledby="guidesTitle">
-      <h2 id="guidesTitle">¿Han filtrado tus datos? Qué hacer</h2>
-      <!-- guias -->
-    </section>
-
+    </aside>
+    <main class="feed">
     <label class="search" for="q">¿Está tu banco, tu hospital o tu tienda?
       <input id="q" type="search" placeholder="Busca una empresa u organismo" autocomplete="off" maxlength="60">
     </label>
@@ -86,6 +93,8 @@
     </div>
     <p id="listNote" class="warning" hidden><strong>Nada de esto está confirmado</strong> y no cuenta para el contador. Si se confirma, pasa a mayor o menor. Si no, lo retiro.</p>
     <div id="list" class="list"></div>
+    </main>
+    </div>
 
     <section class="tip" id="avisar" aria-labelledby="tipTitle">
       <h2 id="tipTitle">¿Falta un ataque?</h2>
