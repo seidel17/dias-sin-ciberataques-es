@@ -48,13 +48,12 @@
         <div class="clock-row" role="timer"><div><span id="cDays">–</span><small>días</small></div><div><span id="cHours">–</span><small>horas</small></div><div><span id="cMins">–</span><small>min</small></div><div><span id="cSecs">–</span><small>seg</small></div></div>
         <p id="clockNote" class="note">Cuenta desde las 00:00 del día del ataque, porque casi nunca se conoce la hora.</p>
       </section>
-      <details id="why" class="why" data-nosnippet>
-        <summary id="whyTitle">¿Cómo funciona este contador?</summary>
+      <details class="why" data-nosnippet>
+        <summary>¿Cómo funciona este contador?</summary>
         <div>
-          <p id="whyNow" hidden></p>
-          <p><strong>Cuenta desde el día del ataque, no desde el día en que se conoce.</strong> Muchas empresas tardan días en avisar. Cuando se confirma un ataque reciente que no estaba en el registro, el contador baja de golpe hasta los días que han pasado desde ese ataque.</p>
-          <p><strong>Ejemplo:</strong> marca 6 días y hoy se confirma un ataque de hace 2. Pasa a marcar 2, no 0. Solo baja a 0 si el ataque es de hoy.</p>
-          <p>Si se confirma un ataque más antiguo que el último, el contador no cambia.</p>
+          <p><strong>Cuenta los días que han pasado desde el último ciberataque mayor confirmado.</strong> El día del ataque es el 0, el siguiente es el 1, y así cada medianoche.</p>
+          <p><strong>Cuenta desde el día del ataque,</strong> no desde el día en que se conoce. Si no se sabe cuándo fue, uso el día en que se detectó o se anunció.</p>
+          <p><strong>Por eso puede bajar de golpe.</strong> Muchas empresas tardan días en avisar. Si hoy se confirma un ataque de hace 2 días, el contador pasa a marcar 2.</p>
         </div>
       </details>
     </header>

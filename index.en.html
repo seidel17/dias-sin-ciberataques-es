@@ -47,13 +47,12 @@
         <div class="clock-row" role="timer"><div><span id="cDays">–</span><small>days</small></div><div><span id="cHours">–</span><small>hours</small></div><div><span id="cMins">–</span><small>min</small></div><div><span id="cSecs">–</span><small>sec</small></div></div>
         <p id="clockNote" class="note">It counts from 00:00 on the day of the attack, because the time is hardly ever known.</p>
       </section>
-      <details id="why" class="why" data-nosnippet>
-        <summary id="whyTitle">How does this counter work?</summary>
+      <details class="why" data-nosnippet>
+        <summary>How does this counter work?</summary>
         <div>
-          <p id="whyNow" hidden></p>
-          <p><strong>It counts from the day of the attack, not the day it becomes known.</strong> Many companies take days to report it. When a recent attack that was not on record is confirmed, the counter drops at once to the days passed since that attack.</p>
-          <p><strong>Example:</strong> it shows 6 days and today an attack from 2 days ago is confirmed. It changes to 2, not 0. It only drops to 0 if the attack is from today.</p>
-          <p>If an attack older than the latest one is confirmed, the counter does not change.</p>
+          <p><strong>It counts the days since the latest confirmed major cyberattack.</strong> The day of the attack is 0, the next one is 1, and so on every midnight.</p>
+          <p><strong>It counts from the day of the attack,</strong> not the day it becomes known. If that date is unknown, I use the day it was detected or announced.</p>
+          <p><strong>That is why it can drop suddenly.</strong> Many companies take days to report an attack. If one from 2 days ago is confirmed today, the counter changes to 2.</p>
         </div>
       </details>
     </header>

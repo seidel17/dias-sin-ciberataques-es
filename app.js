@@ -45,25 +45,6 @@ function renderClock() {
   $("cHours").textContent = h; $("cMins").textContent = m; $("cSecs").textContent = s;
 }
 
-// Si el último ataque se registró hace poco, explica de cuántos días a cuántos bajó el contador.
-const WHY_DAYS = 7;
-function renderWhy() {
-  const { last } = state;
-  const added = last.added || last.date;
-  const before = incidents.filter(i => i.severity === "major" && i.date < last.date && (i.added || i.date) < added).sort((a, b) => b.date.localeCompare(a.date))[0];
-  const from = before ? dayNumber(added) - dayNumber(before.date) : 0;
-  const to = dayNumber(added) - dayNumber(last.date);
-  const show = Boolean(last.added) && from > to && dayNumber(today()) - dayNumber(added) < WHY_DAYS;
-  $("whyNow").hidden = !show;
-  $("whyTitle").textContent = show ? t(`¿Por qué ha bajado de ${from} a ${to}?`, `Why did it drop from ${from} to ${to}?`) : t("¿Cómo funciona este contador?", "How does this counter work?");
-  if (!show) return;
-  $("whyNow").textContent = to
-    ? t(`El ${longDate(added)} el contador pasó de ${from} a ${plural(to)}. No es un error: ese día añadí el ciberataque a ${last.target}, que es del ${longDate(last.date)}.`,
-        `On ${longDate(added)} the counter went from ${from} to ${plural(to)}. It is not a mistake: that day I added the cyberattack on ${last.target}, which dates from ${longDate(last.date)}.`)
-    : t(`El ${longDate(added)} el contador pasó de ${from} a 0 días por el ciberataque a ${last.target}, de ese mismo día.`,
-        `On ${longDate(added)} the counter went from ${from} to 0 days because of the cyberattack on ${last.target} that same day.`);
-}
-
 function render() {
   state = compute();
   if (!state) { $("last").textContent = t("Todavía no hay incidentes en el registro.", "There are no incidents on record yet."); return; }
@@ -75,7 +56,6 @@ function render() {
   $("record").textContent = plural(state.record);
   $("since").textContent = `${t("desde el", "since")} ${longDate(state.first.date)}`;
   renderTab();
-  renderWhy();
 }
 
 // Icono y título de la pestaña con los días reales.
