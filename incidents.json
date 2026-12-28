@@ -17,15 +17,16 @@
     {
       "date": "2026-12-26",
       "target": "Blackboard",
-      "title": "Blackboard apaga su campus virtual por un incidente de seguridad y afecta a universidades españolas",
-      "source": "El Pespunte",
-      "url": "https://www.elpespunte.es/otros/que-ha-caido-blackboard-hoy-es-que-sabe-incidente-seguridad/20261226164320170971.html",
+      "title": "Un ciberataque a Blackboard deja sin campus virtual a varias universidades españolas",
+      "source": "Escudo Digital",
+      "url": "https://www.escudodigital.com/ciberseguridad/un-ciberataque-deja-sin-campus-virtual-a-los-estudiantes-de-numerosas-universidades-espanolas.html",
       "data": [
         "servicio"
       ],
-      "id": "243b245d6b7c",
-      "severity": "unconfirmed",
-      "summary": "La empresa desconectó su plataforma en todo el mundo como precaución mientras investiga. Dejó sin campus virtual a universidades como la de Sevilla, la Pablo de Olavide y Nebrija. No ha dicho qué ocurrió ni si hay datos afectados."
+      "id": "60a489eaa343",
+      "severity": "major",
+      "summary": "Blackboard confirmó un acceso no autorizado y apagó su plataforma en todo el mundo. Afecta a las universidades de Sevilla, Alcalá, Pablo de Olavide, Nebrija y Camilo José Cela, entre otras. No ha dicho a cuáles les podrían haber visto datos.",
+      "added": "2026-12-28"
     },
     {
       "date": "2026-12-24",

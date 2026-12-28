@@ -22,6 +22,17 @@ h1 { font-size: 1.25rem; color: var(--muted); font-weight: 500; text-wrap: balan
   text-shadow: 0 0 36px var(--glow); margin: .6rem 0;
 }
 .last { color: var(--text); line-height: 1.5; margin-bottom: 1.25rem; text-wrap: balance; }
+.clock { margin: 1.75rem auto 0; max-width: 460px; }
+.clock h2 { font-size: .85rem; font-weight: 500; color: var(--muted); margin-bottom: .6rem; }
+.clock-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+.clock-row div { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: .7rem .25rem; }
+.clock-row span { display: block; font-size: 1.7rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.clock-row small { color: var(--muted); font-size: .75rem; }
+.clock .note { margin-top: .6rem; text-wrap: balance; }
+.why { margin: 1rem auto 0; max-width: 620px; text-align: left; border: 1px solid var(--border); border-radius: 8px; background: var(--card); }
+.why summary { min-height: 44px; padding: .7rem 1rem; font-size: .9rem; color: var(--accent); cursor: pointer; }
+.why div { padding: 0 1rem 1rem; }
+.why p { font-size: .88rem; line-height: 1.6; margin-top: .6rem; }
 .share { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
 .btn, .tab {
   background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 8px;

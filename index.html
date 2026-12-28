@@ -43,6 +43,20 @@
         <button id="storyBtn" class="btn" type="button" hidden>Imagen para story</button>
       </div>
       <p id="shareMsg" class="share-msg" role="status"></p>
+      <section class="clock" data-nosnippet aria-labelledby="clockTitle">
+        <h2 id="clockTitle">Tiempo desde el último ataque</h2>
+        <div class="clock-row" role="timer"><div><span id="cDays">–</span><small>días</small></div><div><span id="cHours">–</span><small>horas</small></div><div><span id="cMins">–</span><small>min</small></div><div><span id="cSecs">–</span><small>seg</small></div></div>
+        <p id="clockNote" class="note">Cuenta desde las 00:00 del día del ataque, porque casi nunca se conoce la hora.</p>
+      </section>
+      <details id="why" class="why" data-nosnippet>
+        <summary id="whyTitle">¿Cómo funciona este contador?</summary>
+        <div>
+          <p id="whyNow" hidden></p>
+          <p><strong>Cuenta desde el día del ataque, no desde el día en que se conoce.</strong> Muchas empresas tardan días en avisar. Cuando se confirma un ataque reciente que no estaba en el registro, el contador baja de golpe hasta los días que han pasado desde ese ataque.</p>
+          <p><strong>Ejemplo:</strong> marca 6 días y hoy se confirma un ataque de hace 2. Pasa a marcar 2, no 0. Solo baja a 0 si el ataque es de hoy.</p>
+          <p>Si se confirma un ataque más antiguo que el último, el contador no cambia.</p>
+        </div>
+      </details>
     </header>
 
     <section class="stats" data-nosnippet aria-label="Resumen">
@@ -84,7 +98,7 @@
     <section class="rules">
       <h2>Cómo cuento</h2>
       <ul>
-        <li><strong>Vuelve a 0:</strong> un ciberataque confirmado que afecta a un servicio público, un operador crítico, un hospital o una gran empresa en España.</li>
+        <li><strong>Reinicia el contador:</strong> un ciberataque confirmado que afecta a un servicio público, un operador crítico, un hospital o una gran empresa en España.</li>
         <li><strong>No reinicia:</strong> casos sin confirmar, avisos de vulnerabilidades e incidentes de menor alcance.</li>
         <li><strong>Sin confirmar:</strong> casos de los que habla un medio o la propia entidad, pero sin confirmar que hubo un ciberataque. Van aparte y no entran en ninguna cifra.</li>
         <li><strong>La fecha</strong> es la del ataque o, si no se conoce, la de su detección o anuncio.</li>

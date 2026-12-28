@@ -15,6 +15,7 @@ import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
+from zoneinfo import ZoneInfo
 
 DATA_FILE = Path("incidents.json")
 STATUS_FILE = Path("status.json")
@@ -355,6 +356,8 @@ def approve():
         sys.exit(str(e))
     item["id"] = hashlib.sha1(item["url"].encode()).hexdigest()[:12]
     item["severity"] = severity
+    # Día en que se publica: la portada lo usa para explicar por qué baja el contador.
+    item["added"] = datetime.now(ZoneInfo("Europe/Madrid")).date().isoformat()
     # Al confirmarse, sustituye al caso «sin confirmar» de la misma entidad.
     rest = [i for i in load_incidents() if i["id"] != item["id"]
             and not (i.get("severity") == "unconfirmed" and i["target"].casefold() == item["target"].casefold())]

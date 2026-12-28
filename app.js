@@ -35,6 +35,35 @@ function compute() {
   };
 }
 
+// Reloj con segundos. Cuenta desde las 00:00 (hora peninsular) del día del último ataque, para que cuadre con los días.
+const clockFormat = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Madrid", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" });
+function renderClock() {
+  if (!state) return;
+  if (dayNumber(today()) - dayNumber(state.last.date) !== state.days) render();
+  const [h, m, s] = clockFormat.format(new Date()).split(":");
+  $("cDays").textContent = state.days;
+  $("cHours").textContent = h; $("cMins").textContent = m; $("cSecs").textContent = s;
+}
+
+// Si el último ataque se registró hace poco, explica de cuántos días a cuántos bajó el contador.
+const WHY_DAYS = 7;
+function renderWhy() {
+  const { last } = state;
+  const added = last.added || last.date;
+  const before = incidents.filter(i => i.severity === "major" && i.date < last.date && (i.added || i.date) < added).sort((a, b) => b.date.localeCompare(a.date))[0];
+  const from = before ? dayNumber(added) - dayNumber(before.date) : 0;
+  const to = dayNumber(added) - dayNumber(last.date);
+  const show = Boolean(last.added) && from > to && dayNumber(today()) - dayNumber(added) < WHY_DAYS;
+  $("whyNow").hidden = !show;
+  $("whyTitle").textContent = show ? t(`¿Por qué ha bajado de ${from} a ${to}?`, `Why did it drop from ${from} to ${to}?`) : t("¿Cómo funciona este contador?", "How does this counter work?");
+  if (!show) return;
+  $("whyNow").textContent = to
+    ? t(`El ${longDate(added)} el contador pasó de ${from} a ${plural(to)}. No es un error: ese día añadí el ciberataque a ${last.target}, que es del ${longDate(last.date)}.`,
+        `On ${longDate(added)} the counter went from ${from} to ${plural(to)}. It is not a mistake: that day I added the cyberattack on ${last.target}, which dates from ${longDate(last.date)}.`)
+    : t(`El ${longDate(added)} el contador pasó de ${from} a 0 días por el ciberataque a ${last.target}, de ese mismo día.`,
+        `On ${longDate(added)} the counter went from ${from} to 0 days because of the cyberattack on ${last.target} that same day.`);
+}
+
 function render() {
   state = compute();
   if (!state) { $("last").textContent = t("Todavía no hay incidentes en el registro.", "There are no incidents on record yet."); return; }
@@ -46,6 +75,7 @@ function render() {
   $("record").textContent = plural(state.record);
   $("since").textContent = `${t("desde el", "since")} ${longDate(state.first.date)}`;
   renderTab();
+  renderWhy();
 }
 
 // Icono y título de la pestaña con los días reales.
@@ -256,7 +286,8 @@ const getJson = async path => { const r = await fetch(path, { cache: "no-cache" 
 (async () => {
   try {
     ({ incidents, advice = {} } = await getJson(t("/incidents.json", "/en/incidents.json")));
-    render(); renderChart(); renderList();
+    render(); renderClock(); renderChart(); renderList();
+    setInterval(renderClock, 1000);
   } catch { $("badge").textContent = t("Sin conexión", "No connection"); $("last").textContent = t("No se ha podido cargar el registro. Recarga la página.", "The record could not be loaded. Reload the page."); return; }
   let status = null;
   try { status = await getJson("/status.json"); renderStatus(status); } catch { $("sync").textContent = t("No disponible", "Not available"); }
