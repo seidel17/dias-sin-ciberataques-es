@@ -1,6 +1,48 @@
 {
   "incidents": [
     {
+      "date": "2026-12-30",
+      "target": "Banco BiG",
+      "title": "Banco BiG avisa de un incidente en un proveedor que podría afectar a datos de clientes",
+      "source": "brechas.es",
+      "url": "https://brechas.es/brecha/bancobig-2026-12-30/",
+      "data": [
+        "sin concretar"
+      ],
+      "summary": "La sucursal española del banco avisó por correo de un incidente en un proveedor tecnológico. No ha dicho qué datos podrían estar afectados ni de cuántos clientes. La fecha es la del aviso.",
+      "id": "dcd9d3bc1ee5",
+      "severity": "unconfirmed",
+      "added": "2026-12-30"
+    },
+    {
+      "date": "2026-12-28",
+      "target": "Crédito y Caución",
+      "title": "Crédito y Caución sufre un incidente de ciberseguridad en España y Portugal",
+      "source": "Forbes España",
+      "url": "https://forbes.es/ultima-hora/1098247/credito-y-caucion-sufre-un-incidente-de-ciberseguridad-que-afecta-a-sus-sistemas-en-espana-y-portugal/",
+      "data": [
+        "servicio"
+      ],
+      "summary": "La aseguradora dice que algunas aplicaciones no funcionan con normalidad. No ha aclarado si fue un ataque y no ha visto indicios de acceso a datos de clientes. La fecha es la de la detección.",
+      "id": "7d79b58dbc59",
+      "severity": "unconfirmed",
+      "added": "2026-12-30"
+    },
+    {
+      "date": "2026-12-28",
+      "target": "Fnac",
+      "title": "Fnac España avisa a sus clientes de un posible acceso a sus datos personales",
+      "source": "elhacker.NET",
+      "url": "https://blog.elhacker.net/2026/12/fnac-alerta-sus-usuarios-en-espana.html",
+      "data": [
+        "contacto"
+      ],
+      "summary": "Fnac detectó un problema en un sistema interno de su web. Alguien pudo ver nombres, correos, fechas de nacimiento y números de socio. Dice que las contraseñas y los datos de pago no están afectados. La fecha es la del aviso.",
+      "id": "a840381c1caa",
+      "severity": "unconfirmed",
+      "added": "2026-12-30"
+    },
+    {
       "date": "2026-12-27",
       "target": "ADT",
       "title": "ADT avisa de un posible acceso a datos y palabras clave de sus clientes",
@@ -15,6 +57,22 @@
       "severity": "unconfirmed"
     },
     {
+      "date": "2026-12-27",
+      "target": "Kiosko y Más",
+      "title": "Kiosko y Más avisa de un acceso no autorizado a datos de suscriptores",
+      "source": "brechas.es",
+      "url": "https://brechas.es/brecha/kioskoymas-2026-12-29/",
+      "data": [
+        "contacto",
+        "compras",
+        "identidad"
+      ],
+      "summary": "La plataforma de prensa digital avisó por correo de un acceso a datos de suscriptores y facturas. No ha dicho a cuántas personas afecta. La fecha es la del día en que la empresa lo supo.",
+      "id": "6e7506b86fbb",
+      "severity": "minor",
+      "added": "2026-12-30"
+    },
+    {
       "date": "2026-12-26",
       "target": "Blackboard",
       "title": "Un ciberataque a Blackboard deja sin campus virtual a varias universidades españolas",
@@ -27,6 +85,51 @@
       "severity": "major",
       "summary": "Blackboard confirmó un acceso no autorizado y apagó su plataforma en todo el mundo. Afecta a las universidades de Sevilla, Alcalá, Pablo de Olavide, Nebrija y Camilo José Cela, entre otras. No ha dicho a cuáles les podrían haber visto datos.",
       "added": "2026-12-28"
+    },
+    {
+      "date": "2026-12-26",
+      "target": "Agencia Tributaria",
+      "title": "La Agencia Tributaria detecta nuevos accesos no autorizados a datos de contribuyentes",
+      "source": "Infobae",
+      "url": "https://www.infobae.com/espana/2026/12/29/la-agencia-tributaria-detecta-nuevos-accesos-no-autorizados-a-datos-personales-de-contribuyentes-en-su-sede-electronica/",
+      "data": [
+        "contacto",
+        "identidad"
+      ],
+      "summary": "Entraron en formularios de la sede electrónica con certificados válidos y vieron nombres, domicilios fiscales y fechas de nacimiento. No se sabe a cuántas personas afecta. La fecha es la de la detección.",
+      "id": "3e76e574fe51",
+      "severity": "major",
+      "added": "2026-12-30"
+    },
+    {
+      "date": "2026-12-26",
+      "target": "Colegio de Abogados de Valencia",
+      "title": "El Colegio de Abogados de Valencia denuncia un ciberataque a sus servidores",
+      "source": "El Debate",
+      "url": "https://www.eldebate.com/espana/comunidad-valenciana/20261230/ciberataque-colegio-abogados-valencia-lograr-informacion-colegiados-datos-antecedentes-penales_496515.html",
+      "data": [
+        "contacto",
+        "identidad",
+        "bancarios"
+      ],
+      "summary": "Entraron en sus servidores y pudieron ver DNI, cuentas bancarias y certificados de antecedentes penales de colegiados. El colegio sospecha que se copiaron datos, pero no lo ha confirmado.",
+      "id": "e3a582fc4b8f",
+      "severity": "minor",
+      "added": "2026-12-30"
+    },
+    {
+      "date": "2026-12-26",
+      "target": "Colegio de la Abogacía de Madrid",
+      "title": "Ciberataque al servicio de impresión del Colegio de la Abogacía de Madrid",
+      "source": "Público",
+      "url": "https://www.publico.es/sociedad/colegio-abogados-madrid-alerta-ciberataque-puede-afectar-datos-personales.html",
+      "data": [
+        "contacto"
+      ],
+      "summary": "El ataque afectó al servidor de impresión y pudo exponer nombres, usuarios y correos. El colegio dice que no hay indicios de acceso a los documentos ni a datos bancarios. La fecha es la de la detección.",
+      "id": "02dee6738094",
+      "severity": "minor",
+      "added": "2026-12-30"
     },
     {
       "date": "2026-12-24",
@@ -146,7 +249,7 @@
       "data": [
         "servicio"
       ],
-      "summary": "La DGT confirmó un ciberataque y avisó de limitaciones temporales en sus servicios digitales. No ha aclarado si los atacantes accedieron a datos personales."
+      "summary": "La DGT confirmó un ciberataque que limitó miDGT, la sede electrónica y las matriculaciones. El 29 de diciembre la Guardia Civil detuvo en Barcelona al presunto autor. Aún no se sabe qué datos se llevaron."
     },
     {
       "id": "199138097641",
@@ -362,6 +465,22 @@
       "summary": "El ataque afectó a la disponibilidad de esta plataforma de pagos para varios clientes. La empresa dice que no hay evidencia de extracción de información sensible y que recuperó los servicios."
     },
     {
+      "date": "2026-12-15",
+      "target": "Metricool",
+      "title": "Metricool avisa de la copia de datos de clientes y de pagos",
+      "source": "brechas.es",
+      "url": "https://brechas.es/brecha/metricool-2026-12-30/",
+      "data": [
+        "contacto",
+        "compras",
+        "identidad"
+      ],
+      "summary": "Entraron en su web de cursos el 15 de diciembre y el 19 descargaron datos de pagos, como nombres, correos y recibos. La empresa dice que los números completos de tarjeta no están afectados. Avisó el 30 de diciembre.",
+      "id": "46b7297bf464",
+      "severity": "minor",
+      "added": "2026-12-30"
+    },
+    {
       "id": "2bc821368c46",
       "date": "2026-12-14",
       "target": "Aena",
@@ -400,6 +519,20 @@
         "contacto"
       ],
       "summary": "El incidente ocurrió en un proveedor de SEUR Pro y pudo afectar a información de clientes y envíos."
+    },
+    {
+      "date": "2026-12-11",
+      "target": "Organización Nacional de Trasplantes",
+      "title": "Un ciberataque ralentiza los sistemas de la Organización Nacional de Trasplantes",
+      "source": "Euronews",
+      "url": "https://es.euronews.com/2026/12/11/organizacion-nacional-trasplantes-sufre-ciberataque-ralentiza-funcionamiento",
+      "data": [
+        "servicio"
+      ],
+      "summary": "La ONT cortó el acceso remoto que usan los hospitales y pasó a coordinar los datos por teléfono. Los trasplantes siguieron adelante, más lentos. Según el organismo, no se comprometió información sensible.",
+      "id": "2651d4391e5e",
+      "severity": "major",
+      "added": "2026-12-30"
     },
     {
       "date": "2026-12-09",
@@ -456,6 +589,21 @@
         "contacto"
       ],
       "summary": "La plataforma avisó de un acceso no autorizado a información de contacto de usuarios."
+    },
+    {
+      "date": "2026-12-07",
+      "target": "Iberostar",
+      "title": "Iberostar avisa de un acceso no autorizado a datos de clientes y reservas",
+      "source": "Bit Life Media",
+      "url": "https://bitlifemedia.com/2026/12/iberostar-sufre-un-ciberataque-que-compromete-datos-personales-y-detalles-de-las-reservas-de-sus-clientes/",
+      "data": [
+        "contacto",
+        "compras"
+      ],
+      "summary": "Entre el 7 y el 8 de diciembre accedieron a datos identificativos, de contacto y de reservas de clientes de la cadena hotelera. No ha dicho a cuántas personas afecta.",
+      "id": "ea4a5be19c9f",
+      "severity": "major",
+      "added": "2026-12-30"
     },
     {
       "id": "427eaecc7db5",
