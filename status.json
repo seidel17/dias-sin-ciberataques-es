@@ -1,8 +1,6 @@
 {
-  "last_checked": "2026-12-30T02:00:54Z",
-  "feeds_ok": 7,
+  "last_checked": "2026-12-30T03:16:16Z",
+  "feeds_ok": 8,
   "feeds_total": 8,
-  "feeds_failed": [
-    "Capital"
-  ]
+  "feeds_failed": []
 }
