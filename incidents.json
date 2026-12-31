@@ -15,6 +15,36 @@
       "added": "2026-12-30"
     },
     {
+      "date": "2026-12-30",
+      "target": "RFEF",
+      "title": "Un ciberataque afecta al sistema de licencias de la Federación Española de Fútbol",
+      "source": "El Español",
+      "url": "https://www.elespanol.com/deportes/20261230/rfef-sufre-ciberataque-afectado-fenix-sistema-gestion-licencias/1003744512086_0.html",
+      "data": [
+        "servicio"
+      ],
+      "summary": "La RFEF confirmó un ciberataque a Fénix, el sistema con el que gestiona las licencias, que puede fallar unos días. No ha dicho si hay datos personales afectados. La fecha es la del comunicado.",
+      "id": "3c456d73cc2c",
+      "severity": "major",
+      "added": "2026-12-31"
+    },
+    {
+      "date": "2026-12-30",
+      "target": "Ayuntamiento de Valladolid",
+      "title": "El Ayuntamiento de Valladolid cierra su sede electrónica por un incidente de seguridad",
+      "source": "brechas.es",
+      "url": "https://brechas.es/brecha/valladolid-2026-12-30/",
+      "data": [
+        "contacto",
+        "identidad",
+        "servicio"
+      ],
+      "summary": "Cerró la sede electrónica como medida preventiva. Dice que afecta a datos de contacto de algunos empleados municipales y que no hay pruebas de que afecte a los ciudadanos. No ha aclarado si fue un ataque. La fecha es la del aviso.",
+      "id": "9d184a344df2",
+      "severity": "unconfirmed",
+      "added": "2026-12-31"
+    },
+    {
       "date": "2026-12-28",
       "target": "Crédito y Caución",
       "title": "Crédito y Caución sufre un incidente de ciberseguridad en España y Portugal",
@@ -71,6 +101,22 @@
       "id": "6e7506b86fbb",
       "severity": "minor",
       "added": "2026-12-30"
+    },
+    {
+      "date": "2026-12-27",
+      "target": "Villarreal CF",
+      "title": "El Villarreal avisa a sus abonados de la descarga de datos personales y bancarios",
+      "source": "brechas.es",
+      "url": "https://brechas.es/brecha/villarreal-2026-12-31/",
+      "data": [
+        "contacto",
+        "contraseñas",
+        "bancarios"
+      ],
+      "summary": "El 27 y el 28 de diciembre entraron en la plataforma de devolución de abonos y descargaron datos, entre ellos el IBAN y el PIN de abonado. El club la cerró y cambió los PIN. No ha dicho a cuántas personas afecta.",
+      "id": "2642cfed9845",
+      "severity": "minor",
+      "added": "2026-12-31"
     },
     {
       "date": "2026-12-26",
@@ -144,6 +190,21 @@
       "summary": "Accedieron a nombres, correos, NIF, número de socio, código postal y tipo de contrato. La cooperativa dice que la brecha está resuelta y no ha dado el número de afectados. La fecha es la del anuncio.",
       "id": "19ffd46c5d6a",
       "severity": "minor"
+    },
+    {
+      "date": "2026-12-24",
+      "target": "Amadeus",
+      "title": "Amadeus avisa a hoteles de actividad sospechosa en su plataforma de reservas",
+      "source": "brechas.es",
+      "url": "https://brechas.es/brecha/amadeus-2026-12-29/",
+      "data": [
+        "contacto",
+        "compras"
+      ],
+      "summary": "Avisó por correo a los hoteles que usan iHotelier de dos intentos de extraer datos de reservas, el 24 y el 27 de diciembre. No ha dicho si llegaron a llevarse datos ni si hay hoteles de España afectados.",
+      "id": "149c1ef71ca4",
+      "severity": "unconfirmed",
+      "added": "2026-12-31"
     },
     {
       "date": "2026-12-23",
@@ -249,7 +310,7 @@
       "data": [
         "servicio"
       ],
-      "summary": "La DGT confirmó un ciberataque que limitó miDGT, la sede electrónica y las matriculaciones. El 29 de diciembre la Guardia Civil detuvo en Barcelona al presunto autor. Aún no se sabe qué datos se llevaron."
+      "summary": "La DGT confirmó un ciberataque que limitó miDGT, la sede electrónica y las matriculaciones. El presunto autor, detenido en Barcelona, está en prisión provisional. Aún no se ha confirmado qué datos se llevó."
     },
     {
       "id": "199138097641",
@@ -303,6 +364,35 @@
       "summary": "La empresa del autobús urbano atribuye a un ataque informático la caída de su web y los fallos de la app, que impiden recargar la tarjeta por internet. No ha informado de datos personales afectados. La fecha es la del anuncio.",
       "id": "fee306cde79f",
       "severity": "major"
+    },
+    {
+      "date": "2026-12-21",
+      "target": "Barceló Hotel Group",
+      "title": "Barceló avisa de una brecha en un proveedor de reservas con datos de clientes",
+      "source": "brechas.es",
+      "url": "https://brechas.es/brecha/barcelo-2026-12-26/",
+      "data": [
+        "contacto"
+      ],
+      "summary": "Entraron en los sistemas de un proveedor que gestiona reservas de la cadena hotelera. Pudieron ver nombres y datos de contacto. Según Barceló, no hay documentos de identidad ni datos bancarios.",
+      "id": "193c8fa07958",
+      "severity": "major",
+      "added": "2026-12-31"
+    },
+    {
+      "date": "2026-12-20",
+      "target": "Edelvives",
+      "title": "Edelvives avisa de un acceso a cuentas de su plataforma de libros digitales",
+      "source": "brechas.es",
+      "url": "https://brechas.es/brecha/edelvives-2026-12-30/",
+      "data": [
+        "contacto",
+        "contraseñas"
+      ],
+      "summary": "Entraron en una copia de pruebas de Edelvives Digital+ con cuentas reales: nombres, correos, colegio y contraseñas, que podrían estar protegidas. También hay cuentas de menores. No se sabe cuántas son.",
+      "id": "cd337da4b659",
+      "severity": "minor",
+      "added": "2026-12-31"
     },
     {
       "date": "2026-12-19",
@@ -438,6 +528,20 @@
       "summary": "Grifols contuvo el incidente y siguió operando con normalidad. Su primera valoración habla de una exposición limitada, sin datos sensibles."
     },
     {
+      "date": "2026-12-17",
+      "target": "Abanca",
+      "title": "Abanca avisa de un acceso a un proveedor que pudo exponer datos de clientes",
+      "source": "BandaAncha",
+      "url": "https://bandaancha.eu/foros/confirmsign-proveedor-abanca-nueva-1761793",
+      "data": [
+        "contacto"
+      ],
+      "summary": "Entraron en los servidores de Confirmsign, un proveedor del banco. Pudieron ver nombres, teléfonos y correos de clientes. Abanca dice que sus propios sistemas no están afectados. Avisó el 30 de diciembre.",
+      "id": "0cd2d772a90d",
+      "severity": "major",
+      "added": "2026-12-31"
+    },
+    {
       "date": "2026-12-15",
       "target": "Consorcio de Aguas de Fuerteventura",
       "title": "El Consorcio de Aguas de Fuerteventura detecta un acceso no autorizado a un servidor con recibos de abonados",
@@ -533,6 +637,21 @@
       "id": "2651d4391e5e",
       "severity": "major",
       "added": "2026-12-30"
+    },
+    {
+      "date": "2026-12-10",
+      "target": "Platanomelón",
+      "title": "Platanomelón avisa del robo de datos personales y de pedidos de sus clientes",
+      "source": "elEconomista",
+      "url": "https://www.eleconomista.es/actualidad/noticias/14041352/12/26/platanomelon-sufre-un-ciberataque-que-expone-datos-personales-y-pedidos-de-sus-clientes.html",
+      "data": [
+        "contacto",
+        "compras"
+      ],
+      "summary": "Descargaron datos a través de un proveedor externo: nombres, correos, algunos teléfonos y los productos comprados. No hay datos bancarios ni contraseñas. La fecha es la de la primera alerta; avisó a los clientes el 30 de diciembre.",
+      "id": "b36a0b84d838",
+      "severity": "minor",
+      "added": "2026-12-31"
     },
     {
       "date": "2026-12-09",
