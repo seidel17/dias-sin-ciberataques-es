@@ -45,6 +45,21 @@
       "added": "2026-12-31"
     },
     {
+      "date": "2026-12-29",
+      "target": "Synergym",
+      "title": "Synergym avisa de accesos a cuentas de socios con contraseñas probadas en masa",
+      "source": "brechas.es",
+      "url": "https://brechas.es/brecha/synergym-2026-12-31/",
+      "data": [
+        "contacto",
+        "identidad"
+      ],
+      "summary": "Entraron en algunas cuentas del área de socios de la cadena de gimnasios probando usuarios y contraseñas de forma automática. Pudieron ver el DNI, el teléfono y el correo. La empresa cambió las contraseñas de esa área.",
+      "id": "d3210d572533",
+      "severity": "minor",
+      "added": "2027-01-01"
+    },
+    {
       "date": "2026-12-28",
       "target": "Crédito y Caución",
       "title": "Crédito y Caución sufre un incidente de ciberseguridad en España y Portugal",
@@ -233,6 +248,21 @@
       "severity": "unconfirmed"
     },
     {
+      "date": "2026-12-23",
+      "target": "Farmaciasdirect",
+      "title": "Farmaciasdirect avisa a sus clientes de un ciberataque a una aplicación interna",
+      "source": "brechas.es",
+      "url": "https://brechas.es/brecha/farmaciasdirect-2026-12-31/",
+      "data": [
+        "contacto",
+        "identidad"
+      ],
+      "summary": "Pudieron ver nombres, DNI, teléfonos, correos y direcciones de clientes de esta farmacia en línea. La empresa dice que no afecta a los productos comprados ni a los datos de pago. Avisó el 31 de diciembre.",
+      "id": "114450985823",
+      "severity": "minor",
+      "added": "2027-01-01"
+    },
+    {
       "date": "2026-12-22",
       "target": "Universitat Politècnica de València",
       "title": "Un ataque informático interrumpe durante horas los accesos a la Universitat Politècnica de València",
@@ -393,6 +423,24 @@
       "id": "cd337da4b659",
       "severity": "minor",
       "added": "2026-12-31"
+    },
+    {
+      "date": "2026-12-20",
+      "target": "Visiotech",
+      "title": "Visiotech avisa de la descarga de datos de sus clientes profesionales",
+      "source": "Escudo Digital",
+      "url": "https://www.escudodigital.com/vigilancia/maxima-alerta-en-el-sector-de-la-videovigilancia-una-brecha-de-seguridad-en-visiotech-compromete-datos-de-clientes.html",
+      "data": [
+        "contacto",
+        "identidad",
+        "contraseñas",
+        "bancarios",
+        "compras"
+      ],
+      "summary": "Entraron en los sistemas de este mayorista de cámaras de seguridad y descargaron datos. Según el caso, hay DNI, contraseñas, cuentas bancarias y facturas. La fecha es la del día en que la empresa lo supo.",
+      "id": "54fc3caecab4",
+      "severity": "minor",
+      "added": "2027-01-01"
     },
     {
       "date": "2026-12-19",
@@ -637,6 +685,21 @@
       "id": "2651d4391e5e",
       "severity": "major",
       "added": "2026-12-30"
+    },
+    {
+      "date": "2026-12-11",
+      "target": "Unicaja",
+      "title": "Unicaja avisa de un incidente en un proveedor que afecta a datos de clientes",
+      "source": "brechas.es",
+      "url": "https://brechas.es/brecha/unicaja-2026-12-11/",
+      "data": [
+        "contacto",
+        "identidad"
+      ],
+      "summary": "El incidente fue en un proveedor tecnológico y afecta a nombres, NIF, correos y teléfonos. El banco dice que no le consta que se hayan llevado los datos y que sus sistemas no están afectados. La fecha es la del aviso.",
+      "id": "0984f74d88fa",
+      "severity": "major",
+      "added": "2027-01-01"
     },
     {
       "date": "2026-12-10",
@@ -929,6 +992,21 @@
         "salud"
       ],
       "summary": "El ataque afectó a registros sanitarios de 18.416 pacientes."
+    },
+    {
+      "date": "2026-10-04",
+      "target": "Toyota España",
+      "title": "Toyota España avisa de la copia de datos de clientes de alquiler en un proveedor",
+      "source": "brechas.es",
+      "url": "https://brechas.es/brecha/toyota-2026-12-16/",
+      "data": [
+        "contacto",
+        "identidad"
+      ],
+      "summary": "Copiaron las bases de datos de MyBooking, el proveedor que gestiona los alquileres de Kinto y los coches de sustitución. Hay nombres, DNI o pasaporte y datos de contacto. El aviso se conoció el 16 de diciembre.",
+      "id": "bae39309d005",
+      "severity": "minor",
+      "added": "2027-01-01"
     },
     {
       "id": "55c600a9a71f",
